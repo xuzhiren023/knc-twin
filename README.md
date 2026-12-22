@@ -76,6 +76,15 @@ the files you give it and writes results to an output folder (`knc-twin-runs/` u
 one). It starts another program only on request: a disassembler for the binary adapter, and a
 compiler for the optional host check of a native bundle.
 
+## The guide plugin
+
+[knc-twin-guide/](knc-twin-guide/) is a second, text-only plugin: the model, the parameters and
+the validation record as one skill, with no program in it. It is for plugin directories that take
+programs only from verified publishers, and for reading about the twin without installing it. The
+marketplace above offers it as `knc-twin-guide`. Its reference documents are copies of those in
+`skills/knc-twin/references/`: `tools/make_guide.py` rewrites them, and with `--check` it reports
+a stale copy or a rule of such a directory that the folder breaks.
+
 ## Status
 
 Version 0.5.0. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:

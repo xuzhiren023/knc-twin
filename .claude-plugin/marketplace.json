@@ -21,6 +21,21 @@
         "hpc",
         "research"
       ]
+    },
+    {
+      "name": "knc-twin-guide",
+      "source": "./knc-twin-guide",
+      "description": "Guide and reference for knc-twin, the open-source software twin of the Intel Xeon Phi Knights Corner coprocessor (KNC, IMCI): the performance model, every parameter with its source, and the record of how far its predictions agreed with a real card. Text only; the simulator is a separate program.",
+      "category": "research",
+      "tags": [
+        "xeon-phi",
+        "knights-corner",
+        "knc",
+        "imci",
+        "performance-model",
+        "hpc",
+        "research"
+      ]
     }
   ]
 }
