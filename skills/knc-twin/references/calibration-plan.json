@@ -1,0 +1,591 @@
+{
+  "schema": "knc-twin.calibration-plan/1",
+  "habit": [
+    "After each card window: run the open microbenchmarks below that fit the window (each is a loop body for the tests/bench/knc-char catalog: 32 units per round, 1/2/4 threads, about one second each).",
+    "Import each result with import-native; a value enters a profile only as a new profile version, with the row named as a calibration row.",
+    "Add the window's compiled runs as held-out cases: the binary or object, the input the run used (dumped arrays as init.memory file blocks), the log, measurement.json. Record the prediction (validate_heldout.py --cases --record) before reading the measured numbers.",
+    "Rerun validate_heldout.py; the decision bar and the open-miss table in references/validation.md are regenerated from it. A row that changes a rule moves to calibration and stops counting as held out.",
+    "Multi-core rows: add each measured row to CASES in scripts/validate_card.py, rerun it and its report (references/card-validation.md). A run the engine calls a forecast and that misses its tolerance fails the report: narrow the scope in profiles/ring-7120.json, never the measurement. A card state joins a scope only after rows measured in that state agree."
+  ],
+  "decision_bar": {
+    "median_abs_error_pct": 10,
+    "winner_accuracy": 0.9,
+    "pairs_measured_apart_by_more_than": 0.05,
+    "min_held_out_compiled_loops": 50,
+    "note": "on held-out compiled loops only; reported by validate_heldout.py as 'decision_bar'"
+  },
+  "microbenchmarks": [
+    {
+      "id": "libc-calls",
+      "settles": "WRF heap-call costs and library-call costs by input size",
+      "parameters": [],
+      "body": [
+        "call malloc",
+        "call free",
+        "call memset",
+        "call memcpy",
+        "call __knc_vmath_expf_16",
+        "call expf",
+        "call powf"
+      ],
+      "variants": "Isolate malloc and free with a paired empty-harness baseline; measure memset and memcpy intercept and cycles per byte over the WRF size distribution; measure vector exp, expf and powf on representative finite and exceptional inputs. Run 1/2/4 pinned contexts. Do not infer individual costs from the aggregate smoke request.",
+      "why": "Heap stubs unblock functional execution but every template call cost is assumed. Report total stub cycles when comparing with -fstack-arrays.",
+      "owner_request": "PhiWeather, 2026-11-16, post-M4 window; card execution is lead-only",
+      "prepare_native": "python scripts/knc_twin.py prepare-native fixtures/libc-calls.json --out <shared>/S14-11/libc-calls",
+      "request_scope": "Reviewable aggregate ABI/link smoke skeleton for all seven callees; split the named variants and baselines before collecting calibration measurements. Link the GCC-KNC vector helper and libm. No measurements yet."
+    },
+    {
+      "id": "fence",
+      "settles": "cost of the publication fence and of locked read-modify-write instructions",
+      "parameters": [
+        "latency.fence"
+      ],
+      "body": [
+        "lock addl $0, (%rsp)"
+      ],
+      "variants": "throughput at 1/2/4 threads; a second row with 'lock addq %r8, 0(%rsi)' on a private line",
+      "why": "every region with a lock prefix stops with missing_parameter today"
+    },
+    {
+      "id": "rcp23-table",
+      "settles": "the exact bit patterns of vrcp23ps and vrsqrt23ps (the twin substitutes the correctly rounded value and marks results approximate)",
+      "parameters": [],
+      "body": [
+        "vrcp23ps %zmm1, %zmm0",
+        "vrsqrt23ps %zmm1, %zmm2"
+      ],
+      "variants": "a capture program, not a timing row: for every significand (2^23 inputs in [1,2) for vrcp23ps; 2^24 for vrsqrt23ps, both exponent parities) dump the result's 32 bits; 32 MB plus 64 MB of output, one core, under a minute. The twin then loads the tables (fixtures/tables/) and both instructions become exact; dependence on the exponent is checked on a 256-exponent sample",
+      "why": "PhiWeather's vectorized exp/log/pow/divide/sqrt sequences depend on these bits; without the table every such loop is marked approximate",
+      "owner_request": "PhiWeather, 2026-11-16, after M4"
+    },
+    {
+      "id": "imci-math-latency",
+      "settles": "result latency and pairing of vgetexpps, vgetmantps, vscaleps, vgmaxps, vgminps, vpblendmd, vpcmpd, vfixupnanps and stmxcsr",
+      "parameters": [
+        "latency.vector_arith",
+        "latency.vector_long"
+      ],
+      "body": [
+        "vgetexpps %zmm0, %zmm0"
+      ],
+      "variants": ".lat and .rt rows for each mnemonic (the characterization catalog form), plus 'stmxcsr 0(%rsi); movl 0(%rsi), %eax' as a chain",
+      "why": "the twin charges every one of them the measured 4-cycle vector latency (vector_arith) or 6 (vector_long for vrcp23ps); none is measured; stmxcsr is charged as a scalar store",
+      "owner_request": "PhiWeather, 2026-11-16, after M4"
+    },
+    {
+      "id": "scatter",
+      "settles": "scatter cost per cache line at two and four contexts from a kernel other than the catalog pair",
+      "parameters": [
+        "occupancy.scatter_cycles_per_line_by_contexts"
+      ],
+      "body": [
+        "kmov %eax, %k1",
+        "30:",
+        "vscatterdps %zmm0, (%rsi,%zmm30,4){%k1}",
+        "jknzd 30b, %k1"
+      ],
+      "variants": "indices on one line and on sixteen lines, .rt, at 1/2/4 threads (the gather_all / gather_scattered pair for scatters)",
+      "why": "one context is measured (11.2 cycles per additional line, window 11); the two- and four-context entries are fitted to the two catalog rows they are checked against, so no held-out row exists for them",
+      "owner_request": "PhiWeather, 2026-11-16, after M4: 413 scatters in the 13 WRF hot routines stop the timing"
+    },
+    {
+      "id": "idiv",
+      "settles": "integer divide latency, 32-bit and 64-bit",
+      "parameters": [
+        "latency.scalar_idiv"
+      ],
+      "body": [
+        "cltd",
+        "idivl %r8d",
+        "addl %r9d, %eax"
+      ],
+      "variants": "idivl and (cqto; idivq) chains; .lat and .rt",
+      "why": "the profile holds a Pentium prior (46 cycles) charged to both widths"
+    },
+    {
+      "id": "x87-sqrt",
+      "settles": "fsqrt latency and whether it serializes the x87 unit",
+      "parameters": [
+        "latency.x87_sqrt"
+      ],
+      "body": [
+        "fld %st(1)",
+        "fsqrt",
+        "fstp %st(1)"
+      ],
+      "variants": ".lat (fsqrt on the running value) and .rt, 1/2/4 threads",
+      "why": "the profile holds a Pentium prior (70 cycles)"
+    },
+    {
+      "id": "x87-control",
+      "settles": "fldcw, fnstcw and fnstsw cost (float-to-integer conversion sequences use them)",
+      "parameters": [
+        "latency.x87_control"
+      ],
+      "body": [
+        "fnstcw 0(%rsi)",
+        "fldcw 2(%rsi)",
+        "fldcw 0(%rsi)"
+      ],
+      "variants": "each instruction alone as well; 'fnstsw %ax' after fucom",
+      "why": "the profile holds a Pentium prior (7 cycles for all three)"
+    },
+    {
+      "id": "x87-memory-split",
+      "settles": "the split of the 7 cycles measured for 'fldl m; fmull m' and the half cycle the row loop is over-predicted by",
+      "parameters": [
+        "latency.x87_load",
+        "latency.x87_mem_operand_load",
+        "x87.mem_operand_serializes"
+      ],
+      "body": [
+        "fldl 0(%rsi)",
+        "fstp %st(0)"
+      ],
+      "variants": "(a) fldl; fstp  (b) fldl; fmull 8(%rsi); fstp  (c) fldl; faddl 8(%rsi); fstp  (d) the S12-31 row loop with 1, 2, 3 and 4 products per row, to separate the per-iteration and the per-row cost",
+      "why": "the S12-31 and S12-30 loops are predicted 3% slow uniformly; only the sum of the two latencies is measured"
+    },
+    {
+      "id": "x87-pairing",
+      "settles": "whether any scalar instruction pairs with an x87 instruction (S12-31 measured the jump only)",
+      "parameters": [
+        "pairing.x87_pairs_with_scalar"
+      ],
+      "body": [
+        "fadd %st(1), %st",
+        "addq $1, %r8"
+      ],
+      "variants": "x87 followed by add, by mov, by a load, by a store; compared with the two instructions alone",
+      "why": "the rule 'x87 issues alone' is applied to every scalar partner"
+    },
+    {
+      "id": "store-to-load",
+      "settles": "how long after a store a load may issue, and which loads wait: same line, next line, another page; scalar and 512-bit stores",
+      "parameters": [
+        "store.load_after_store_interlock_cycles",
+        "store.load_after_store_interlock_scope",
+        "latency.store_to_load_same_line",
+        "pairing.load_store_pair"
+      ],
+      "body": [
+        "vmovaps %zmm0, 0(%rsp)",
+        "vmovaps 64(%rsp), %zmm1"
+      ],
+      "variants": "LEAD-REQUEST.md request 7 (probe mode interlock): twelve two-instruction loops in a scalar and a 512-bit form, at one, two and four threads; in addition aliasing and non-aliasing pairs with 0 to 4 nops between store and load",
+      "why": "spill_reload.rt at one thread (5.09 measured, 4.1 predicted) and the two-thread C9 memory chains (12.0 and 11.0 measured, 8 predicted) are open; that every load waits after a vector store and only a load of the stored line after a scalar store rests on two chain rows and on whole-loop rates of the bandwidth probe, not on a pair-by-pair measurement"
+    },
+    {
+      "id": "sign-extension",
+      "settles": "movslq and movzbl cost and pairing",
+      "parameters": [
+        "latency.scalar_extend_extra",
+        "pairing.extend_v_pairs"
+      ],
+      "body": [
+        "movslq 0(%rsi,%rcx,4), %rax",
+        "addq %rax, %r8"
+      ],
+      "variants": ".lat through the address and through the value; paired with a preceding add",
+      "why": "every sparse and indexed loop starts with one; both values are assumed"
+    },
+    {
+      "id": "taken-branch",
+      "settles": "the core cycle lost after a taken branch at two threads, and for jknzd",
+      "parameters": [
+        "frontend.taken_branch_core_bubble_cycles",
+        "latency.branch_taken_bubble"
+      ],
+      "body": [
+        "cmpb $0, 0(%rsi,%rcx)",
+        "je 2f",
+        "addq $1, %r8",
+        "jmp 4f",
+        "2:",
+        "addq $2, %r8",
+        "jmp 4f",
+        "4:"
+      ],
+      "variants": "c10.branch.fixed at two threads (only one and four were measured); a loop of taken jknzd",
+      "why": "derived from one four-thread row"
+    },
+    {
+      "id": "gather-lines",
+      "settles": "gather cost between one line and sixteen lines, and at two and four threads",
+      "parameters": [
+        "occupancy.gather_cycles_per_line",
+        "latency.gather_first_line",
+        "latency.gather_mask_cycles"
+      ],
+      "body": [
+        "kmov %eax, %k1",
+        "30:",
+        "vgatherdps (%rsi,%zmm30,4), %zmm0{%k1}",
+        "jknzd 30b, %k1"
+      ],
+      "variants": "indices on 2, 4 and 8 lines",
+      "why": "only the two endpoints were measured; the one-line-per-execution rule interpolates"
+    },
+    {
+      "id": "prefetcher-depth",
+      "settles": "L2 hardware prefetcher depth and stride limit, and the lines it keeps on their way for one core, at one to four threads and under load",
+      "parameters": [
+        "l2.hw_prefetch_depth_lines",
+        "l2.hw_prefetch_max_stride_lines",
+        "l2.hw_prefetch_outstanding_per_core"
+      ],
+      "body": [
+        "vmovaps 0(%rsi,%rcx), %zmm0"
+      ],
+      "variants": "memory-sized buffer read with strides of 1, 2, 3 and 4 lines; 2 to 16 interleaved streams; with 2 MiB pages; on many cores without software hints: LEAD-REQUEST.md request 3",
+      "why": "depth 16 is fitted to memory.load_rt (the three thread counts within 2%); the share of 18 lines is derived from the four-thread row of one core; the only whole-card measurement without hints (the power demo's memory arm, four threads per core) is 18% below the twin"
+    },
+    {
+      "id": "l1-conflict",
+      "settles": "L1 replacement under set pressure (the model uses true LRU)",
+      "parameters": [
+        "l1.replacement"
+      ],
+      "body": [
+        "movq 0(%rsi,%rax,8), %r8"
+      ],
+      "variants": "9, 10 and 12 lines of one L1 set read round-robin and in a random order",
+      "why": "the S12-30 small cases are predicted 14 to 18% slow, most of it L1 conflict misses of the random column accesses"
+    },
+    {
+      "id": "card-01-core-count",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "td.entries",
+        "td.lookup_cycles"
+      ],
+      "settles": "sequential reads and no-read stores against the number of cores (2 to 56, one and two threads per core, and cores that are ring neighbours)",
+      "variants": "LEAD-REQUEST.md request 1: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the twin's largest named miss: on the card the time of one line grows with every core that walks the buffer; the twin reads 15% high at 30 cores and 14% to 27% high on every multi-core store walk. Decides whether the read scope can include 17 to 47 cores",
+      "body": []
+    },
+    {
+      "id": "card-02-class-walks",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "td.entries",
+        "td.lookup_cycles"
+      ],
+      "settles": "class walks against the number of cores (eight core counts)",
+      "variants": "LEAD-REQUEST.md request 2: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the card-wide read limit is imitated by a bound on the tag directories fitted on three rows; from 48 to 60 cores the card gains 5.7% to 10.5% and the twin 0.6% to 2.6%",
+      "body": []
+    },
+    {
+      "id": "card-03-no-hints",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "l2.hw_prefetch_outstanding_per_core"
+      ],
+      "settles": "reads without software hints, one to four threads per core, on 1 to 60 cores",
+      "variants": "LEAD-REQUEST.md request 3: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the power demo's memory arm (plain loads, four threads on each of 60 cores) reads 176 GB/s against 207 in the twin; the only other streams without hints on file are from one core",
+      "body": []
+    },
+    {
+      "id": "card-04-idle-latency",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "ring.hop_cycles",
+        "ring.controller_stops",
+        "ring.positions"
+      ],
+      "settles": "idle read latency per channel class from cores 0, 14 and 44",
+      "variants": "LEAD-REQUEST.md request 4: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the ring geometry was fitted on every core-to-controller latency on file (cores 59 and 29, 17 rows); the 16 rows on the second channel of each controller repeat the same paths, and no third core was measured",
+      "body": []
+    },
+    {
+      "id": "card-05-loaded-latency",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "td.entries"
+      ],
+      "settles": "read latency beside a growing load with every load timed (a histogram per quarter second)",
+      "variants": "LEAD-REQUEST.md request 5: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "only the mean loaded latency is on file (455 and 419 ns beside 59 cores); the histograms decide whether a loaded card slows every load alike or serves some channels crowded and others quiet",
+      "body": []
+    },
+    {
+      "id": "card-06-sibling-drift",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "l2.request_entry_grant"
+      ],
+      "settles": "how far two threads of one core drift apart while each reads its own stream",
+      "variants": "LEAD-REQUEST.md request 6: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the random grant was chosen because it reproduces the 6% a whole-card block walk loses with two threads per core; the choice itself was never observed",
+      "body": []
+    },
+    {
+      "id": "card-07-store-then-load",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "store.load_after_store_interlock_scope"
+      ],
+      "settles": "a store and then a load: twelve two-instruction loops, scalar and 512-bit",
+      "variants": "LEAD-REQUEST.md request 7: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "see store-to-load",
+      "body": []
+    },
+    {
+      "id": "card-08-shared-lines",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "latency.remote_l2_line_ns",
+        "multicore.remote_extra_cycles"
+      ],
+      "settles": "lines that move between two cores: written on core 0, read from a second core, taken back, handed back and forth",
+      "variants": "LEAD-REQUEST.md request 8: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the shared-line path has one figure on file (190.6 to 195.0 ns, cores not recorded) and no validated scope",
+      "body": []
+    },
+    {
+      "id": "card-09-one-core-stores",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "memory.write_accept_ns",
+        "store.ngo_occupancy_core_cycles"
+      ],
+      "settles": "no-read stores from one core: three loop bodies, one to four threads, 16 MiB and larger extents, 2 MiB and 4 KiB pages",
+      "variants": "LEAD-REQUEST.md request 9: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the bandwidth probe measures 11.4 and 10.9 ns per line with one and two threads, an older measurement 10.0 and 10.1 ns; the two are not reconciled",
+      "body": []
+    },
+    {
+      "id": "card-10-one-channel",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "memory.channel_read_service_ns",
+        "memory.channel_write_service_ns"
+      ],
+      "settles": "one channel against the number of cores on it, reads and stores, one and two threads per core",
+      "variants": "LEAD-REQUEST.md request 10: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "one channel delivers 15.44 GB/s to 8 reading cores and 13.50 to 16 (ECC on); the twin's channel serves one line per service time however many cores wait, so its read scope stops at eight cores per channel",
+      "body": []
+    },
+    {
+      "id": "card-11-one-core-state",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [],
+      "settles": "the fifteen one-core rows in the card's present state (Turbo on, ECC off)",
+      "variants": "LEAD-REQUEST.md request 11: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "all one-core rows on file are from Turbo on with ECC on; within 10% on every row adds the state to the one-core scope",
+      "body": []
+    },
+    {
+      "id": "card-12-threads-per-core",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [],
+      "settles": "the whole card with one to four threads per core, with and without hints, reads, class walks and stores",
+      "variants": "LEAD-REQUEST.md request 12: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "the scopes stop at two threads per core; with more, only the power demo is on file",
+      "body": []
+    },
+    {
+      "id": "card-13-other-states",
+      "status": "card-request",
+      "role": "validation rows; a row that fixes a parameter becomes a calibration row",
+      "parameters": [
+        "card.clock_hz",
+        "latency.memory",
+        "memory.channel_read_service_ns",
+        "memory.channel_write_service_ns"
+      ],
+      "settles": "requests 11, 10 and 1 again after an owner switch: ECC on, Turbo off, a raised reference clock, the Xeon Phi 7120A",
+      "variants": "LEAD-REQUEST.md request 13: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
+      "why": "a state joins a scope only after rows measured in that state agree; a raised reference clock and the 7120A have no measurement and no overlay",
+      "body": []
+    },
+    {
+      "id": "card-14-integer-multiply",
+      "status": "card-request",
+      "role": "one-core rows that decide two assumed rules of the core model",
+      "parameters": [
+        "imul.stalls_context",
+        "occupancy.scalar_imul"
+      ],
+      "settles": "whether a thread issues anything else while its integer multiply runs, whether the threads of a core share one multiplier, and whether the other threads keep issuing",
+      "variants": "LEAD-REQUEST.md request 14: one chain and two chains of eight multiplies, one multiply among eight additions, the additions alone; one, two and four threads, and one timed thread beside threads that multiply or add; the twin's figure for every row under both answers",
+      "why": "the measurement on file (S12-21 phase 1, one thread, 64 multiplies per pass) gives nine cycles per multiply and no overlap, and fits both answers to within its clock uncertainty",
+      "body": []
+    },
+    {
+      "id": "card-15-stores-beyond-l2",
+      "status": "card-request",
+      "role": "one-core rows that decide how far a measured rule reaches, and measure one known simplification",
+      "parameters": [],
+      "settles": "whether a store to a line that comes from memory holds its thread for the whole fill (l1.store_miss_stalls_context is measured for lines in the second-level cache only), and how lines that share a second-level set behave behind 4 KiB pages",
+      "variants": "LEAD-REQUEST.md request 15: stores and independent loads in random order and stores in address order over 256 KiB and 16 MiB, and over 64 and 16 lines that are 32 KiB apart on 2 MiB and 4 KiB pages; the twin's figure for every row under both answers",
+      "why": "the only memory-sized store rows on file run in address order behind the hardware prefetcher; a scatter pass recorded against 0.4.0 (S15-52) was five times slower in the twin than on the card, mostly through lines that collide in one cache set",
+      "body": []
+    }
+  ],
+  "open_misses": [
+    {
+      "row": "s12-30-small (16 compiled rows)",
+      "error": "+12.4 to +17.9%",
+      "suspected": "L1 conflict misses under true LRU, and the random input instance (seed spread 2.5 to 6%)",
+      "settled_by": [
+        "l1-conflict",
+        "dump of the gate's arrays"
+      ]
+    },
+    {
+      "row": "S12-31 HPCG kernels, 8x8x8 problem (16 compiled rows)",
+      "error": "+2.4 to +10.6%",
+      "suspected": "the case places every array at a multiple of 64 KiB, so more than eight 64-line regions compete for the same L2 sets and about 92 lines per call come from memory although the problem fits the L2; the card's placement is not recorded",
+      "settled_by": [
+        "a dump of the run's array addresses"
+      ]
+    },
+    {
+      "row": "S12-31 row loops",
+      "error": "+2.3 to +3.8%",
+      "suspected": "per-iteration cost 17.5 measured against 18 modeled",
+      "settled_by": [
+        "x87-memory-split"
+      ]
+    },
+    {
+      "row": "spill_reload.rt at one thread",
+      "error": "-19.0%",
+      "suspected": "store-to-load interlock is one cycle longer at one thread",
+      "settled_by": [
+        "store-to-load"
+      ]
+    },
+    {
+      "row": "c9.memory.u1/u2/u4 at two threads",
+      "error": "-15.9%, -33.5%, -27.3% (one thread: -0.6%, -6.5%, -3.6%)",
+      "suspected": "store and load contention between two threads",
+      "settled_by": [
+        "store-to-load"
+      ]
+    },
+    {
+      "row": "unpack.lat (calibration row of the merge rule)",
+      "error": "+15.6%, -16.6%, -29.9% at one, two and four threads",
+      "suspected": "the store-to-load wait charges the unaligned halves two cycles too much at one thread; the contention of the four halves on the L1 port at two and four threads is not modeled",
+      "settled_by": [
+        "store-to-load"
+      ]
+    },
+    {
+      "row": "c10.branch.random at four threads",
+      "error": "-34.5%",
+      "suspected": "the mispredict penalty (5, one thread) grows with threads",
+      "settled_by": [
+        "taken-branch"
+      ]
+    },
+    {
+      "row": "l2.load_rt",
+      "error": "+13.4 to +14.2% at one, two and four threads",
+      "suspected": "independent loads from the L2 overlap less in the model than on the card, or the reach of the TLB (64 pages of footprint)",
+      "settled_by": [
+        "prefetcher-depth"
+      ]
+    },
+    {
+      "row": "gather_scattered.lat and .rt at two and four threads",
+      "error": "-11.6 to -18.2%",
+      "suspected": "the gather unit shared by threads costs more than the one-thread 11 cycles per line",
+      "settled_by": [
+        "gather-lines"
+      ]
+    },
+    {
+      "row": "c2.prefetch1 and c2.vector_prefetch1 at two and four threads",
+      "error": "-11.2 to -11.5%",
+      "suspected": "one second-level hint per two core cycles is a little fast with several threads",
+      "settled_by": []
+    },
+    {
+      "row": "window 11 stmxcsr rows",
+      "error": "-90%, -97%",
+      "suspected": "stmxcsr is charged as a scalar store; the card serializes",
+      "settled_by": [
+        "imci-math-latency"
+      ]
+    },
+    {
+      "row": "window 11 x87 compare rows",
+      "error": "+31 to +49%",
+      "suspected": "latency.x87_compare and latency.x87_move are assumed",
+      "settled_by": [
+        "x87-pairing",
+        "x87-memory-split"
+      ]
+    },
+    {
+      "row": "multi-core: no-read stores by several cores (15 rows)",
+      "error": "-15.2 to +27.7%",
+      "suspected": "on the card the time of a line grows with every core that walks the buffer; in the twin the cores settle one channel run apart",
+      "settled_by": [
+        "card-01-core-count",
+        "card-05-loaded-latency",
+        "card-09-one-core-stores"
+      ]
+    },
+    {
+      "row": "multi-core: more than eight cores on one channel (8 rows)",
+      "error": "+3.2 to +34.6%",
+      "suspected": "a crowded channel of the card delivers less than its capacity",
+      "settled_by": [
+        "card-10-one-channel"
+      ]
+    },
+    {
+      "row": "multi-core: 30 cores walking their blocks",
+      "error": "+15.0%",
+      "suspected": "as for the store walks",
+      "settled_by": [
+        "card-01-core-count"
+      ]
+    },
+    {
+      "row": "multi-core: readers beside writers (3 rows, and the read latency beside 59 writers)",
+      "error": "-16.1 to +31.1% (latency -59.9%)",
+      "suspected": "how a controller shares its channels between reads and stores is not modeled",
+      "settled_by": [
+        "card-12-threads-per-core"
+      ]
+    },
+    {
+      "row": "multi-core: streams without hints, four threads per core (power demo memory arm)",
+      "error": "+17.9%",
+      "suspected": "the hardware prefetcher's share of the request window under load",
+      "settled_by": [
+        "card-03-no-hints"
+      ]
+    }
+  ],
+  "held_out_additions": [
+    "M4 corpus: for each of the 17 programs, the two or three hottest functions named by its qualified profile, from the installed binaries (scripts/from_binary.py), with the fixed-work input's arrays dumped once, and the function's exclusive time from the same profile run. Target: 50 compiled loops or more.",
+    "PhiWeather WRF: the 13 hot routines of the patched build (tests/heldout_native/wrf_coverage.py lists object and symbol) with one timestep's arrays dumped per routine and the routine's time share from the run profile.",
+    "PhiWeather WRF: the hot advection and microphysics routines from the card build (objects or wrf.exe), with each routine's share of a timed step from the existing run profiles (rollup manifest), and per-routine times where the profile has them.",
+    "PhiChat: the GEMV and decode loops with one prompt's tensors dumped.",
+    "Each S12/S13 A/B window: the before and after functions of the ticket as a two-variant case."
+  ],
+  "other_cards": {
+    "card-3120-documented": "no 3120 measurement exists in the project; '--profile 3100' runs are the 7120 card with fewer threads and less memory. On a real 3120: the characterization catalog (tests/bench/knc-char, about ten minutes) gives memory latency and the sustained bandwidths; core timing is expected to match the 7120 layer and the same run checks that. The ring layer (profiles/ring-7120.json) is the 7120's: a unit/ring result on this profile is an estimate.",
+    "card-5110p-literature": "as for the 3120; the L2 and memory latencies in the profile are literature values from other samples."
+  }
+}

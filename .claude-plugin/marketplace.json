@@ -1,0 +1,26 @@
+{
+  "name": "knc-twin",
+  "description": "knc-twin, a software twin of the Intel Xeon Phi Knights Corner coprocessor, for performance research without the card.",
+  "owner": {
+    "name": "xuzhiren023",
+    "url": "https://github.com/xuzhiren023"
+  },
+  "plugins": [
+    {
+      "name": "knc-twin",
+      "source": "./",
+      "description": "Software twin of the Intel Xeon Phi Knights Corner coprocessor (KNC, IMCI): runs kernels exactly, predicts cycles from one hardware thread to the whole card, computes lower bounds and compares schedules. Python 3.8 or later, standard library only.",
+      "category": "research",
+      "tags": [
+        "xeon-phi",
+        "knights-corner",
+        "knc",
+        "imci",
+        "simulator",
+        "performance-model",
+        "hpc",
+        "research"
+      ]
+    }
+  ]
+}

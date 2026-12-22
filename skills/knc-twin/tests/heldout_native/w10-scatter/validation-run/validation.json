@@ -1,0 +1,148 @@
+{
+  "card_cases": [],
+  "decision_bar": {
+    "bar": {
+      "median_abs_error_pct": 10.0,
+      "min_difference": 0.05,
+      "min_programs": 5,
+      "min_rows": 50,
+      "winner_accuracy": 0.9
+    },
+    "cases": [],
+    "coverage_met": false,
+    "error_met": false,
+    "held_out_compiled_rows": 0,
+    "m4_programs": [],
+    "median_abs_error_pct": null,
+    "met": false,
+    "pairs_over_5pct": 0,
+    "ranking_met": false,
+    "right_winner": 0,
+    "source_programs": [],
+    "statement": "bar not met: median error None% (limit 10.0), winner accuracy None (limit 0.9) on 0 rows",
+    "winner_accuracy": null,
+    "within_10pct": 0,
+    "worst_abs_error_pct": null,
+    "wrong_pairs": []
+  },
+  "error_stats": {},
+  "generated_utc": "2026-11-16T15:14:19Z",
+  "invocation": [
+    "knc-twin/scripts/validate_heldout.py",
+    "--cases",
+    "knc-twin/tests/heldout_native/w10-scatter",
+    "--max-seconds",
+    "20",
+    "--out",
+    "knc-twin/tests/heldout_native/w10-scatter/validation-run",
+    "--record"
+  ],
+  "notes": [
+    "predicted = slope of completion cycles between 2 and 4 rounds, divided by 32 units per round; TSC ticks and core cycles are treated as equal (0.5% difference on this card)",
+    "footprints that fit L1 (L2) with all active threads are declared warm in L1 (L2) because the driver measures a warm steady state; larger footprints start cold",
+    "the kernel catalog was regenerated from tests/bench/knc-char/kernels.py; S8-07 additions shift kernel indices but the measured S6-03 bodies are the same templates",
+    "calibration rows set a parameter of the profile and are excluded from the held-out statistics",
+    "every prediction is a model output; the measured column is native",
+    "compiled rows (tests/heldout_native/<case>/) come from the binaries and objects that ran on the card, with code layout; seconds converted with card.clock_hz 1.238 GHz; variants marked 'calibrates' in a case.json set a model rule and are calibration rows; each prediction is recorded in the case's prediction.json",
+    "decision bar (compiled held-out rows only): median absolute error at most 10%, right winner in at least 90% of within-group pairs measured more than 5% apart, at least 50 loops"
+  ],
+  "profile": {
+    "calibration": {
+      "held_out_validation_cases": 160,
+      "not_validated_shapes": {
+        "x87_sparse_rows_l1": {
+          "evidence": "S12-30 small cases, 16 held-out rows, one thread",
+          "median_abs_error_pct": 16.0,
+          "note": "random-column sparse products into a 32 KiB x: uniformly 12 to 18% slow (L1 conflict misses under true LRU, input instance), rankings right; the error exceeds the 10% bar, so results stay unvalidated_scenario_estimate",
+          "worst_abs_error_pct": 17.9
+        }
+      },
+      "state": "imported_microbenchmarks_with_compiled_heldout_check",
+      "statement": "Core timing is inherited from core-x100-measured (measured or derived on this card: S6-03, S8-01, S8-12, S12-31). Predictions were compared with 119 characterization rows (held-out median error 0.9/0.4/1.6% at 1/2/4 threads, ranking 0.989) and with 105 held-out compiled rows from the binaries that ran on the card (S12-31 row loops, HPCG kernels L2-resident and memory-bound, S12-30 sparse products): median error 3.1%, right winner 39 of 39 pairs more than 5% apart. The decision bar's error and ranking criteria are met; its breadth (loops from at least five M4 programs) is not: shapes outside validated_shapes are unvalidated_scenario_estimate. Recording run of the final engine (profile hash 2058f0ec...).",
+      "validated_shapes": {
+        "l1_l2_dependent_loads": {
+          "evidence": "S6-03 l1.load_lat/rt, l2.load_lat/rt, memory.load_lat, masked/convert store-reload chains",
+          "median_abs_error_pct": 2.0,
+          "note": "pointer chases and independent loads with L1/L2-resident or cold footprints; independent store/reload pairs are over-charged (spill_reload.rt +78%)",
+          "worst_abs_error_pct": 14.0
+        },
+        "l1_resident_stores_prefetch_pairing": {
+          "evidence": "S6-03 l1.store_normal, masked_store rows, store_stream rows, C2 prefetch pairing",
+          "median_abs_error_pct": 2.0,
+          "note": "stores to resident lines, no-read stores, vprefetch0/1 pairing",
+          "worst_abs_error_pct": 12.0
+        },
+        "register_vector_chain_l1": {
+          "evidence": "S6-03 vector .lat/.rt rows, swizzles, conversions, C7, C9 register chains at 1/2/4 threads",
+          "median_abs_error_pct": 1.0,
+          "note": "L1-resident vector arithmetic with register dependencies, pairing and loop control; worst case vpaddd.rt at two threads (measured 2.32, a flagged row)",
+          "worst_abs_error_pct": 11.0
+        },
+        "scalar_mask_l1": {
+          "evidence": "S6-03 scalar_add/xor, kmov/kand/kxor rows, pair.* rows, agi.gap0-4",
+          "median_abs_error_pct": 1.0,
+          "note": "scalar integer and mask chains, pairing, address-generation interlock",
+          "worst_abs_error_pct": 5.0
+        },
+        "x87_register_chain": {
+          "evidence": "S6-03 x87_add/mul/div .lat/.rt rows",
+          "median_abs_error_pct": 1.0,
+          "note": "x87 register chains and the divider occupancy; memory-form x87 chains not separately measured",
+          "worst_abs_error_pct": 3.0
+        },
+        "x87_row_loop_l1": {
+          "evidence": "S12-31 microbench, 65 held-out variants (tests/heldout_native/s12-31-microbench), one thread",
+          "median_abs_error_pct": 2.9,
+          "note": "x87 sparse row products with data in L1, converted from the binary with code layout; padding, prefixes and loop-body order included",
+          "worst_abs_error_pct": 3.8
+        },
+        "x87_sparse_rows_l2": {
+          "evidence": "S12-31 HPCG toy, 16 held-out kernels (ComputeSPMV_ref, ComputeSYMGS_ref, eight builds), one thread",
+          "median_abs_error_pct": 3.7,
+          "note": "HPCG-shaped x87 sparse rows with the matrix resident in L2",
+          "worst_abs_error_pct": 6.6
+        },
+        "x87_sparse_rows_memory_stream": {
+          "evidence": "S12-31 HPCG 104-cubed SpMV, 8 held-out builds, one thread",
+          "median_abs_error_pct": 3.7,
+          "note": "the same shape streaming from memory on one thread (TLB, L2 prefetcher and memory service modeled); not validated at several threads",
+          "worst_abs_error_pct": 4.1
+        }
+      }
+    },
+    "chain": [
+      "knc-common",
+      "core-x100-measured",
+      "card-7120-measured"
+    ],
+    "hash": "2058f0ec2d803051ea99b503bb10920e40ea33e9f84f19ea060727bc6aa3e468",
+    "id": "card-7120-measured",
+    "kind": "card",
+    "native_measurement_ids": [
+      "S6-03: card_run jobs claude-0380b2ec, claude-7191652b, claude-b1f534af (2026-11-06), .work/_shared/S6-03/knc-char.mic, median of five group medians, spread <2% unless starred",
+      "S8-01: .work/_shared/tmp/claude-s8-01/job1..job19 (2026-11-07/08), one launch each",
+      "S8-10 C11: .work/_shared/tmp/claude-s8-10-out/c11-*.out (2026-11-09), three launches",
+      "S8-12 reruns: .work/_shared/tmp/claude-s8-12/job{1..6}-*.out (2026-11-08)",
+      "S8-17 C12: .work/_shared/tmp/claude-s8-17/c12.out (2026-11-08)"
+    ],
+    "parameter_status_counts": {
+      "assumed": 15,
+      "derived": 15,
+      "documented": 40,
+      "measured": 32,
+      "unknown": 5
+    },
+    "synthetic": false,
+    "version": "0.3.0"
+  },
+  "python_seconds": 0.0,
+  "ranking": {
+    "groups": {},
+    "pairs_agree": 0,
+    "pairs_total": 0,
+    "reliability": null
+  },
+  "rows": [],
+  "scenario_A": "line_tracking cold memory with the default sub-models: TLB, L2 hardware prefetcher and memory service modeled",
+  "scenario_B_nohwp": "the same without the hardware prefetcher (sensitivity, memory-kind rows only)"
+}

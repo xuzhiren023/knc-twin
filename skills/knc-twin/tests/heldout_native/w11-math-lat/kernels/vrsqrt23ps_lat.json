@@ -1,0 +1,487 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vrsqrt23ps_lat",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "id": "L742",
+          "label": "L1_1",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 742
+        },
+        {
+          "id": "L743",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 743
+        },
+        {
+          "id": "L744",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 744
+        },
+        {
+          "id": "L745",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 745
+        },
+        {
+          "id": "L746",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 746
+        },
+        {
+          "id": "L747",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 747
+        },
+        {
+          "id": "L748",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 748
+        },
+        {
+          "id": "L749",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 749
+        },
+        {
+          "id": "L750",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 750
+        },
+        {
+          "id": "L751",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 751
+        },
+        {
+          "id": "L752",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 752
+        },
+        {
+          "id": "L753",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 753
+        },
+        {
+          "id": "L754",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 754
+        },
+        {
+          "id": "L755",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 755
+        },
+        {
+          "id": "L756",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 756
+        },
+        {
+          "id": "L757",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 757
+        },
+        {
+          "id": "L758",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 758
+        },
+        {
+          "id": "L759",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 759
+        },
+        {
+          "id": "L760",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 760
+        },
+        {
+          "id": "L761",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 761
+        },
+        {
+          "id": "L762",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 762
+        },
+        {
+          "id": "L763",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 763
+        },
+        {
+          "id": "L764",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 764
+        },
+        {
+          "id": "L765",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 765
+        },
+        {
+          "id": "L766",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 766
+        },
+        {
+          "id": "L767",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 767
+        },
+        {
+          "id": "L768",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 768
+        },
+        {
+          "id": "L769",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 769
+        },
+        {
+          "id": "L770",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 770
+        },
+        {
+          "id": "L771",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 771
+        },
+        {
+          "id": "L772",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 772
+        },
+        {
+          "id": "L773",
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm0",
+            "zmm0"
+          ],
+          "source": 773
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L775",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 775,
+          "width": 64
+        },
+        {
+          "id": "L776",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 776
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

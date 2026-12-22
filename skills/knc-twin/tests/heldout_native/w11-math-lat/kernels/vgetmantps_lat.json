@@ -1,0 +1,711 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vgetmantps_lat",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L161",
+          "label": "L1_1",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 161
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L162",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 162
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L163",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 163
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L164",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 164
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L165",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 165
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L166",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 166
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L167",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 167
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L168",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 168
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L169",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 169
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L170",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 170
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L171",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 171
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L172",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 172
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L173",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 173
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L174",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 174
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L175",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 175
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L176",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 176
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L177",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 177
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L178",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 178
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L179",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 179
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L180",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 180
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L181",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 181
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L182",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 182
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L183",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 183
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L184",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 184
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L185",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 185
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L186",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 186
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L187",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 187
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L188",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 188
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L189",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 189
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L190",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 190
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L191",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 191
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L192",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 192
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L194",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 194,
+          "width": 64
+        },
+        {
+          "id": "L195",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 195
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

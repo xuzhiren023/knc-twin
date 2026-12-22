@@ -1,0 +1,63 @@
+{
+  "clock": "TSC ticks = core cycles; about 1.232 GHz",
+  "derivation": "(t1 scattered - t1 all)/(32*15) = 11.1986512986948 cycles/line; no sibling fit",
+  "per_variant": {
+    "scatter_all_t1": 225.3805531822032,
+    "scatter_all_t2": 451.16408103226763,
+    "scatter_all_t4": 899.2897142917543,
+    "scatter_scattered_t1": 5600.733176555716,
+    "scatter_scattered_t2": 8307.683101529903,
+    "scatter_scattered_t4": 16218.344175591696
+  },
+  "rows": [
+    {
+      "max_ticks_per_execution": 226.66269053087885,
+      "median_ticks_per_execution": 225.3805531822032,
+      "min_ticks_per_execution": 225.2249549679505,
+      "samples": 105,
+      "test": "scatter_all.rt",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 5628.992311866859,
+      "median_ticks_per_execution": 5600.733176555716,
+      "min_ticks_per_execution": 5581.512029667149,
+      "samples": 105,
+      "test": "scatter_scattered.rt",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 452.1789934273,
+      "median_ticks_per_execution": 451.16408103226763,
+      "min_ticks_per_execution": 448.7886867633642,
+      "samples": 210,
+      "test": "scatter_all.rt",
+      "threads": 2
+    },
+    {
+      "max_ticks_per_execution": 8361.527607788596,
+      "median_ticks_per_execution": 8307.683101529903,
+      "min_ticks_per_execution": 8273.031084840055,
+      "samples": 210,
+      "test": "scatter_scattered.rt",
+      "threads": 2
+    },
+    {
+      "max_ticks_per_execution": 901.4764552305854,
+      "median_ticks_per_execution": 899.2897142917543,
+      "min_ticks_per_execution": 896.8483621719323,
+      "samples": 420,
+      "test": "scatter_all.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 16257.10657146635,
+      "median_ticks_per_execution": 16218.344175591696,
+      "min_ticks_per_execution": 16192.54330292212,
+      "samples": 420,
+      "test": "scatter_scattered.rt",
+      "threads": 4
+    }
+  ],
+  "source_log": ".work/_shared/calib-w10/out/B-scatter-t{1,2,4}.out"
+}

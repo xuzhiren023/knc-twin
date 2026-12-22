@@ -1,0 +1,189 @@
+{
+  "case": "w11-div10",
+  "engine_version": "0.4.0",
+  "profile_hash": "bc88d4c8399c3d4f617d6422e7a1fdb91823f88e5c260d8a13b1c3ad7075b821",
+  "scenario": null,
+  "unit": "16-row div_rows call",
+  "variants": [
+    {
+      "completion_cycles": [
+        3148
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": false,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 33
+      },
+      "functional": [
+        "not_specified"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1118
+        },
+        {
+          "constraint": "dependency",
+          "context_cycles": 757
+        }
+      ],
+      "memory_submodels": [],
+      "predicted_cycles_per_unit": 3148.0,
+      "status": "ok",
+      "variant": "n10_t1"
+    },
+    {
+      "completion_cycles": [
+        3267
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": false,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 66
+      },
+      "functional": [
+        "not_specified"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 2236
+        },
+        {
+          "constraint": "dependency",
+          "context_cycles": 1483
+        }
+      ],
+      "memory_submodels": [],
+      "predicted_cycles_per_unit": 3267.0,
+      "status": "ok",
+      "variant": "n10_t2"
+    },
+    {
+      "completion_cycles": [
+        4848
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": false,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 132
+      },
+      "functional": [
+        "not_specified"
+      ],
+      "limiting": [
+        {
+          "constraint": "core_issue_slots",
+          "detail": "issue utilization 0.95: the core issues nearly every cycle"
+        },
+        {
+          "constraint": "not_picked",
+          "context_cycles": 6283
+        }
+      ],
+      "memory_submodels": [],
+      "predicted_cycles_per_unit": 4848.0,
+      "status": "ok",
+      "variant": "n10_t4"
+    },
+    {
+      "completion_cycles": [
+        2915
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": false,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 49
+      },
+      "functional": [
+        "not_specified"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1041
+        },
+        {
+          "constraint": "dependency",
+          "context_cycles": 613
+        }
+      ],
+      "memory_submodels": [],
+      "predicted_cycles_per_unit": 2915.0,
+      "status": "ok",
+      "variant": "n16_t1"
+    },
+    {
+      "completion_cycles": [
+        3014
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": false,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 98
+      },
+      "functional": [
+        "not_specified"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 2082
+        },
+        {
+          "constraint": "dependency",
+          "context_cycles": 1226
+        }
+      ],
+      "memory_submodels": [],
+      "predicted_cycles_per_unit": 3014.0,
+      "status": "ok",
+      "variant": "n16_t2"
+    },
+    {
+      "completion_cycles": [
+        4528
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": false,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 196
+      },
+      "functional": [
+        "not_specified"
+      ],
+      "limiting": [
+        {
+          "constraint": "core_issue_slots",
+          "detail": "issue utilization 0.95: the core issues nearly every cycle"
+        },
+        {
+          "constraint": "not_picked",
+          "context_cycles": 6274
+        }
+      ],
+      "memory_submodels": [],
+      "predicted_cycles_per_unit": 4528.0,
+      "status": "ok",
+      "variant": "n16_t4"
+    }
+  ]
+}

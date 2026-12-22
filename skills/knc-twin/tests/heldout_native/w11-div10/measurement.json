@@ -1,0 +1,76 @@
+{
+  "input": "driver.c fill, seed 1234+77*context; LD=16; rows=16; seventh ABI argument at rsp+8",
+  "job_id": "claude-453592b1860f42aba30f0dbcb2359b9c",
+  "per_variant": {
+    "n10_t1": 3043.666,
+    "n10_t2": 4287.351,
+    "n10_t4": 6637.637,
+    "n16_t1": 2822.193,
+    "n16_t2": 3701.049,
+    "n16_t4": 5433.727
+  },
+  "source_log": ".work/_shared/calib-w10/out/C1-div10.out",
+  "summaries": [
+    {
+      "kernel": "div_rows",
+      "median_ticks_per_call": 3043.666,
+      "median_ticks_per_row": 190.229,
+      "n": 10,
+      "reps": 32768,
+      "rows": 16,
+      "spread_pct": 0.12,
+      "threads": 1
+    },
+    {
+      "kernel": "div_rows",
+      "median_ticks_per_call": 4287.351,
+      "median_ticks_per_row": 267.959,
+      "n": 10,
+      "reps": 32768,
+      "rows": 16,
+      "spread_pct": 0.209,
+      "threads": 2
+    },
+    {
+      "kernel": "div_rows",
+      "median_ticks_per_call": 6637.637,
+      "median_ticks_per_row": 414.852,
+      "n": 10,
+      "reps": 32768,
+      "rows": 16,
+      "spread_pct": 0.02,
+      "threads": 4
+    },
+    {
+      "kernel": "div_rows",
+      "median_ticks_per_call": 2822.193,
+      "median_ticks_per_row": 176.387,
+      "n": 16,
+      "reps": 32768,
+      "rows": 16,
+      "spread_pct": 0.217,
+      "threads": 1
+    },
+    {
+      "kernel": "div_rows",
+      "median_ticks_per_call": 3701.049,
+      "median_ticks_per_row": 231.316,
+      "n": 16,
+      "reps": 32768,
+      "rows": 16,
+      "spread_pct": 0.429,
+      "threads": 2
+    },
+    {
+      "kernel": "div_rows",
+      "median_ticks_per_call": 5433.727,
+      "median_ticks_per_row": 339.608,
+      "n": 16,
+      "reps": 32768,
+      "rows": 16,
+      "spread_pct": 0.124,
+      "threads": 4
+    }
+  ],
+  "window": 11
+}

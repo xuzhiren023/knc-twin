@@ -1,0 +1,30 @@
+{
+  "card_profile": "card-7120-measured",
+  "job_id": "claude-e9542f61cdb846d79c54857ba1a758aa",
+  "kind": "rcp23-table",
+  "measured_utc": "2026-11-16",
+  "results": [
+    {
+      "entries": 8388608,
+      "exponent_scaling_verified": true,
+      "file": "../../../fixtures/tables/claude-e9542f61cdb846d79c54857ba1a758aa-vrcp23ps.bin",
+      "op": "vrcp23ps"
+    },
+    {
+      "entries": 16777216,
+      "exponent_scaling_verified": true,
+      "file": "../../../fixtures/tables/claude-e9542f61cdb846d79c54857ba1a758aa-vrsqrt23ps.bin",
+      "op": "vrsqrt23ps"
+    }
+  ],
+  "schema": "knc-twin.native-measurement/1",
+  "verification": {
+    "card_rsqrt_compared": 520573,
+    "card_rsqrt_excluded": 127,
+    "host_mismatches": 0,
+    "host_replayed_reported_mismatches": 127,
+    "parity": "unbiased exponent (biased exponent minus 127)",
+    "scope": "Host replay checked every retained discrepant normal output: 127 positive exact powers of two with unbiased exponents -126,-124,...,126; zero mismatches using unbiased exponent parity. The separate 127 out-of-range card comparisons have no retained outputs and were not host checked. Other sampled comparisons matched in the card checker; no new card measurement."
+  },
+  "window": 11
+}

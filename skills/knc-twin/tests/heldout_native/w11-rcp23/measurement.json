@@ -1,0 +1,9 @@
+{
+  "job_id": "claude-e9542f61cdb846d79c54857ba1a758aa",
+  "note": "Word capture, no native timing. Expected words read from captured binaries; not a timing accuracy row.",
+  "per_variant": {
+    "captured_words": null
+  },
+  "source_log": ".work/_shared/calib-w10/out/B-rcp23.out",
+  "window": 11
+}

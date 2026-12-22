@@ -1,0 +1,27 @@
+{
+  "calibrates": [],
+  "kind": "catalog_microbenchmark",
+  "scale": "core",
+  "schema": "knc-twin.heldout-case/3",
+  "unit": "one 32-site catalog body",
+  "variants": [
+    {
+      "calibrates": [],
+      "kernel": "kernels/x87_fcoms_rt.json",
+      "name": "x87_fcoms_rt",
+      "threads_per_core": 2
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/x87_fcoms_fnstsw_lat.json",
+      "name": "x87_fcoms_fnstsw_lat",
+      "threads_per_core": 2
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/x87_fld_fcomps_rt.json",
+      "name": "x87_fld_fcomps_rt",
+      "threads_per_core": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "case": "stream-write-ngo-card",
+  "core": {
+    "contexts": 1,
+    "cycles_per_unit_core": 11.625,
+    "limiting": [
+      {
+        "constraint": "resource",
+        "context_cycles": 60
+      },
+      {
+        "constraint": "spacing",
+        "context_cycles": 16
+      }
+    ],
+    "predicted_cycles": 93,
+    "status": "ok"
+  },
+  "engine_version": "0.5.0",
+  "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "scenarios": [
+    {
+      "achieved_bandwidth_gbs_if_total": 169.7,
+      "bandwidth_gbs": 169.7,
+      "binding": "memory",
+      "compute_seconds": 0.16804319741518578,
+      "memory_seconds": 0.40494682814378313,
+      "total_seconds": 0.40494682814378313
+    }
+  ],
+  "status": "ok"
+}

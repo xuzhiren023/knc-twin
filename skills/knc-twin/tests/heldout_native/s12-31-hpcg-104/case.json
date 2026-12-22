@@ -1,0 +1,95 @@
+{
+  "description": "HPCG 3.1 ComputeSPMV_ref, eight builds, on the 104-cubed problem (memory-bound: 360 MB of matrix, every array streams). A window of interior rows of the real matrix with the real x; per-row cost from the slope between 4000 and 8000 rows.",
+  "kind": "compiled_kernel",
+  "prepare": "make_s12_31_hpcg104.py --inputs-only",
+  "rank_groups": [
+    {
+      "name": "HPCG 104-cubed SpMV builds",
+      "variants": [
+        "donor",
+        "donor_pf",
+        "knc",
+        "knc_pf",
+        "knc_noalign",
+        "knc_skip7",
+        "knc_nosched",
+        "knc_nosched_noalign"
+      ]
+    }
+  ],
+  "scale": "core",
+  "scenario_name": "cold start, every array from memory, default memory sub-models (TLB with 4 KiB pages, L2 hardware prefetcher, memory service), branches predicted from their history",
+  "schema": "knc-twin.heldout-case/3",
+  "slope": {
+    "expected_by_units": {
+      "4000": {
+        "memory": [
+          {
+            "addr": "0x70000000",
+            "file": "../input/y_4000.bin"
+          }
+        ]
+      },
+      "8000": {
+        "memory": [
+          {
+            "addr": "0x70000000",
+            "file": "../input/y_8000.bin"
+          }
+        ]
+      }
+    },
+    "memory_i32": [
+      "0x30000020",
+      "0x30000140"
+    ],
+    "units": [
+      4000,
+      8000
+    ]
+  },
+  "unit": "27 nonzeros (one interior row)",
+  "variants": [
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/donor_spmv.json",
+      "name": "donor"
+    },
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/donor_pf_spmv.json",
+      "name": "donor_pf"
+    },
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/knc_spmv.json",
+      "name": "knc"
+    },
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/knc_pf_spmv.json",
+      "name": "knc_pf"
+    },
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/knc_noalign_spmv.json",
+      "name": "knc_noalign"
+    },
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/knc_skip7_spmv.json",
+      "name": "knc_skip7"
+    },
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/knc_nosched_spmv.json",
+      "name": "knc_nosched"
+    },
+    {
+      "calibrates": "model rule: the L2 hardware prefetcher follows each stream of a 4 KiB page separately, starts a stream at its next line and holds sixteen streams (0.5.0; these rows showed the earlier one-stream-per-page rule to be wrong)",
+      "kernel": "kernels/knc_nosched_noalign_spmv.json",
+      "name": "knc_nosched_noalign"
+    }
+  ],
+  "window_note": "the measured figure is the whole problem (26.48 nonzeros per row on average, 6% boundary rows) converted to cycles per 27 nonzeros; the window holds interior rows only"
+}

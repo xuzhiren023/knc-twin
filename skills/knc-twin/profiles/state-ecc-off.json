@@ -1,0 +1,21 @@
+{
+  "schema": "knc-twin.profile/1",
+  "id": "state-ecc-off",
+  "version": "0.5.0",
+  "kind": "overlay",
+  "description": "Card state overlay: memory ECC off. Only the GDDR5 channel service times are known to change; they matter at --scale unit|ring. Use with --overlay profiles/state-ecc-off.json, alone or with state-turbo-on.json.",
+  "parameters": {
+    "memory.channel_read_service_ns": {
+      "value": 3.7372,
+      "unit": "ns per line",
+      "status": "measured",
+      "source": "S15-68 map probe repeated with ECC off: eight cores reading one channel reach 17.125 GB/s (conc1@8); 16 to 60 readers on one channel get 16.1-16.6 GB/s."
+    },
+    "memory.channel_write_service_ns": {
+      "value": 4.2556,
+      "unit": "ns per line",
+      "status": "measured",
+      "source": "S15-68 map probe repeated with ECC off: eight cores writing one channel with no-read stores reach 15.039 GB/s (wconc1@8)."
+    }
+  }
+}

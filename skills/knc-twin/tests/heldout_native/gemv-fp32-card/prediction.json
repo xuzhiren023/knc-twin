@@ -1,0 +1,36 @@
+{
+  "case": "gemv-fp32-card",
+  "core": {
+    "contexts": 2,
+    "cycles_per_unit_core": 2.125,
+    "limiting": [
+      {
+        "constraint": "core_issue_slots",
+        "detail": "issue utilization 1.00: the core issues nearly every cycle"
+      },
+      {
+        "constraint": "spacing",
+        "context_cycles": 32
+      },
+      {
+        "constraint": "not_picked",
+        "context_cycles": 1
+      }
+    ],
+    "predicted_cycles": 34,
+    "status": "ok"
+  },
+  "engine_version": "0.5.0",
+  "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "scenarios": [
+    {
+      "achieved_bandwidth_gbs_if_total": 186.1,
+      "bandwidth_gbs": 186.1,
+      "binding": "memory",
+      "compute_seconds": 0.030717588368336025,
+      "memory_seconds": 0.36926120098871573,
+      "total_seconds": 0.36926120098871573
+    }
+  ],
+  "status": "ok"
+}

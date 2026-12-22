@@ -1,0 +1,2465 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vpcmpd_rt",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L544",
+          "label": "L1_1",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 544
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L545",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 545
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L546",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 546
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L547",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 547
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L548",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 548
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L549",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 549
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L550",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 550
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L551",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 551
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L552",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 552
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L553",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 553
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L554",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 554
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L555",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 555
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L556",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 556
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L557",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 557
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L558",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 558
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L559",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 559
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L560",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 560
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L561",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 561
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L562",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 562
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L563",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 563
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L564",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 564
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L565",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 565
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L566",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 566
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L567",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 567
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L568",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 568
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L569",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 569
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L570",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 570
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L571",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 571
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L572",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 572
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L573",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 573
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L574",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 574
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L575",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 575
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L577",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 577,
+          "width": 64
+        },
+        {
+          "id": "L578",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 578
+        }
+      ]
+    },
+    {
+      "context": 1,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L544",
+          "label": "L1_1",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 544
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L545",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 545
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L546",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 546
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L547",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 547
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L548",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 548
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L549",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 549
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L550",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 550
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L551",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 551
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L552",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 552
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L553",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 553
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L554",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 554
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L555",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 555
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L556",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 556
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L557",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 557
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L558",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 558
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L559",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 559
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L560",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 560
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L561",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 561
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L562",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 562
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L563",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 563
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L564",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 564
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L565",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 565
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L566",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 566
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L567",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 567
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L568",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 568
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L569",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 569
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L570",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 570
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L571",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 571
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L572",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 572
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L573",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 573
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L574",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 574
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L575",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 575
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L577",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 577,
+          "width": 64
+        },
+        {
+          "id": "L578",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 578
+        }
+      ]
+    },
+    {
+      "context": 2,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L544",
+          "label": "L1_1",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 544
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L545",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 545
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L546",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 546
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L547",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 547
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L548",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 548
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L549",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 549
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L550",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 550
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L551",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 551
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L552",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 552
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L553",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 553
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L554",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 554
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L555",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 555
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L556",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 556
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L557",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 557
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L558",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 558
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L559",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 559
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L560",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 560
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L561",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 561
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L562",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 562
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L563",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 563
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L564",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 564
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L565",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 565
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L566",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 566
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L567",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 567
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L568",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 568
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L569",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 569
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L570",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 570
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L571",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 571
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L572",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 572
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L573",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 573
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L574",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 574
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L575",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 575
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L577",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 577,
+          "width": 64
+        },
+        {
+          "id": "L578",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 578
+        }
+      ]
+    },
+    {
+      "context": 3,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L544",
+          "label": "L1_1",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 544
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L545",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 545
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L546",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 546
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L547",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 547
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L548",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 548
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L549",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 549
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L550",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 550
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L551",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 551
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L552",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 552
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L553",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 553
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L554",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 554
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L555",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 555
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L556",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 556
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L557",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 557
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L558",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 558
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L559",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 559
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L560",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 560
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L561",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 561
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L562",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 562
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L563",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 563
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L564",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 564
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L565",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 565
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L566",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 566
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L567",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 567
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L568",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm0",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 568
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L569",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm1",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 569
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L570",
+          "op": "vpcmpd",
+          "ops": [
+            "k4",
+            "zmm2",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 570
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L571",
+          "op": "vpcmpd",
+          "ops": [
+            "k5",
+            "zmm3",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 571
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L572",
+          "op": "vpcmpd",
+          "ops": [
+            "k6",
+            "zmm4",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 572
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L573",
+          "op": "vpcmpd",
+          "ops": [
+            "k7",
+            "zmm5",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 573
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L574",
+          "op": "vpcmpd",
+          "ops": [
+            "k2",
+            "zmm6",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 574
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L575",
+          "op": "vpcmpd",
+          "ops": [
+            "k3",
+            "zmm7",
+            "zmm31",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 575
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L577",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 577,
+          "width": 64
+        },
+        {
+          "id": "L578",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 578
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

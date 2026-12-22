@@ -1,0 +1,70 @@
+{
+  "case": "w10-scatter",
+  "card_profile": "7120-class, window 10",
+  "unit": "TSC ticks per execution; median/min/max across sample rows",
+  "rows": [
+    {
+      "max_ticks_per_execution": 183.9671663652201,
+      "median_ticks_per_execution": 182.91208486368328,
+      "min_ticks_per_execution": 182.7856622392857,
+      "samples": 105,
+      "test": "scatter_all.rt",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 4568.622964905933,
+      "median_ticks_per_execution": 4545.705363603473,
+      "min_ticks_per_execution": 4530.14752170767,
+      "samples": 105,
+      "test": "scatter_scattered.rt",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 367.0329119109241,
+      "median_ticks_per_execution": 366.2580296795576,
+      "min_ticks_per_execution": 365.21489191353083,
+      "samples": 210,
+      "test": "scatter_all.rt",
+      "threads": 2
+    },
+    {
+      "max_ticks_per_execution": 6786.403616133519,
+      "median_ticks_per_execution": 6743.814464534075,
+      "min_ticks_per_execution": 6716.152990264256,
+      "samples": 210,
+      "test": "scatter_scattered.rt",
+      "threads": 2
+    },
+    {
+      "max_ticks_per_execution": 731.6300696565793,
+      "median_ticks_per_execution": 730.4819622226685,
+      "min_ticks_per_execution": 729.419408711829,
+      "samples": 420,
+      "test": "scatter_all.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 13194.240116355943,
+      "median_ticks_per_execution": 13172.654502181675,
+      "min_ticks_per_execution": 13160.95848208383,
+      "samples": 420,
+      "test": "scatter_scattered.rt",
+      "threads": 4
+    }
+  ],
+  "used_to_set_parameters": "per-thread-count differences; see parameters per-thread evidence",
+  "schema": "knc-twin.native-measurement/1",
+  "job_id": "window10-scatter-t2",
+  "measured_utc": "2026-11-16T13:32:00Z",
+  "kind": "scatter",
+  "results": [
+    {
+      "threads_per_core": 2,
+      "ticks_per_unit_per_thread": 425.17042899030116,
+      "cycles_per_line": 425.17042899030116,
+      "check": "ok",
+      "note": "Derived from scattered minus all-lines median / 15"
+    }
+  ],
+  "parameters": []
+}

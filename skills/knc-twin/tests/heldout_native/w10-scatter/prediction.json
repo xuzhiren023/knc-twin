@@ -1,0 +1,213 @@
+{
+  "case": "w10-scatter",
+  "engine_version": "0.5.0",
+  "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "scenario": null,
+  "unit": "32 scatter sites per body",
+  "variants": [
+    {
+      "assumptions": [
+        "static trace: loop 'L1_1' unrolled 8 times; the loop branch is taken 7 times and falls through once",
+        "static trace: loop 'L1_1' unrolled 16 times; the loop branch is taken 15 times and falls through once",
+        "fixed_level memory scenario: access levels are asserted by the scenario, so software prefetches change no access level and only cost issue slots",
+        "no code layout (records without encoding.bytes): prefix decode delays, alignment padding and encoding pairing limits are not modeled; convert a disassembly with scripts/from_binary.py to include them",
+        "instruction cache: code is assumed resident in the L1 instruction cache (steady-state hot region)",
+        "a taken forward branch, call or return costs the core 1 issue cycle(s) for the prefetch-buffer refill (R02 ch.4; S8-01 C10 fixed-direction row at four threads); loop back-edges pay nothing (S8-01 C9 at two threads); hidden at one thread by the same-context spacing",
+        "register results are available to any context's dependent instruction exactly latency cycles after issue; no bypass penalties beyond the measured latencies",
+        "no record carries encoding hints, so every V-eligible instruction is assumed to satisfy the R02 p.56 encoding pairing rules",
+        "scatter: first line uses gather/base occupancy; additional completion lines use the measured marginal scatter cost for the active context count"
+      ],
+      "completion_cycles": [
+        1815,
+        3631
+      ],
+      "functional": [
+        "not_run"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1567
+        },
+        {
+          "constraint": "resource",
+          "context_cycles": 496
+        }
+      ],
+      "predicted_cycles_per_unit": 227.0,
+      "status": "ok",
+      "trace_source": "static",
+      "variant": "scatter_all_t1"
+    },
+    {
+      "assumptions": [
+        "static trace: loop 'L1_1' unrolled 8 times; the loop branch is taken 7 times and falls through once",
+        "static trace: loop 'L1_1' unrolled 16 times; the loop branch is taken 15 times and falls through once",
+        "fixed_level memory scenario: access levels are asserted by the scenario, so software prefetches change no access level and only cost issue slots",
+        "no code layout (records without encoding.bytes): prefix decode delays, alignment padding and encoding pairing limits are not modeled; convert a disassembly with scripts/from_binary.py to include them",
+        "instruction cache: code is assumed resident in the L1 instruction cache (steady-state hot region)",
+        "a taken forward branch, call or return costs the core 1 issue cycle(s) for the prefetch-buffer refill (R02 ch.4; S8-01 C10 fixed-direction row at four threads); loop back-edges pay nothing (S8-01 C9 at two threads); hidden at one thread by the same-context spacing",
+        "register results are available to any context's dependent instruction exactly latency cycles after issue; no bypass penalties beyond the measured latencies",
+        "no record carries encoding hints, so every V-eligible instruction is assumed to satisfy the R02 p.56 encoding pairing rules",
+        "scatter: first line uses gather/base occupancy; additional completion lines use the measured marginal scatter cost for the active context count"
+      ],
+      "completion_cycles": [
+        47873.19865129869,
+        95745.19865129869
+      ],
+      "functional": [
+        "not_run"
+      ],
+      "limiting": [
+        {
+          "constraint": "resource",
+          "context_cycles": 61886
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 16927
+        }
+      ],
+      "predicted_cycles_per_unit": 5984.0,
+      "status": "ok",
+      "trace_source": "static",
+      "variant": "scatter_scattered_t1"
+    },
+    {
+      "assumptions": [
+        "static trace: loop 'L1_1' unrolled 8 times; the loop branch is taken 7 times and falls through once",
+        "static trace: loop 'L1_1' unrolled 16 times; the loop branch is taken 15 times and falls through once",
+        "fixed_level memory scenario: access levels are asserted by the scenario, so software prefetches change no access level and only cost issue slots",
+        "no code layout (records without encoding.bytes): prefix decode delays, alignment padding and encoding pairing limits are not modeled; convert a disassembly with scripts/from_binary.py to include them",
+        "instruction cache: code is assumed resident in the L1 instruction cache (steady-state hot region)",
+        "a taken forward branch, call or return costs the core 1 issue cycle(s) for the prefetch-buffer refill (R02 ch.4; S8-01 C10 fixed-direction row at four threads); loop back-edges pay nothing (S8-01 C9 at two threads); hidden at one thread by the same-context spacing",
+        "register results are available to any context's dependent instruction exactly latency cycles after issue; no bypass penalties beyond the measured latencies",
+        "no record carries encoding hints, so every V-eligible instruction is assumed to satisfy the R02 p.56 encoding pairing rules",
+        "scatter: first line uses gather/base occupancy; additional completion lines use the measured marginal scatter cost for the active context count"
+      ],
+      "completion_cycles": [
+        3586,
+        7170
+      ],
+      "functional": [
+        "not_run"
+      ],
+      "limiting": [
+        {
+          "constraint": "resource",
+          "context_cycles": 7070
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 3134
+        }
+      ],
+      "predicted_cycles_per_unit": 448.0,
+      "status": "ok",
+      "trace_source": "static",
+      "variant": "scatter_all_t2"
+    },
+    {
+      "assumptions": [
+        "static trace: loop 'L1_1' unrolled 8 times; the loop branch is taken 7 times and falls through once",
+        "static trace: loop 'L1_1' unrolled 16 times; the loop branch is taken 15 times and falls through once",
+        "fixed_level memory scenario: access levels are asserted by the scenario, so software prefetches change no access level and only cost issue slots",
+        "no code layout (records without encoding.bytes): prefix decode delays, alignment padding and encoding pairing limits are not modeled; convert a disassembly with scripts/from_binary.py to include them",
+        "instruction cache: code is assumed resident in the L1 instruction cache (steady-state hot region)",
+        "a taken forward branch, call or return costs the core 1 issue cycle(s) for the prefetch-buffer refill (R02 ch.4; S8-01 C10 fixed-direction row at four threads); loop back-edges pay nothing (S8-01 C9 at two threads); hidden at one thread by the same-context spacing",
+        "register results are available to any context's dependent instruction exactly latency cycles after issue; no bypass penalties beyond the measured latencies",
+        "no record carries encoding hints, so every V-eligible instruction is assumed to satisfy the R02 p.56 encoding pairing rules",
+        "scatter: first line uses gather/base occupancy; additional completion lines use the measured marginal scatter cost for the active context count"
+      ],
+      "completion_cycles": [
+        65025.35236158889,
+        130049.35236158888
+      ],
+      "functional": [
+        "not_run"
+      ],
+      "limiting": [
+        {
+          "constraint": "resource",
+          "context_cycles": 175997
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 33854
+        }
+      ],
+      "predicted_cycles_per_unit": 8128.0,
+      "status": "ok",
+      "trace_source": "static",
+      "variant": "scatter_scattered_t2"
+    },
+    {
+      "assumptions": [
+        "static trace: loop 'L1_1' unrolled 8 times; the loop branch is taken 7 times and falls through once",
+        "static trace: loop 'L1_1' unrolled 16 times; the loop branch is taken 15 times and falls through once",
+        "fixed_level memory scenario: access levels are asserted by the scenario, so software prefetches change no access level and only cost issue slots",
+        "no code layout (records without encoding.bytes): prefix decode delays, alignment padding and encoding pairing limits are not modeled; convert a disassembly with scripts/from_binary.py to include them",
+        "instruction cache: code is assumed resident in the L1 instruction cache (steady-state hot region)",
+        "a taken forward branch, call or return costs the core 1 issue cycle(s) for the prefetch-buffer refill (R02 ch.4; S8-01 C10 fixed-direction row at four threads); loop back-edges pay nothing (S8-01 C9 at two threads); hidden at one thread by the same-context spacing",
+        "register results are available to any context's dependent instruction exactly latency cycles after issue; no bypass penalties beyond the measured latencies",
+        "no record carries encoding hints, so every V-eligible instruction is assumed to satisfy the R02 p.56 encoding pairing rules",
+        "scatter: first line uses gather/base occupancy; additional completion lines use the measured marginal scatter cost for the active context count"
+      ],
+      "completion_cycles": [
+        7172,
+        14340
+      ],
+      "functional": [
+        "not_run"
+      ],
+      "limiting": [
+        {
+          "constraint": "resource",
+          "context_cycles": 38692
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 6268
+        }
+      ],
+      "predicted_cycles_per_unit": 896.0,
+      "status": "ok",
+      "trace_source": "static",
+      "variant": "scatter_all_t4"
+    },
+    {
+      "assumptions": [
+        "static trace: loop 'L1_1' unrolled 8 times; the loop branch is taken 7 times and falls through once",
+        "static trace: loop 'L1_1' unrolled 16 times; the loop branch is taken 15 times and falls through once",
+        "fixed_level memory scenario: access levels are asserted by the scenario, so software prefetches change no access level and only cost issue slots",
+        "no code layout (records without encoding.bytes): prefix decode delays, alignment padding and encoding pairing limits are not modeled; convert a disassembly with scripts/from_binary.py to include them",
+        "instruction cache: code is assumed resident in the L1 instruction cache (steady-state hot region)",
+        "a taken forward branch, call or return costs the core 1 issue cycle(s) for the prefetch-buffer refill (R02 ch.4; S8-01 C10 fixed-direction row at four threads); loop back-edges pay nothing (S8-01 C9 at two threads); hidden at one thread by the same-context spacing",
+        "register results are available to any context's dependent instruction exactly latency cycles after issue; no bypass penalties beyond the measured latencies",
+        "no record carries encoding hints, so every V-eligible instruction is assumed to satisfy the R02 p.56 encoding pairing rules",
+        "scatter: first line uses gather/base occupancy; additional completion lines use the measured marginal scatter cost for the active context count"
+      ],
+      "completion_cycles": [
+        130051.95911407135,
+        260099.95911407133
+      ],
+      "functional": [
+        "not_run"
+      ],
+      "limiting": [
+        {
+          "constraint": "resource",
+          "context_cycles": 806622
+        },
+        {
+          "constraint": "not_picked",
+          "context_cycles": 98306
+        }
+      ],
+      "predicted_cycles_per_unit": 16256.0,
+      "status": "ok",
+      "trace_source": "static",
+      "variant": "scatter_scattered_t4"
+    }
+  ]
+}

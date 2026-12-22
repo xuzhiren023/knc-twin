@@ -1,0 +1,74 @@
+{
+  "card_profile": "card-7120-measured",
+  "job_id": "claude-b24dd087310243e08274072aea418e97",
+  "kind": "timing",
+  "measured_utc": "2026-11-16",
+  "parameters": [
+    {
+      "name": "latency.vector_arith",
+      "note": "window 11; 32-site dependent chains: 128.75..128.82 ticks/body (~4.024..4.026/site); getexp+add pair 257.19/32 minus measured add=4 gives ~4.037; retain 4-cycle class",
+      "unit": "cycles",
+      "value": 4
+    },
+    {
+      "name": "latency.vector_long",
+      "note": "window 11; vrsqrt23ps dependent chain 193.1962/32 = 6.0374 ticks/site; retain 6-cycle class; vlog2ps/vexp223ps unmeasured",
+      "unit": "cycles",
+      "value": 6
+    }
+  ],
+  "results": [
+    {
+      "name": "stmxcsr_movl.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 42.29071374399019
+    },
+    {
+      "name": "vfixupnanps.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.025323072670836
+    },
+    {
+      "name": "vgetexpps_vaddps.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 8.037179645113028
+    },
+    {
+      "name": "vgetmantps.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.025431047219431
+    },
+    {
+      "name": "vgmaxps.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.023572317429574
+    },
+    {
+      "name": "vgminps.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.0249985159243336
+    },
+    {
+      "name": "vpblendmd.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.025277230040135
+    },
+    {
+      "name": "vpcmpd.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.025013565281051
+    },
+    {
+      "name": "vrsqrt23ps.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 6.037382314005719
+    },
+    {
+      "name": "vscaleps.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.025672689645755
+    }
+  ],
+  "schema": "knc-twin.native-measurement/1",
+  "window": 11
+}

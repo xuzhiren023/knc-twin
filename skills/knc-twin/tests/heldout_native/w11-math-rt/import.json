@@ -1,0 +1,60 @@
+{
+  "card_profile": "card-7120-measured",
+  "job_id": "claude-ab5293fffa88496f875b956ee46d1962",
+  "kind": "timing",
+  "measured_utc": "2026-11-16",
+  "results": [
+    {
+      "name": "stmxcsr.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 148.04778262599984
+    },
+    {
+      "name": "vfixupnanps.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.1933778425004515
+    },
+    {
+      "name": "vgetexpps.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.1949682370656785
+    },
+    {
+      "name": "vgetmantps.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.19417829054713
+    },
+    {
+      "name": "vgmaxps.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.191742239445326
+    },
+    {
+      "name": "vgminps.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.191484317061628
+    },
+    {
+      "name": "vpblendmd.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.191355168237517
+    },
+    {
+      "name": "vpcmpd.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.196789796682731
+    },
+    {
+      "name": "vrsqrt23ps.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.188757368029796
+    },
+    {
+      "name": "vscaleps.rt",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 4.200526099383977
+    }
+  ],
+  "schema": "knc-twin.native-measurement/1",
+  "window": 11
+}

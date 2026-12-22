@@ -1,0 +1,100 @@
+{
+  "baseline": "knc-switch-off",
+  "candidates": [
+    {
+      "coverage": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": null
+      },
+      "kernel": "donor-off.json",
+      "measured_seconds_per_call": 6.74927472451e-06,
+      "name": "donor-off",
+      "shape": "x87_sparse_rows_l1"
+    },
+    {
+      "coverage": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": null
+      },
+      "kernel": "knc-switch-off.json",
+      "measured_seconds_per_call": 6.85312310209e-06,
+      "name": "knc-switch-off",
+      "shape": "x87_sparse_rows_l1"
+    },
+    {
+      "coverage": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": null
+      },
+      "kernel": "knc-switch-on.json",
+      "measured_seconds_per_call": 6.85022532958e-06,
+      "name": "knc-switch-on",
+      "shape": "x87_sparse_rows_l1"
+    },
+    {
+      "coverage": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": null
+      },
+      "kernel": "knc-switch-off-two-nests.json",
+      "measured_seconds_per_call": 6.69109006424e-06,
+      "name": "knc-switch-off-two-nests",
+      "shape": "x87_sparse_rows_l1"
+    },
+    {
+      "coverage": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": null
+      },
+      "kernel": "knc-switch-on-contract-fast.json",
+      "measured_seconds_per_call": null,
+      "name": "knc-switch-on-contract-fast",
+      "shape": "x87_sparse_rows_l1"
+    },
+    {
+      "coverage": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": null
+      },
+      "kernel": "knc-switch-on-min4.json",
+      "measured_seconds_per_call": null,
+      "name": "knc-switch-on-min4",
+      "shape": "x87_sparse_rows_l1"
+    },
+    {
+      "coverage": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": null
+      },
+      "kernel": "knc-handwritten-policy.json",
+      "measured_seconds_per_call": null,
+      "name": "knc-handwritten-policy",
+      "shape": "x87_sparse_rows_l1"
+    }
+  ],
+  "frozen_profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "name": "S12-30 gate CSR variants (small CSR n=13 rows=32), three calls each",
+  "not_convertible": [],
+  "notes": [
+    "input: the gate's generator with seed 1; expected output exact (integer-valued data)",
+    "measured_seconds_per_call are the card's medians for the builds the gate timed (window 8)"
+  ],
+  "profile": "card-7120-measured",
+  "queue_uncertain": true,
+  "schema": "knc-twin.batch/1",
+  "too_close_fraction": 0.05
+}

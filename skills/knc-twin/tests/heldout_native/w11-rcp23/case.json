@@ -1,0 +1,15 @@
+{
+  "calibrates": [],
+  "kind": "compiled_kernel",
+  "optional_reciprocal_tables": true,
+  "scale": "core",
+  "schema": "knc-twin.heldout-case/3",
+  "unit": "captured reciprocal pair (functional validation only)",
+  "variants": [
+    {
+      "calibrates": [],
+      "kernel": "kernel.json",
+      "name": "captured_words"
+    }
+  ]
+}

@@ -1,0 +1,2337 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vgetmantps_rt",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L129",
+          "label": "L1_1",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 129
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L130",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 130
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L131",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 131
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L132",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 132
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L133",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 133
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L134",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 134
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L135",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 135
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L136",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 136
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L137",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 137
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L138",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 138
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L139",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 139
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L140",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 140
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L141",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 141
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L142",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 142
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L143",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 143
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L144",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 144
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L145",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 145
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L146",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 146
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L147",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 147
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L148",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 148
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L149",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 149
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L150",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 150
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L151",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 151
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L152",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 152
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L153",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 153
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L154",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 154
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L155",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 155
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L156",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 156
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L157",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 157
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L158",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 158
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L159",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 159
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L160",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 160
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L162",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 162,
+          "width": 64
+        },
+        {
+          "id": "L163",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 163
+        }
+      ]
+    },
+    {
+      "context": 1,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L129",
+          "label": "L1_1",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 129
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L130",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 130
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L131",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 131
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L132",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 132
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L133",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 133
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L134",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 134
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L135",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 135
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L136",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 136
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L137",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 137
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L138",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 138
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L139",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 139
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L140",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 140
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L141",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 141
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L142",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 142
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L143",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 143
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L144",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 144
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L145",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 145
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L146",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 146
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L147",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 147
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L148",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 148
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L149",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 149
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L150",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 150
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L151",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 151
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L152",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 152
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L153",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 153
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L154",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 154
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L155",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 155
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L156",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 156
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L157",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 157
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L158",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 158
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L159",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 159
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L160",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 160
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L162",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 162,
+          "width": 64
+        },
+        {
+          "id": "L163",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 163
+        }
+      ]
+    },
+    {
+      "context": 2,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L129",
+          "label": "L1_1",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 129
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L130",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 130
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L131",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 131
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L132",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 132
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L133",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 133
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L134",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 134
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L135",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 135
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L136",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 136
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L137",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 137
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L138",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 138
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L139",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 139
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L140",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 140
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L141",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 141
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L142",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 142
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L143",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 143
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L144",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 144
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L145",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 145
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L146",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 146
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L147",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 147
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L148",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 148
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L149",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 149
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L150",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 150
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L151",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 151
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L152",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 152
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L153",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 153
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L154",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 154
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L155",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 155
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L156",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 156
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L157",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 157
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L158",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 158
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L159",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 159
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L160",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 160
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L162",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 162,
+          "width": 64
+        },
+        {
+          "id": "L163",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 163
+        }
+      ]
+    },
+    {
+      "context": 3,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L129",
+          "label": "L1_1",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 129
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L130",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 130
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L131",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 131
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L132",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 132
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L133",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 133
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L134",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 134
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L135",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 135
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L136",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 136
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L137",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 137
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L138",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 138
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L139",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 139
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L140",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 140
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L141",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 141
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L142",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 142
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L143",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 143
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L144",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 144
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L145",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 145
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L146",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 146
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L147",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 147
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L148",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 148
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L149",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 149
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L150",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 150
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L151",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 151
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L152",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 152
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L153",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 153
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L154",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 154
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L155",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 155
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L156",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 156
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L157",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 157
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L158",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 158
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L159",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 159
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L160",
+          "op": "vgetmantps",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            {
+              "imm": 0
+            }
+          ],
+          "source": 160
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L162",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 162,
+          "width": 64
+        },
+        {
+          "id": "L163",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 163
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

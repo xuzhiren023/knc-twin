@@ -1,0 +1,21 @@
+{
+  "rows": [
+    {
+      "max_ticks_per_execution": 901.4764552305854,
+      "median_ticks_per_execution": 899.2897142917543,
+      "min_ticks_per_execution": 896.8483621719323,
+      "samples": 420,
+      "test": "scatter_all.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 16257.10657146635,
+      "median_ticks_per_execution": 16218.344175591696,
+      "min_ticks_per_execution": 16192.54330292212,
+      "samples": 420,
+      "test": "scatter_scattered.rt",
+      "threads": 4
+    }
+  ],
+  "schema": "knc-twin.catalog-rows/1"
+}

@@ -1,0 +1,388 @@
+{
+  "schema": "knc-twin.profile/1",
+  "id": "core-x100-measured",
+  "version": "0.5.0",
+  "kind": "core",
+  "extends": "knc-common",
+  "synthetic": false,
+  "description": "Knights Corner x100 core timing in core cycles: instruction latencies, pairing rules, unit occupancies, cache hit latencies, store and gather rules, TLB and L2-prefetcher parameters. Measured or derived on the GCC-KNC project's 7120-class card (S6-03, S8-01, S8-12, S12-31). Every x100 model (3120, 5110P, 7120) uses the same core design, so card profiles inherit this layer; on a card other than the 7120 the values are transferred, not re-measured there.",
+  "parameters": {
+    "latency.scalar_alu": {
+      "value": 1,
+      "unit": "cycles",
+      "status": "documented",
+      "source": "R17 slide 10; S6-03 scalar_add.lat 2.08 (<=2 bound)"
+    },
+    "latency.mask_op": {
+      "value": 1,
+      "unit": "cycles",
+      "status": "assumed",
+      "source": "S6-03 kand.lat 2.08 bounds it at <=2; 1 assumed like scalar",
+      "alternatives": [
+        2
+      ]
+    },
+    "latency.vector_arith": {
+      "value": 4,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 vaddps.lat 4.02, vmulps.lat 4.03, vfmadd213ps.lat 4.02, vpaddd.lat 4.03, vpxord.lat 4.03, vaddpd/vmulpd/vfmadd213pd 4.03, vcvtfxpntdq2ps/ps2dq 4.03; native job claude-b24dd087310243e08274072aea418e97, window 11; 32-site dependent chains: 128.75..128.82 ticks/body (~4.024..4.026/site); getexp+add pair 257.19/32 minus measured add=4 gives ~4.037; retain 4-cycle class",
+      "applies_to": "all vector arithmetic, logic, SP/DP FMA and dq<->ps conversions"
+    },
+    "latency.vector_long": {
+      "value": 6,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 vpermd.lat 6.04, vpermf32x4.lat 6.04, vrcp23ps.lat 6.04, swizzle_*.lat 6.04; native job claude-b24dd087310243e08274072aea418e97, window 11; vrsqrt23ps dependent chain 193.1962/32 = 6.0374 ticks/site; retain 6-cycle class; vlog2ps/vexp223ps unmeasured",
+      "applies_to": "permutes, swizzles, vrcp23ps, vrsqrt23ps measured; vlog2ps/vexp223ps remain assumed in this class"
+    },
+    "latency.vector_convert_df": {
+      "value": 7,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 vcvtfxpntpd2dq.lat 7.04, vcvtfxpntpd2udq.lat 7.05"
+    },
+    "latency.scalar_load_l1": {
+      "value": 3,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 l1.load_lat 3.03 (one thread)",
+      "uncertainty": "R08 and R17 slides 13-14 (whose wording differs) document 1 (or 2) cycles."
+    },
+    "latency.vector_load_l1": {
+      "value": 5,
+      "unit": "cycles, L1 hit plain vector load to dependent use",
+      "status": "derived",
+      "source": "S6-03 spill_reload.lat 12.11 = store-to-load path (7, from c9.memory.u1) + load-to-use; R08 documents 3 for vector loads",
+      "alternatives": [
+        3
+      ],
+      "uncertainty": "not isolated by a native row (a dependent plain vector-load chain is a native request candidate); 3 would make the spill/reload chain 10"
+    },
+    "latency.l2_hit": {
+      "value": 24,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 l2.load_lat 24.42 (one thread), 25.68 at four threads",
+      "alternatives": [
+        11
+      ],
+      "uncertainty": "R17 slide 14 documents 11 raw cycles; literature (R06, R08) measures 22-25."
+    },
+    "latency.agi_cycles": {
+      "value": 3,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 agi.gap0 3.11 vs 2.08 baseline at one thread: the dependent load issued one cycle after its earliest slot, i.e. address usable 3 cycles after the write issued; R01 p.19"
+    },
+    "latency.branch_mispredict_penalty": {
+      "value": 5,
+      "unit": "cycles per branch in the pseudorandom test",
+      "status": "measured",
+      "source": "S8-01 C10: 11.27 vs 6.22 ticks per branch at one thread (difference 5.05)",
+      "alternatives": [
+        10
+      ],
+      "uncertainty": "The test did not separate the miss rate; if half the branches missed, the penalty per miss is about 10. The model charges this value per branch the scenario marks mispredicted."
+    },
+    "latency.branch_taken_bubble": {
+      "value": 0,
+      "unit": "cycles",
+      "status": "derived",
+      "source": "S8-01 C9: loop costs about 2 ticks per vector op plus 2 per loop branch at one thread (the branch costs its issue slot only)"
+    },
+    "latency.scalar_imul": {
+      "value": 9,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S12-21 phase 1 (Xeon Phi 7120, one context, siblings idle): 9.06 to 9.08 timer ticks per multiply in a dependent chain, 32- and 64-bit, register and warm memory source; every sample between 9.057 and 9.094",
+      "uncertainty": "Timer ticks with the loop's decq and jnz included (64 multiplies per turn). The timer ran at 1.2320 GHz beside a reported core clock of 1.2381 GHz, so 9 is the nearest whole cycle count, not an exact reading. A latency shorter than the 9 cycles the multiplier is busy could not be told apart from it. 8- and 16-bit forms were not measured.",
+      "note": "R02 p.56 documents 10 cycles; this card gives 9.",
+      "alternatives": [
+        10
+      ]
+    },
+    "occupancy.scalar_imul": {
+      "value": 9,
+      "unit": "core cycles the multiplier is busy with one integer multiply",
+      "status": "measured",
+      "source": "S12-21 phase 1: eight independent chains cost 9.07 timer ticks per multiply, the same as one dependent chain (9.06 to 9.08), so multiplies do not overlap",
+      "note": "Measured with one context, idle siblings, and nothing but multiplies and the loop branch in the kernel. Not measured: what the other instructions of the multiplying context do meanwhile (imul.stalls_context), and sibling contexts, which are taken to share the one multiplier of the core (R02 p.56 places imul in the x87 unit; the x87 rows at two and four threads show one x87 unit per core) while their other instructions keep issuing."
+    },
+    "latency.x87_add": {
+      "value": 3,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 x87_add.lat 3.02"
+    },
+    "latency.x87_mul": {
+      "value": 3,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 x87_mul.lat 3.02"
+    },
+    "latency.x87_div": {
+      "value": 38,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S6-03 x87_div.lat 39.25, .rt 38.24; one divide per 38 cycles per core at four threads"
+    },
+    "occupancy.x87_mul": {
+      "value": 2,
+      "unit": "core cycles",
+      "status": "measured",
+      "source": "S6-03 x87_mul.rt 4.02 per thread at two threads (one per 2 cycles per core)"
+    },
+    "occupancy.x87_div": {
+      "value": 38,
+      "unit": "core cycles",
+      "status": "measured",
+      "source": "S6-03 x87_div.rt 151.76 per thread at four threads (37.9 per core)"
+    },
+    "latency.gather_first_line": {
+      "value": 11,
+      "unit": "cycles",
+      "status": "derived",
+      "source": "S6-03 gather_all.lat 15.10 per kmov/vpord/gather/jknzd link minus the vpord (4.02): the gathered data is ready 11 cycles after the gather issues. 0.2.x used 15, which counted the vpord twice.",
+      "note": "calibration row: gather_all.lat"
+    },
+    "occupancy.gather_cycles_per_line": {
+      "value": 7,
+      "unit": "core cycles per distinct line",
+      "status": "measured",
+      "source": "S6-03 gather_all.rt 7.08 per gather at one thread, 7.02 per core at four; gather_scattered (16 lines) 127 per core",
+      "uncertainty": "16 lines measured 127 per core, more than 16 x 7 = 112; the per-line figure is optimistic for scattered gathers.",
+      "note": "One cache line per gather execution (numerical_policy.gather_completion one_line): a re-executed gather also waits for the previous execution's data because the lanes merge into the destination (S6-03 gather_scattered.rt 175.14 = 16 x 11)."
+    },
+    "occupancy.vprefetch_l2_core_cycles": {
+      "value": 2,
+      "unit": "core cycles between vprefetch1 issues",
+      "status": "measured",
+      "source": "S8-01 C2: vprefetch1 4.52 per thread at two threads, 9.01 at four (about 2.25 per core); modeled as 2 (integer cycles)",
+      "uncertainty": "2.25 measured; the integer model understates by about 11%."
+    },
+    "latency.spill_reload_chain": {
+      "value": 12,
+      "unit": "cycles for a store followed by a dependent reload",
+      "status": "measured",
+      "source": "S6-03 spill_reload.lat 12.11 (one thread), 13.14 at four"
+    },
+    "latency.store_to_load_same_line": {
+      "value": 7,
+      "unit": "cycles after a store issues before a load of the same line sees the data",
+      "status": "derived",
+      "source": "S8-12 C9 memory chain u1 11.07 per link = folded-load add (4) + store-to-load path; spill_reload.lat 12.11 = path + plain load (5)",
+      "alternatives": [
+        3,
+        9
+      ]
+    },
+    "latency.x87_move": {
+      "value": 3,
+      "unit": "cycles",
+      "status": "assumed",
+      "source": "evidence E (estimate), inferred: same pipeline as the measured x87 add (S6-03 x87_add.lat 3.02), no KNC source for fld/fst/fxch/fldz; fld from memory uses the load latency instead",
+      "alternatives": [
+        1
+      ],
+      "uncertainty": "fxch may be cheaper; not measured"
+    },
+    "latency.x87_compare": {
+      "value": 3,
+      "unit": "cycles",
+      "status": "assumed",
+      "source": "assumed equal to the measured x87 add latency",
+      "alternatives": [
+        1,
+        4
+      ]
+    },
+    "tlb.l1_entries_4k": {
+      "value": 64,
+      "unit": "pages",
+      "status": "measured",
+      "source": "S8-12 C4 rerun (2026-11-08): loads cost L1 latency up to 64 4 KiB pages per core and about 29 ticks more beyond"
+    },
+    "tlb.l1_miss_penalty_cycles": {
+      "value": 29,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S8-12 C4 rerun: 31.76-31.79 vs 3.01-3.02 ticks per load at one thread",
+      "alternatives": [
+        91
+      ]
+    },
+    "latency.vector_load_merge_l1": {
+      "value": 5,
+      "unit": "cycles",
+      "status": "derived",
+      "source": "S6-03 masked_load.lat, masked_load_sparse.lat, convert_up.lat and convert_down.lat all equal spill_reload.lat (12.11): no measurable extra cost for the merge or conversion form",
+      "alternatives": [
+        12
+      ]
+    },
+    "l1.store_miss_stalls_context": {
+      "value": true,
+      "unit": "boolean",
+      "status": "measured",
+      "source": "S6-03 l2.store_normal 23.39 ticks per store at one thread (an L2-resident footprint): each store waits for its line; R08's 'except store misses' does not hold for this card/pattern",
+      "alternatives": [
+        false
+      ]
+    },
+    "store.nr_stall_cycles_resident": {
+      "value": 27,
+      "unit": "cycles per vmovnraps/vmovnrapd store (globally ordered no-read form), cache-resident line, per context",
+      "status": "measured",
+      "source": "S6-03 l1.store_stream 27.19, l2.store_stream 27.49 (one thread)"
+    },
+    "store.nr_stall_cycles_memory": {
+      "value": 157,
+      "unit": "cycles per vmovnraps/vmovnrapd store (globally ordered no-read form) to a non-resident line, per context",
+      "status": "measured",
+      "source": "S6-03 memory.store_stream 157.12/158.07/160.26 at 1/2/4 threads"
+    },
+    "store.nr_occupancy_core_cycles": {
+      "value": 9,
+      "unit": "core cycles",
+      "status": "derived",
+      "source": "S6-03 l1.store_stream 36.16 per thread at four threads / 4"
+    },
+    "store.ngo_occupancy_core_cycles": {
+      "value": 12.43,
+      "unit": "core cycles of the shared store path per vmovnrngoaps/vmovnrngoapd line (the issuing context does not stall)",
+      "status": "measured",
+      "source": "S8-01 C1, 16 MiB per core: 12.43 ticks per line at one thread; 50.00 per thread at four threads (12.5 per core)",
+      "uncertainty": "Measured on lines larger than the L2 only; the same cost is assumed for cache-resident lines. At unit and ring scale the write is also a transaction on its memory channel."
+    },
+    "l2.hw_prefetch_depth_lines": {
+      "value": 16,
+      "unit": "lines ahead per confirmed stream",
+      "status": "derived",
+      "source": "S6-03 memory.load_rt (sequential lines, hardware prefetcher only, 1.238 GHz), ticks per line at one, two and four threads: measured 37.35, 47.78 and 77.92. The model gives 36.7, 48.1 and 79.1 with depth 16; 39.5, 48.1 and 81.9 with 12; 50.6, 50.6 and 85.4 with 8; 36.7, 43.7 and 78.8 with 24. 16 is the smallest depth that reproduces the one-thread row and the only one of the four that keeps all three rows within 2%.",
+      "alternatives": [
+        8,
+        24
+      ]
+    },
+    "l2.hw_prefetch_outstanding_per_core": {
+      "value": 18,
+      "unit": "lines the L2 hardware prefetcher holds in flight for one core, shared in turn by its streams",
+      "status": "derived",
+      "source": "S6-03 memory.load_rt, no software prefetch, 1.238 GHz: 19.48 ticks per line per core at four threads = 18.3 lines in flight at the 357-cycle fill time; 24.0 per core at two threads (14.9 lines: two streams, each partly bound by its own thread)",
+      "alternatives": [
+        16,
+        24
+      ],
+      "uncertainty": "A count limit and a fixed issue interval (20 cycles, used up to 0.4.0) describe the idle rows equally. The count is kept because the rate then follows the fill time (same nanoseconds per line at 1.238 and 1.333 GHz; S18-135 no-hint reads under full load). Not measured under load directly: LEAD-REQUEST.md request 3."
+    },
+    "latency.gather_mask_cycles": {
+      "value": 2,
+      "unit": "cycles",
+      "status": "derived",
+      "source": "S6-03 gather_all.rt 7.08 per kmov/gather/jknzd unit: the completion-mask branch issues long before the 15-cycle data latency; 2 reproduces the row together with the 7-cycle gather unit occupancy",
+      "alternatives": [
+        7
+      ]
+    },
+    "pairing.x87_pairs_with_scalar": {
+      "value": false,
+      "unit": "boolean",
+      "status": "measured",
+      "source": "S12-31 microbench, card windows 3 and 5 (2026-11-15): moving faddp out from between cmp and jg saves one issue per iteration (adj_0 and mid_0 -44.8/-45.6 ns per 27-product row, 1.66 ns per iteration); an x87 instruction issues alone",
+      "note": "calibration rows: S12-31 gas_0, adj_0"
+    },
+    "pairing.v_nop_pairs": {
+      "value": false,
+      "unit": "boolean",
+      "status": "measured",
+      "source": "S12-31 microbench window 5: fifteen single-byte NOPs before the loop cost 22.7 ns per row, 1.51 ns (one issue) each; S6-03 agi.gap1-4 for the U side",
+      "note": "calibration row: S12-31 one_15"
+    },
+    "pairing.load_store_pair": {
+      "value": true,
+      "unit": "boolean",
+      "status": "derived",
+      "source": "S6-03 spill_reload.rt at four threads: 1.07 core cycles per vector store plus reload, so a U-pipe load and a V-pipe store issue in one cycle; the L1 access limit is applied to loads only",
+      "note": "calibration row: spill_reload.rt (2 and 4 threads)"
+    },
+    "store.load_after_store_interlock_cycles": {
+      "value": 4,
+      "unit": "cycles after a store before the same context may issue a load",
+      "status": "derived",
+      "source": "S6-03 spill_reload.rt 4.20/4.26 per pair at two/four threads and S8-12 C9 memory chains u2/u4 8.56/8.30 per link at one thread (two issues plus four cycles); vector rows only, applied to scalar stores as well (assumed)",
+      "uncertainty": "spill_reload.rt at one thread measures 5.09, one cycle more than this rule gives; the two-thread C9 memory rows (12.03, 11.01) are 3 to 4 cycles above it",
+      "alternatives": [
+        5,
+        3
+      ],
+      "note": "calibration rows: spill_reload.rt (2, 4 threads), c9.memory.u2, c9.memory.u4 (1 thread)"
+    },
+    "store.load_after_store_interlock_scope": {
+      "value": "vector_store_any_line",
+      "unit": "rule: same_line | vector_store_any_line | any",
+      "status": "derived",
+      "source": "By kind of store. After an ordinary store from a vector register every load of the context waits, whatever line it reads: S8-12 C9 memory chains with two and four independent load-add-store chains on neighbouring lines cost 8.56 and 8.30 ticks per update (c9.memory.u2, c9.memory.u4, one thread); two issues plus the four-cycle wait is 8.0, and a wait for the stored line only gives 7.0 and 6.5. After a scalar or x87 store only a load of a line that store wrote waits: the S15-68 bandwidth probe's one-core rows (Turbo on, 2 MiB pages), whose worker loop stores and reloads scalars around every kernel call, are within +0.9%, -0.1%, -8.1%, +0.7% and -0.2% of block@1, block (two threads), conc1@1, conc2 and conc1 (two threads) with that rule and -17.4%, -5.9% and -3.1% on the last three when every load waits. No-read stores (vmovnr*) are held to the stored-line rule as well: the one-core store rows move by 0.2% at most either way. The compiled held-out cases move by less than 0.1% between the rules.",
+      "alternatives": [
+        "same_line",
+        "any"
+      ],
+      "uncertainty": "the scalar part rests on whole-loop rates, not on an instruction-level measurement; no row separates the rules for no-read stores, x87 stores or a scalar load after a vector store; LEAD-REQUEST.md request 7 measures the pairs directly"
+    },
+    "frontend.taken_branch_core_bubble_cycles": {
+      "value": 1,
+      "unit": "core issue cycles lost after a taken branch",
+      "status": "derived",
+      "source": "S8-01 C10 fixed-direction row: 6.22 per branch at one thread, 17.02 at four (three issues plus about one core cycle per unit); R02 ch.4 one-clock refill bubble. Hidden at one thread by the same-context spacing. Scope: forward transfers only (S8-01 C9 register chains at two threads show no cost for the loop back-edge).",
+      "note": "calibration rows: c10.branch.fixed (4 threads) for the value; c9.vector.u1/u2/u4 (2 threads: 4.02/3.01/2.51 per update, no cycle lost per iteration) for the scope: forward taken branches, calls and returns only, not loop back-edges"
+    },
+    "x87.mem_operand_serializes": {
+      "value": true,
+      "unit": "boolean",
+      "status": "derived",
+      "source": "S12-31 microbench (card windows 3 and 5): the row loop costs two cycles per issue plus a constant whatever follows fmull (faddp directly, or add and cmp first), so the instructions after an x87 memory-operand instruction do not issue while it completes",
+      "note": "calibration rows: S12-31 gas_0, adj_0"
+    },
+    "imul.stalls_context": {
+      "value": true,
+      "unit": "boolean",
+      "status": "assumed",
+      "source": "not measured directly: whether the other instructions of a context wait while its integer multiply runs. Taken as true for an in-order core. The S12-21 kernel held only multiplies and the loop branch: with the wait the twin gives 9.06 per multiply and without it 9.00, against 9.06 to 9.08 measured, a difference no larger than the clock uncertainty of that run",
+      "alternatives": [
+        false
+      ]
+    },
+    "latency.x87_load": {
+      "value": 3,
+      "unit": "cycles from issue until the loaded value is on the x87 stack",
+      "status": "derived",
+      "source": "S12-31 gas_0 488.9 and adj_0 433.5 cycles per 27-product row fix the sum of this value and the fmull memory form (operand read plus multiply) at 7 cycles; the split 3 + (1 + 3) keeps the measured x87 multiply latency of 3 and the documented one-cycle scalar load (R08)",
+      "uncertainty": "only the sum is measured",
+      "note": "calibration rows: S12-31 gas_0, adj_0"
+    },
+    "latency.x87_mem_operand_load": {
+      "value": 1,
+      "unit": "cycles for the memory operand of an x87 arithmetic instruction before the operation starts",
+      "status": "derived",
+      "source": "see latency.x87_load: the sum is measured, the split is assumed (R08: one-cycle scalar load)",
+      "uncertainty": "only the sum with latency.x87_load is measured",
+      "note": "calibration rows: S12-31 gas_0, adj_0"
+    },
+    "occupancy.scatter_cycles_per_line_by_contexts": {
+      "source": "t1: measured slope (scatter_scattered - scatter_all)/(32*15) of window-11 import job claude-9ff69c42d2f445e1ab72247e84215189. t2, t4: fitted by the lead (T1-09, 2026-11-16) so the engine's worst-context completion reproduces the window-10 catalog rows (scatter-import.json jobs window10-scatter-t2 / t4): raw slopes 16.37 and 31.91 cycles/line double and quadruple the prediction because the engine serializes the contexts on the shared gather/scatter unit",
+      "status": "derived",
+      "uncertainty": "t2 reproduces its row within 2.2%, t4 within 0.3%; no held-out row at 2 or 4 contexts yet",
+      "unit": "cycles/line by active contexts",
+      "value": {
+        "1": 11.198651298694818,
+        "2": 7.352361588891033,
+        "4": 7.959114071338947
+      },
+      "note": "Shared gather/scatter unit cost per completion line by active context count. 1 context includes the single-context pipeline bubble (11.2); at 2 and 4 contexts the unit is kept busy by the other contexts and the fitted cost is about 8 cycles/line (7.35, 7.96). Fitted to the rows it is checked against, so these are not held-out evidence; 3 contexts interpolates 2 and 4. Mechanism (arbitration between contexts) is not modeled: rule, not simulation (owner 2026-11-16)."
+    }
+  },
+  "native_measurement_ids": [
+    "claude-9ff69c42d2f445e1ab72247e84215189",
+    "claude-b24dd087310243e08274072aea418e97"
+  ]
+}

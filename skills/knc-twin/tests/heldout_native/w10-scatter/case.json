@@ -1,0 +1,52 @@
+{
+  "calibrates": [
+    "occupancy.scatter_cycles_per_line"
+  ],
+  "description": "Window 11 scatter: 32 sites/body, each with its mask-completion loop; 1-thread delta calibrates occupancy; siblings validate contention.",
+  "kind": "catalog_microbenchmark",
+  "scale": "core",
+  "schema": "knc-twin.heldout-case/3",
+  "unit": "32 scatter sites per body",
+  "variants": [
+    {
+      "calibrates": [
+        "occupancy.scatter_cycles_per_line"
+      ],
+      "kernel": "kernels/scatter_all_t1.json",
+      "name": "scatter_all_t1",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "occupancy.scatter_cycles_per_line"
+      ],
+      "kernel": "kernels/scatter_scattered_t1.json",
+      "name": "scatter_scattered_t1",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/scatter_all_t2.json",
+      "name": "scatter_all_t2",
+      "threads_per_core": 2
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/scatter_scattered_t2.json",
+      "name": "scatter_scattered_t2",
+      "threads_per_core": 2
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/scatter_all_t4.json",
+      "name": "scatter_all_t4",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/scatter_scattered_t4.json",
+      "name": "scatter_scattered_t4",
+      "threads_per_core": 4
+    }
+  ]
+}

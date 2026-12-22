@@ -1,0 +1,1126 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsi": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "x87_fcoms_rt",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L47",
+          "label": "L1_1",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 47
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L48",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 48
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L49",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 49
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L50",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 50
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L51",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 51
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L52",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 52
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L53",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 53
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L54",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 54
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L55",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 55
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L56",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 56
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L57",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 57
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L58",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 58
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L59",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 59
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L60",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 60
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L61",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 61
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L62",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 62
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L63",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 63
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L64",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 64
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L65",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 65
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L66",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 66
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L67",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 67
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L68",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 68
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L69",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 69
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L70",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 70
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L71",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 71
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L72",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 72
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L73",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 73
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L74",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 74
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L75",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 75
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L76",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 76
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L77",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 77
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L78",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 78
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L80",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 80,
+          "width": 64
+        },
+        {
+          "id": "L81",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 81
+        }
+      ]
+    },
+    {
+      "context": 1,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L47",
+          "label": "L1_1",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 47
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L48",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 48
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L49",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 49
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L50",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 50
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L51",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 51
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L52",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 52
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L53",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 53
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L54",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 54
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L55",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 55
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L56",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 56
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L57",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 57
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L58",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 58
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L59",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 59
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L60",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 60
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L61",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 61
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L62",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 62
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L63",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 63
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L64",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 64
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L65",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 65
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L66",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 66
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L67",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 67
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L68",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 68
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L69",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 69
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L70",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 70
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L71",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 71
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L72",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 72
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L73",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 73
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L74",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 74
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L75",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 75
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L76",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 76
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L77",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 77
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L78",
+          "op": "fcoms",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 78
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L80",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 80,
+          "width": 64
+        },
+        {
+          "id": "L81",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 81
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

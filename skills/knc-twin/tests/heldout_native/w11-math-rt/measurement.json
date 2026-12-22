@@ -1,0 +1,99 @@
+{
+  "job_id": "claude-ab5293fffa88496f875b956ee46d1962",
+  "per_variant": {
+    "stmxcsr_rt": 4737.529044031995,
+    "vfixupnanps_rt": 134.18809096001445,
+    "vgetexpps_rt": 134.2389835861017,
+    "vgetmantps_rt": 134.21370529750817,
+    "vgmaxps_rt": 134.13575166225044,
+    "vgminps_rt": 134.12749814597208,
+    "vpblendmd_rt": 134.12336538360054,
+    "vpcmpd_rt": 134.2972734938474,
+    "vrsqrt23ps_rt": 134.04023577695347,
+    "vscaleps_rt": 134.41683518028725
+  },
+  "rows": [
+    {
+      "max_ticks_per_execution": 4757.505901995806,
+      "median_ticks_per_execution": 4737.529044031995,
+      "min_ticks_per_execution": 4634.655470994797,
+      "samples": 420,
+      "test": "stmxcsr.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 136.77473958731898,
+      "median_ticks_per_execution": 134.18809096001445,
+      "min_ticks_per_execution": 132.18831135041154,
+      "samples": 420,
+      "test": "vfixupnanps.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 136.98135349465176,
+      "median_ticks_per_execution": 134.2389835861017,
+      "min_ticks_per_execution": 132.30898665607398,
+      "samples": 420,
+      "test": "vgetexpps.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 137.52588203210584,
+      "median_ticks_per_execution": 134.21370529750817,
+      "min_ticks_per_execution": 132.21742694221166,
+      "samples": 420,
+      "test": "vgetmantps.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 136.84997373484674,
+      "median_ticks_per_execution": 134.13575166225044,
+      "min_ticks_per_execution": 132.21177259311068,
+      "samples": 420,
+      "test": "vgmaxps.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 136.3680440779473,
+      "median_ticks_per_execution": 134.12749814597208,
+      "min_ticks_per_execution": 132.25037854605878,
+      "samples": 420,
+      "test": "vgminps.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 137.41097720395217,
+      "median_ticks_per_execution": 134.12336538360054,
+      "min_ticks_per_execution": 132.20558660734076,
+      "samples": 420,
+      "test": "vpblendmd.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 137.79548620832168,
+      "median_ticks_per_execution": 134.2972734938474,
+      "min_ticks_per_execution": 132.23956625204974,
+      "samples": 420,
+      "test": "vpcmpd.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 136.96461171559594,
+      "median_ticks_per_execution": 134.04023577695347,
+      "min_ticks_per_execution": 132.25814716575965,
+      "samples": 420,
+      "test": "vrsqrt23ps.rt",
+      "threads": 4
+    },
+    {
+      "max_ticks_per_execution": 137.11661923733638,
+      "median_ticks_per_execution": 134.41683518028725,
+      "min_ticks_per_execution": 132.2107871036861,
+      "samples": 420,
+      "test": "vscaleps.rt",
+      "threads": 4
+    }
+  ],
+  "source_log": ".work/_shared/calib-w10/out/B-math-rt-t4.out",
+  "window": 11
+}

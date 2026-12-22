@@ -1,0 +1,519 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vgmaxps_lat",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "id": "L327",
+          "label": "L1_1",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 327
+        },
+        {
+          "id": "L328",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 328
+        },
+        {
+          "id": "L329",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 329
+        },
+        {
+          "id": "L330",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 330
+        },
+        {
+          "id": "L331",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 331
+        },
+        {
+          "id": "L332",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 332
+        },
+        {
+          "id": "L333",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 333
+        },
+        {
+          "id": "L334",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 334
+        },
+        {
+          "id": "L335",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 335
+        },
+        {
+          "id": "L336",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 336
+        },
+        {
+          "id": "L337",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 337
+        },
+        {
+          "id": "L338",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 338
+        },
+        {
+          "id": "L339",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 339
+        },
+        {
+          "id": "L340",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 340
+        },
+        {
+          "id": "L341",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 341
+        },
+        {
+          "id": "L342",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 342
+        },
+        {
+          "id": "L343",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 343
+        },
+        {
+          "id": "L344",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 344
+        },
+        {
+          "id": "L345",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 345
+        },
+        {
+          "id": "L346",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 346
+        },
+        {
+          "id": "L347",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 347
+        },
+        {
+          "id": "L348",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 348
+        },
+        {
+          "id": "L349",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 349
+        },
+        {
+          "id": "L350",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 350
+        },
+        {
+          "id": "L351",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 351
+        },
+        {
+          "id": "L352",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 352
+        },
+        {
+          "id": "L353",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 353
+        },
+        {
+          "id": "L354",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 354
+        },
+        {
+          "id": "L355",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 355
+        },
+        {
+          "id": "L356",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 356
+        },
+        {
+          "id": "L357",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 357
+        },
+        {
+          "id": "L358",
+          "op": "vgmaxps",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 358
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L360",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 360,
+          "width": 64
+        },
+        {
+          "id": "L361",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 361
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

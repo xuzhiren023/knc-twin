@@ -1,0 +1,117 @@
+{
+  "expected": {
+    "registers": {
+      "0": {
+        "zmm1": {
+          "u32": [
+            1065353216,
+            1064366323,
+            1063489084,
+            1062704186,
+            1061997778,
+            1061358647,
+            1060777618,
+            1060247114,
+            1059760818,
+            1059313426,
+            1058900448,
+            1058518062,
+            1058162989,
+            1057832403,
+            1057523856,
+            1057235216
+          ]
+        },
+        "zmm2": {
+          "u32": [
+            1065353216,
+            1064852291,
+            1064393713,
+            1063971832,
+            1063582001,
+            1063220358,
+            1062883662,
+            1062569170,
+            1062274544,
+            1061997777,
+            1061737136,
+            1061491112,
+            1061258388,
+            1061037809,
+            1060828352,
+            1060629113
+          ]
+        }
+      }
+    }
+  },
+  "init": {
+    "registers": {
+      "zmm0": {
+        "u32": [
+          1065353216,
+          1065877503,
+          1066401790,
+          1066926077,
+          1067450364,
+          1067974651,
+          1068498938,
+          1069023225,
+          1069547512,
+          1070071799,
+          1070596086,
+          1071120373,
+          1071644660,
+          1072168947,
+          1072693234,
+          1073217521
+        ]
+      }
+    }
+  },
+  "name": "window11-reciprocal-capture",
+  "numerical_policy": {
+    "reciprocal_tables": {
+      "vrcp23ps": {
+        "entries": 8388608,
+        "exponent_scaling_verified": true,
+        "file": "claude-e9542f61cdb846d79c54857ba1a758aa-vrcp23ps.bin",
+        "source": "native capture claude-e9542f61cdb846d79c54857ba1a758aa (2026-11-16) on card-7120-measured",
+        "status": "measured"
+      },
+      "vrsqrt23ps": {
+        "entries": 16777216,
+        "exponent_scaling_verified": true,
+        "file": "claude-e9542f61cdb846d79c54857ba1a758aa-vrsqrt23ps.bin",
+        "source": "native capture claude-e9542f61cdb846d79c54857ba1a758aa (2026-11-16) on card-7120-measured",
+        "status": "measured"
+      }
+    }
+  },
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "op": "vrcp23ps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ]
+        },
+        {
+          "op": "vrsqrt23ps",
+          "ops": [
+            "zmm2",
+            "zmm0"
+          ]
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one captured reciprocal pair"
+  }
+}

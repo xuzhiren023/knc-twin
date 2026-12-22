@@ -1,0 +1,366 @@
+# knc-twin changelog
+
+Every change to this working copy is recorded here, newest version first. Each engine fix names
+the test that failed before it and passes after it.
+
+## 0.5.0 (2026-12-22)
+
+Engine version 0.4.0 -> 0.5.0. Profile hash of `card-7120-measured` 2058f0ec... -> e69b77c7...
+(states of this work that were recorded and replaced: 6ebc42d4..., 6e8ab49f..., 5057a61f...,
+78c29f21...; the last is the state before the integer multiply was corrected (K27): it differs
+from the final one in three parameters of the multiply, and the two records differ in 41
+several-thread points of the characterization catalog, listed under "Held-out record").
+The issue ids are those of the list below ("Known issues found at 0.4.0"); K17 to K35 and M16
+were found while fixing, K24 to K28 in tickets and notes of the project that had used 0.4.0.
+Every engine fix names the test that failed before it and passes after.
+
+### Core scale: defects fixed
+
+| id | fix | test (red before, green after) |
+|---|---|---|
+| K01 | `schedule` writes `result_class` as a dictionary with `class` and `reasons`, like every other command | `test_v05_fixes.TestScheduleResultClass` |
+| K02 | `vmovnrngoaps`/`vmovnrngoapd` do not stall their thread: one line per `store.ngo_occupancy_core_cycles` (12.43, S8-01 C1) of the core's store path. The ordered forms keep their 27- and 157-cycle stalls. One core now writes 5.76 GB/s with one thread and 5.84 with two against 5.63 and 5.86 measured (was 0.5 GB/s per thread) | `TestStreamingStores` (3 tests) |
+| K03 | `vprefetchnta` and `vprefetchenta` are first-level hints (R01 p.164) | `TestHintClasses` |
+| K04 | Two request limits instead of one: eight first-level fills (`l1.outstanding_demand_misses_per_core`: demand misses and first-level hints), and 24 lines on their way from off-core (`l2.outstanding_read_requests_per_core`: second-level hints and hardware prefetches wait for room, demand misses are counted and never wait). The threads of a core share both. One core with 8/64-line hints reads 5.38 GB/s against 5.33 measured (was 1.77) | `TestRequestWindows` (5 tests) |
+| K05 | The hardware prefetcher is trained by demand accesses that miss the L1 only. Hint recipes now rank as measured: near-only 1.83 against 1.98 GB/s, far-only 2.65 against 2.92 | `TestPrefetcherTraining` (2 tests) |
+| K06 | The per-core service interval (`memory.core_service_cycles_per_line`, 20 cycles) is removed from the engine and from five profiles. The prefetcher holds `l2.hw_prefetch_outstanding_per_core` (18) lines in flight instead; `scenario.memory.memory_service` now switches that limit. `memory.load_rt` at four threads +9.2% -> +1.4% | `TestRequestWindows.test_hinted_stream_holds_the_window_in_flight`, `test_bounds`, `test_extended` (changed expectations) |
+| K07 | Follows from K04: `bounds --scale card` fed with the twin's one-core hinted stream is bound by memory and within 5% of the 188.2 GB/s measured (was compute-bound at 106) | `TestCardBoundFromOneCoreStream` |
+| K11 (core part) | `latency.memory` is the measured 357 cycles (was 328 = 357 minus a TLB miss); the TLB sub-model charges no penalty on a fill from memory, and knows the eight 2 MiB entries (`tlb.l1_entries_2m`, R01 p.22). 2 MiB pages: `scenario.memory.page_bytes` | `TestMemoryLatency` (2 tests) |
+| K17 | Found on the HPCG 104-cubed rows: the hardware prefetcher kept one stream per 4 KiB page. It keeps sixteen streams, each inside one page, and a page can hold several; a new stream asks for the next line. The eight builds went from +3.4..+4.1% to +0.5..+1.2% and are calibration rows since (they set the rule) | `TestPrefetcherStreams` (3 tests) |
+| K18 | The wait of a load after a store applied to every load after every store. It now depends on the kind of store (`store.load_after_store_interlock_scope`, `vector_store_any_line`): after an ordinary store from a vector register every load of the thread waits (c9.memory.u2/u4: 8.56 and 8.30 measured, 8.0 in the twin; 7.0 and 6.5 if only the stored line waited); after a scalar, x87 or no-read store only a load of a line that store wrote. The one-core probe rows, whose loop stores and reloads scalars around every kernel call, need the second half: conc1@1 -17.4% -> -8.1%, conc2 -5.9% -> +0.7%, conc1 -3.1% -> -0.2%. The values `any` (the 0.4.0 rule) and `same_line` remain as alternatives; any other value is refused. An interim state of this work used `same_line` (hash 6ebc42d4...); it was dropped because it put the two C9 rows at -18% and -22% | `test_v05_fixes.TestLoadAfterStore` (5 tests), `test_v05_card.TestLoadAfterStoreInterlock` (3 tests) |
+| K19 | The w11-div10 kernels need reciprocal words captured on the card, a local file that is not part of the skill. Without it the case stopped the whole held-out record with an error, and recording w11-rcp23 overwrote the earlier record with the word "skipped". Both cases are now skipped with the reason, and recording keeps the record made with the tables | `TestHeldoutCasesWithLocalTables` (2 tests) |
+| A01 | Both adapters write one named default unit (`kernel.ADAPTER_DEFAULT_UNIT`) instead of "TODO: define the unit", and a prediction on such a kernel says that its per-unit figure rests on the adapter's default | `TestAdapterUnit` (3 tests) |
+
+### Defects recorded in the project's notes, found late
+
+The skill's own records did not hold these. They were on file against 0.4.0 in tickets and
+research notes of the project and were found by reading those after the list below was closed.
+
+| id | fix | test (red before, green after) |
+|---|---|---|
+| K24 | `scripts/from_gcc_s.py` read a data directive only when a space followed its name. GCC writes a tab, so every constant of a compiler file came out empty and a rip-relative load of it read zero (ticket S15-13). Directives are now split at any white space | `test_v05_fixes.TestDataDirectiveSeparator` (2 tests) |
+| K25 | The eight-lane gathers and scatters (`vgatherdpd`, `vpgatherdq`, `vscatterdpd`, `vpscatterdq`) use mask bits 7:0 and zero bits 15:8 when they finish. The twin cleared the completed lanes only, so a mask set by `kxnor` never reached zero and the completion loop ran into the step budget (S15-13) | `TestEightLaneCompletionMask` (3 tests) |
+| K26 | Found while testing K25: an expected memory block of exactly sixteen 64-bit values was taken for the sixteen lanes of a register and paired up a second time, so a correct result was reported as a mismatch and the upper eight values were never compared | `TestExpectedMemoryOfSixteenQuadwords` (3 tests) |
+| K27 | A scalar `imul` had its documented latency of 10 cycles and any number of multiplies could be in flight. The card measured 9.06 to 9.08 timer ticks per multiply for one dependent chain and the same for eight independent chains, with a register or a memory source, 32 and 64 bits (S12-21 phase 1; the twin gave 10.00, 2.03 for eight chains and 3.02 for the memory form). Now a multiply holds the core's one multiplier, which is the x87 unit's (R02 p.56), for `occupancy.scalar_imul` cycles and delivers after `latency.scalar_imul` (both 9, measured); x87 multiplies, divides and square roots wait for the same unit; a memory-source multiply is a multiply with a folded load, no longer a plain load; `bounds` knows the multiplier. The twin gives 9.062 on all eight measured rows (-0.20% to 0.00%). Not measured and stated in every run that multiplies: the multiplying thread issues nothing else meanwhile (`imul.stalls_context`, assumed, switchable), sibling threads keep issuing, and the multiplies of all threads of a core take turns (card request 14) | `TestIntegerMultiplyIsNotPipelined` (6 tests) |
+| K28 | A scatter pass was on record as 365.8 cycles per key in the twin against 75 on the card, "although every target line was declared warm" (S15-52). The declarations were honoured for scalar stores, read-modify-write and scatters. The lines could not stay: the sampled keys start with 1024 bucket pointers exactly 32 KiB apart, which share one first-level set and two second-level sets, a set holds eight lines, and the twin dropped the rest without a word. Lines declared warm that do not get their level are now counted (`prediction.memory.warm_lines`: `declared`, `in_l1`, `in_l2_only`, `not_resident`) and named in the assumptions, with the reason and with the limit of the twin's set index behind 4 KiB pages. No timing rule changed | `TestWarmLinesThatDoNotFit` (4 tests) |
+| K29 | Found while tracing K28: a store holds its thread until its line has arrived, which the card measured for lines in the second-level cache (S6-03 `l2.store_normal`). The twin applies the rule to a line that comes from memory, where it costs the whole memory latency per store and was never measured, and it said nothing. A run in which this happens now states the extension in its assumptions, at core, unit and ring scale (card request 15 measures it) | `TestAStoreToALineFromMemorySaysWhatItAssumes` (4 tests) |
+| K30 | Four places took the time with `datetime.utcnow()`, which Python 3.12 reports as deprecated on stderr of every command. One helper pair in `scripts/knc_model/util.py` (`utc_now_iso`, `utc_stamp`) replaces them | `TestClockCalls` (2 tests) |
+| K31 | `references/card-validation.json` kept each row's result class as its result file held it. An estimate quotes the errors measured outside the scopes and a forecast quotes its scope's evidence, both as the profile stated them when the run was made, and those texts are written from the outcome of the comparison. After K27 moved the store rows the record therefore stated two error ranges for the same rows (-15.3% to +26.9% in 20 rows, -15.2% to +27.7% in its summary) and an evidence text one comparison old in 48 forecasts. `scripts/card_report.py` now quotes the profile's text of today; no figure and no verdict changes, and the document says so | `test_v05_card.TestCardReport.test_a_stored_reason_quotes_the_measured_errors_as_the_profile_states_them_today` |
+| K32 | The generated description of ten store rows read "each store tos its own contiguous share" | `test_v05_card.TestCardReport.test_the_description_of_a_case_reads_as_a_sentence` |
+| K33 | A test of this version, not the engine: `test_v05_jobs.TestOrderedRun.test_never_more_tasks_at_once_than_processes` gave the worker processes one second to start and to finish two tasks. It failed once, in a run of the whole suite in one process on a busy host, and left a thread behind that later reported stopped workers. It now waits for the workers' fourth task instead of a fixed time and closes its plan whatever happens | `test_v05_jobs.TestOrderedRun.test_the_same_when_the_workers_need_long_to_start` |
+| K34 | The record repeats six rows with every active core in detail (the check on the mirror cores), and neither an option nor a document said which six: the only way to them was an `--only` expression. Plain `--mode full` repeats all 79 rows with more than eight active cores that way, which takes many times longer and puts a second figure on each of them in the report. Found when the closing run of this work was started that way by mistake; it was stopped after five minutes and its files stayed out of the record. `--mode check` names the six rows and `references/card-validation.md` gives the command | `test_v05_card.TestMirrorCheckRows` (3 tests) |
+
+Recorded in the same notes and still open, each named in `references/validation.md` ("Recorded in
+the project's notes and still open"): compiled WRF physics variants 19% to 24% high on one thread
+(the kernels are not part of the skill, so there is no row and no cause); `valignd`; the
+one-operand `imul` and `mul`; `delay`; a thread that follows another thread's position (helper
+threads); a block that starts with values on the x87 stack needs `init.x87`.
+
+What K27 moved in the records. One core: 41 two- and four-thread points in 29 rows of the
+characterization catalog, because every catalog kernel multiplies once at its head and the
+threads of a core now leave their start nine cycles apart; no one-thread point, no compiled row
+and no card-scale case moved, and the ranking and the decision bar are equal ("Held-out record"
+below). Several cores: the store worker of the bandwidth probe multiplies once at its start, so
+the 23 rows with storing cores moved (15 cores storing to their blocks 83.6 -> 81.0 GB/s, four
+rows by 1.2% to 1.8%, the rest by under 1%) and no read row did; a what-if run with the earlier
+multiply gives the earlier figures back exactly. The counts of the 140 rows are unchanged; the
+median of `one_core` went from 2.4% to 2.5%.
+
+### Host execution: independent simulations on several processors
+
+Asked for while this work was under way. A simulation is one sequential event loop and stays
+one; what runs side by side is independent simulations.
+
+- New `scripts/knc_model/jobs.py`: `jobs.run(func, tasks, jobs=None)` gives the results in task
+  order. The calling process starts on the tasks itself, and a pool of worker processes (spawn
+  context, one pool per process, reused) takes over after two seconds, so short work starts no
+  process. A worker resolves every nested request to one process. If no pool can start or a
+  worker dies, the work is finished in the calling process.
+- `--jobs N|auto|max` and the environment variable `KNC_TWIN_JOBS` on `batch` (candidates),
+  `rollup` (regions and sides), `selftest` (test modules), `scripts/validate_card.py` (cases,
+  `--predict`) and `scripts/validate_heldout.py` (catalog rows, case variants). `auto`, the
+  default, is the host's processors and eight at most; `max` is all of them.
+- The results do not depend on the number of processes: `tests/test_v05_jobs.py` runs each
+  command with one process and with several and compares numbers, texts and order (24 tests).
+- Measured on the development host: the test suite 7 min 1 s in one process and 2 min 13 s on
+  six; the held-out record 1349 s in one process and 358 s on six; the 140 card rows hold 6230 s
+  of simulation and take 25 minutes on six processes, bound by the longest single row (17 to 25
+  minutes).
+
+### Several cores (`--scale unit|ring`): rewritten
+
+`scripts/knc_model/multicore.py` is new in all but name. K08 to K16 are closed as follows.
+
+| id | change |
+|---|---|
+| K08 | Channel map measured (S15-68): runs of 62 lines rotate over 16 channels, channels c and c+8 share controller c % 8 (`memory.channel_interleave` `runs`, `memory.channel_run_lines`). The synthetic maps (`xor`, `line_modulo`, `page`, `single_channel`) stay as scenario controls; a run that replaces the map is an estimate |
+| K09 | Channel service times from one-channel rows with eight cores on a channel: read 4.1443 ns and write 5.0561 ns with ECC on, 3.7372 and 4.2556 ns with ECC off (`memory.channel_read_service_ns`, `memory.channel_write_service_ns`); `memory.write_accept_ns` 22.4 from the one-core store row |
+| K10 | Ring geometry: 78 stops (61 core stops, 8 controller stops, 4 empty stops at the PCIe interface and 5 between the two controllers on the outer edge), controller stops `[68, 27, 26, 45, 44, 8, 9, 62]`, `ring.hop_cycles` 1.654 (1.241 ns), fitted to the sixteen idle latencies by controller from cores 59 and 29 (rms 2.2 ns). The fit used every core-to-controller path on file; see K22 |
+| K11 | Card states as overlays: `profiles/state-turbo-on.json` (1.333 GHz, idle fill 368 cycles = 276 ns) and `profiles/state-ecc-off.json`. Wall-time parameters are in nanoseconds and converted at the profile's clock |
+| K12 | The cores at unit and ring scale are the core-scale engine with its limits (8 first-level fills, 24 lines from off-core, the prefetcher's 18, 12 write-out entries, R02 p.68); the 32 injection credits and the 20-cycle spacing are gone. `l2.request_entry_grant` `random`: of several threads of a core that wait for a freed entry one is drawn (a fixed generator, runs repeat exactly). On the card a two-thread block walk over all cores reads 6.4% less than the channel-ordered class walk (203.5 against 217.3 GB/s); the twin's reads 3.4% less with the draw (203.2 against 210.3) and 0.4% less with the strict order (208.6 against 209.5). The rule was chosen with those rows in view; see K21 for what it moves |
+| K13 | The open-loop background is replaced by mirror cores: every other active core repeats the off-core requests of one detailed core on its own lines, from its own ring stop, inside its own request limits. A saturated card no longer ends `budget_exhausted`. A mirror that never starts is an error |
+| K14 | The result class is decided per run from data: the `validation` block of `profiles/ring-7120.json` (states, scopes with `requires`, tolerances, evidence, known errors) through `multicore.result_class`, `card_state`, `scope_failures` and `latency_class`. Nothing is hard-coded to "estimate" or to "forecast" |
+| K15 | `prediction.steady_state`: lines per cycle and GB/s of the card and of the detailed cores between a quarter of the way (not before the last mirror started) and the cycle the first thread with memory accesses ran out of work, and the mean fill time |
+| K16 | Unchanged: atomics, fences and scatter are refused at unit and ring scale (the lock-prefix cost is unmeasured). Named in SKILL.md as a limit |
+| K20 | Found late: a run cut short was still called a forecast (eight cores with 300 lines per thread read 29.8 GB/s, labelled "within 11%", against 43.1 with 8,000 lines). Each stream scope now names the shortest steady-state window among its compared runs (`requires.min_steady_cycles`: 50,000 core cycles for one core, 100,000 for several); a shorter run is an estimate and the reason says so. Test: `test_v05_multicore.TestRunLength` (3 tests), `test_v05_card.TestPredictCommand.test_a_run_cut_short_is_an_estimate` |
+| new | Tag directories: 64 (`td.slices`, R08, R22 p.2) with an assumed hash and assumed stops; `td.lookup_cycles` 20 and `td.entries` 16 (a limit on the transactions a directory has in hand) are a fitted stand-in on three whole-card rows (B.comb, B.c48.comb, B.shuffle.comb), stated as such in the profile |
+| K21 | Found in a last pass over the evidence: rows that chose a rule were counted as agreement. Two what-if runs measured how far the compared rows depend on the two rules that were chosen with rows in view. (1) The load-after-store rule of K18 on the fifteen one-core rows: twelve move by 0.4 points at most, the three class walks by 9.3, 6.6 and 3.0 points (-17.4%, -5.9% and -3.1% with the 0.4.0 rule): they chose the rule and are calibration rows now. (2) The grant rule of K12 on all 60 rows of the `one_core` and `stream_read` scopes: the 46 rows of several cores move by 2.8 points at most and none leaves its tolerance, so they stay; a one-core class walk with two threads moves by 6.0 points. Tests: `test_v05_card.TestLatencyEvidence.test_the_rows_that_chose_a_rule_are_calibration_rows`, `test_the_counts_in_the_profile_are_those_of_the_cases` |
+| K22 | Found in the same pass: the latency evidence was overstated. Four of the sixteen latencies the ring geometry was fitted to (core 29, controllers 2, 3, 5 and 6) were listed as validation rows, texts said twenty latencies had not been used by the fit, and a latency from any core was called a forecast. Now all seventeen idle latencies of the fit are calibration rows; the sixteen on the second channel of each controller stay validation rows with a note that they repeat the fitted ring paths; the `latency` scope holds for a load on core 29 or 59 only (`requires.load_cores`), and a latency from another core is an estimate with that reason. A fit without the four rows gives the same stops and predicts them within 1.1% (a check, not a red-then-green test). Tests: `test_v05_card.TestLatencyEvidence` (7 of its 9 tests failed before) |
+
+New scenario keys (`scenario.multicore`): `placement` (core id to ring stop; default the core's own
+stop), `channel_interleave`, `td_interleave`, `td_positions`, `controller_positions`, `background`
+(`enabled`, `active_cores`, `address_stride_bytes`, `mirrors`), `max_events` (20,000,000),
+`max_pending` (400,000), `detailed_cores_limit` (8; 1 to the usable cores). Unknown keys are
+refused. Removed keys: `epoch_cycles`, `seed`.
+
+Files: added `profiles/ring-7120.json` (22 parameters, each with source and status, and the
+validation block), `profiles/state-turbo-on.json`, `profiles/state-ecc-off.json`,
+`scripts/knc_model/cardcases.py` (the probe's loops as kernels), `scripts/knc_model/cardlayout.py`
+(the probe's case grammar and core layout), `scripts/validate_card.py` (140 measured cases;
+`--out`, `--report`, `--write-doc`, `--predict`, `--overlay`, `--shard`), `scripts/card_report.py`,
+`references/card-validation.md` and `.json` (generated). Removed `profiles/multicore-assumed.json`
+(17 assumed parameters), `scripts/record_multicore.py`, `scripts/stage_multicore.py` and
+`tests/heldout_native/multicore-scenarios/prediction.json` (the 0.4.0 synthetic scenarios and
+request skeletons under assumed maps).
+
+### Validation against the card (140 rows, `references/card-validation.md`)
+
+76 rows inside a scope and within its tolerance, 28 calibration rows (they fixed a parameter or
+chose a rule), 36 rows outside every scope.
+
+| scope | tolerance | rows | median error | largest | card states |
+|---|---:|---:|---:|---:|---|
+| `one_core` (one core, one or two threads, reads or stores in address order) | 10% | 11 | 2.5% | 9.3% | Turbo on, ECC on |
+| `stream_read` (2 to 16 or 48 to 60 cores reading hinted streams, at most two threads per core and eight cores per channel) | 11% | 46 | 3.7% | 9.3% | Turbo on with ECC on; Turbo off with ECC off; 60 cores with Turbo on and ECC off |
+| `latency` (a dependent load on core 29 or 59, card idle or beside a read load of the scope above) | 6% | 18 | 1.6% | 5.9% | Turbo on, ECC on |
+| `compute` (arithmetic without memory traffic on every core) | 5% | 1 | 2.0% | 2.0% | Turbo on |
+
+The comparison is in-sample: every row was on file while the model was built, and the tolerances
+are the envelope of the rows that agree, rounded up. Sixteen of the eighteen latency rows repeat
+ring paths the geometry was fitted to. The rows the model cannot have been fitted to are the
+fifteen card requests below, each with the twin's figure written down before the run.
+
+Rows named in the task: 211.6 GB/s paired read (S18-115) -> 216.7 (+2.4%, inside `stream_read`);
+2.40 TFLOP/s fused multiply-add (S18-135) -> 2.35 (-2.0%, inside `compute`); 176 GB/s memory-only
+(S18-135, four threads per core, no hints) -> 207.4 (+17.9%, outside); 174 GB/s with 1.40 TFLOP/s
+mixed (S18-135) -> 183.2 GB/s (+5.1%) and 1.51 TFLOP/s (+8.1%), outside; 183 GB/s in the inference
+kernels: not compared (no rebuilt program).
+
+Outside every scope, measured: 30 cores walking their blocks +15.0%; more than eight cores on one
+channel +14% to +35% (ECC on) and +3% to +26% (ECC off); no-read stores by several cores -15.2% to
++27.7% (15 rows); readers beside writers -16.1% to +31.1%; read latency beside 59 storing cores
+-59.9%. Mirror mode against all cores detailed on six check rows: within 3.8 points.
+
+All 140 rows and the six check rows were computed once more with the final engine, after its last
+change (22 min 22 s on five processes, and 2 min 8 s on six): every figure is equal to the last
+digit, and `references/card-validation.md` and `.json` are generated from that run.
+
+All of these are stated in the engine's result (`reasons`), in SKILL.md and in
+`references/multicore-design.md`. `LEAD-REQUEST.md` holds fifteen ready-to-run card requests
+(programs, exact commands, the twin's figure for every row written before the run) for what is
+not measured: thirteen for the several-core model, and two one-core probes for rules of the core
+model that K27 to K29 showed to be assumed (what else runs during an integer multiply; stores to
+lines that come from memory, and cache sets behind 4 KiB pages). `references/validation.md`
+indexes them. The new probe (`kncprobe2`, six modes) builds with the project's compiler without
+a message and passes the project's lint; the store predictions were computed again after K27
+(58 rows) and twelve read predictions were checked to be unchanged.
+
+### Packaging
+
+| id | fix | test (red before, green after) |
+|---|---|---|
+| K23 | Two files of the skill, both already in the installed 0.4.0 copy, named a place in one user's home directory. `tests/test_native_emit.py` looked for the project's lint tool at an absolute path and failed on any other machine that has the K1OM compiler: it now takes the tool from `KNC_LINT` or from `tools/knc_lint` of a repository the skill sits in, and skips the lint when there is none. `fixtures/binary/knc_spmv.o` carried the build path of its source file in a string constant (the file name its `assert` reports): the 109 bytes of that string are overwritten in place with the path inside the HPCG source tree and zero bytes, so every offset of the object is unchanged and the adapter converts it as before | `test_v05_fixes.TestNoHostPaths` (2 tests; it reads every file of the skill) |
+| K35 | The skill is published under the Apache License 2.0, as the project's README states, and carried neither the licence nor a notice for the outside work it holds in compiled form. Added `LICENSE`, `THIRD-PARTY.md` and HPCG's own notice (`licenses/HPCG-3.1-COPYRIGHT.txt`: two HPCG 3.1 reference kernels are here as compiled records and one object file); `SKILL.md` names the licence in its front matter. `fixtures/boinc_gravity_region.json` is removed: it was a region of the MilkyWay@home N-body client as built for the card, which is GPL-3.0-or-later code. With it go one pinned figure of `test_bounds.py` (the cold critical path of that record, 36 fills from memory) and a sentence of `references/bounds.md`; the bound is still checked against simulation on every other fixture | `test_v05_fixes.TestWhatAPublicCopyNeeds` (2 tests) |
+| | `scripts/gen_parameters_doc.py` and `examples/run_examples.py` write their document with the same line ends on every host (they wrote CRLF on Windows and LF elsewhere) | none: generators of documents |
+
+### Parameters
+
+Added: `l1.outstanding_demand_misses_per_core` 8 (measured), `l2.outstanding_read_requests_per_core`
+24 (measured; literature value in `knc-common`), `l2.hw_prefetch_outstanding_per_core` 18 (derived),
+`l2.request_entry_grant` `random` (derived), `store.ngo_occupancy_core_cycles` 12.43 (measured),
+`store.load_after_store_interlock_scope` (derived), `occupancy.scalar_imul` (10 assumed in
+`knc-common`, 9 measured on the 7120), `imul.stalls_context` true (assumed), and the 22 parameters
+of `ring-7120`.
+Changed: `latency.scalar_imul` on the 7120 10 (documented, kept in `knc-common`) -> 9 (measured);
+`latency.memory` 328 (derived) -> 357 (measured); `l2.hardware_prefetcher` `not_modeled`
+-> `sub_model` (D05); `tlb.l1_entries_2m` unknown -> 8 (documented); `card.model` names the
+Xeon Phi 7120P. Removed: `memory.core_service_cycles_per_line` (five profiles),
+`l2.outstanding_prefetches_per_core` (`knc-common`), the 17 parameters of `multicore-assumed`.
+Texts of several entries were brought up to date (prefetcher note, the informational
+`memory.lines_per_cycle_per_core_measured`, the request-limit uncertainty). Every profile of the
+chains and the three new layers are version 0.5.0 (the two sensitivity overlays are unchanged).
+`references/parameters.md` is regenerated.
+
+### Held-out record (one core)
+
+Re-recorded with the final engine and profile (`tests/heldout_native/characterization-run/`, every
+case's `prediction.json`). Compiled held-out rows: 97 (was 105: the eight HPCG 104-cubed builds are
+calibration rows now), median error 3.2% (3.1%), worst 17.9%, 79 within 10%, right winner 27 of 27
+pairs more than 5% apart (39 of 39 with the eight builds). Characterization held-out rows: median
+0.9 / 0.4 / 1.6% at 1 / 2 / 4 threads, worst 14.2 / 18.2 / 13.2% (13.4% at four threads before);
+ranking 369 of 373. Every moved row is listed with its cause in `references/validation.md`
+("Changes of recorded rows at 0.5.0"): 71 of the 459 points that both records hold moved, and 38
+points are recorded for the first time. For 21 of the 71 (two and four threads, 0.02 to 0.17
+cycles per unit, errors by 0.1 to 1.5 points in both directions; `unpack.lat` at four threads
+17.09 -> 18.00) no memory rule is the cause one by one: the replay of a short run with several
+threads keeps the order and spacing in which the threads leave their start, and two changes of
+this version shift that phase. Eight cold fills can overlap, and the integer multiply at the head
+of every catalog kernel takes nine cycles and holds its thread (K27). The points do not respond to
+the load-after-store rule, the grant rule, the memory latency or the hardware prefetcher. It is
+recorded there as a limit of the replay with the three recorded states; the largest case is the
+two-thread point of `c10.branch.random` (11.66 at 0.4.0, 13.80 before K27, 12.36 now; no
+measurement). The two fixture manifests are frozen at the new hash. The record was taken again
+after the last engine change (K29, K30) and is equal row by row.
+
+M16 (new open miss): the HPCG toy rows went from +1.3..+6.6% to +2.4..+10.6%. The case places every
+array at a multiple of 64 KiB, so about 92 lines per call come from memory although the problem
+fits the L2; 0.4.0 hid most of them (K05) and charged 328 cycles for the rest. No engine or case
+change was made for it: whether the card's run had that placement is not recorded.
+
+Status of the misses listed below: M10 closed (K06). M11 was a stale text: the rows are -2.2% and
++0.2% since the 0.4.0 fit. M12 cannot be replayed without the local tables (K19). M15: the
+replay of `s12-31-hpcg-104` completes and equals its record (the case's eight variants are
+calibration rows now). M01 to M09, M13 and M14 stand, with today's figures in
+`references/validation.md`.
+
+### Shape bookkeeping
+
+The profile's `calibration` block is rewritten from the record: each shape names its rows or case,
+its number of held-out points and its median and worst error. `x87_sparse_rows_memory_stream` moved
+to `not_validated_shapes` (no held-out row since K17); `x87_sparse_rows_l2` is 6.3% / 10.6% (was
+3.7% / 6.6%). A kernel that declares a measured but not validated shape is told the figures in its
+`result_class.reasons`. Tests: `test_v05_fixes.TestShapeBookkeeping` (5 tests);
+`test_sampling_loop.test_hpcg104_band_covers_recorded_slope_and_measurement` now expects the default
+band for that shape.
+
+### Documents
+
+D01: one version statement everywhere (0.5.0), and `TEST_RESULTS.md`, which still held the 0.3.1
+text, is rewritten; `test_v05_fixes.TestOneVersionStatement` (2 tests, red before) holds nine
+statements in seven documents to the installed engine and the test counts of `TEST_RESULTS.md` to
+the suite. D02: `references/handoff-prompt.md` rewritten, the
+fixed items removed. D03: scatter cost stated as measured. D04 and K14: the "overlook only" warning
+in SKILL.md is replaced by the validated scopes with tolerances, the measured errors outside them
+and what was not compared. D05: prefetcher parameter text. D06: `AUDIT.md` and `AUDIT.json` carry a
+note that they are the 0.3 audit of thirteen adapter inputs, kept as a record. Rewritten:
+`SKILL.md` (multi-core parts), `references/multicore-design.md`, `references/validation.md`,
+`references/input-format.md` (multi-core section), `references/architecture-model.md` (core memory
+rules), `references/sources.md` (R22, S15-68, S18-115, S18-135, S8-01, S8-10),
+`references/calibration-plan.json` (fifteen card requests replace six multi-core items; open
+misses), `references/calibration.md`, `references/handoff-prompt.md`, `README.md`,
+`CAPABILITY_REPORT.md`, `TEST_RESULTS.md`, `tests/heldout_native/README.md`. Regenerated:
+`references/parameters.md`, `references/card-validation.md` and `.json`, `examples/RESULTS.md`.
+`references/codex-briefs/03-multicore-unit.md` is marked as a historical record.
+`tests/heldout_native/README.md` and the hand-off prompt said that `KNC_TWIN_HELDOUT=1` adds the
+held-out replay to the tests; nothing in the skill reads that variable. Both now say where the
+gate is (the gcc_knc repository's regression test) and how the skill itself reports a prediction
+that differs from its record. `README.md` lists the `sample-loop` and `schedule` commands, and
+`INSTALL.md` the run times and `--jobs`. `schemas/result.schema.json` describes the
+`host_execution` and `selftest` fields and `schemas/profile.schema.json` the ring layer's
+`validation` block (the schemas are open, so no result was invalid without them).
+
+### Tests
+
+Added `tests/test_v05_fixes.py` (63 tests), `tests/test_v05_card.py` (52), `tests/test_v05_multicore.py`
+(48), `tests/test_v05_jobs.py` (24). Changed expectations in `test_bounds.py`, `test_extended.py`,
+`test_multicore_protocol.py`, `test_scheduling_explorer.py`, `test_sampling_loop.py` (each for a
+rule named above) and where `test_native_emit.py` finds the lint tool (K23). The suite has 429
+tests in 25 modules (241 at 0.4.0); the run, its counts and its two skips are in
+`TEST_RESULTS.md`.
+
+The gcc_knc repository's own regression test for the twin (`tests/regress/test_knc_twin.py`
+there) was run against this copy with `KNC_TWIN_HELDOUT=1`: its suite and trial parts pass, and
+13 of the 15 case directories reproduce their `prediction.json` exactly. `w11-div10` and
+`w11-rcp23` need the reciprocal words captured on the card, local files that were on no copy of
+the skill on the development host: they are skipped with that reason (K19), which that test
+counts as two failures, as it does with 0.4.0. `LEAD-REQUEST.md` says what restores them.
+
+### Considered and not done
+
+- A queueing ring (bounce and retry of refused messages, R01 p.16): no row on file separates it from
+  the directory stand-in; request 5 would.
+- A model of how a controller shares its channels between reads and stores: the three mixed rows
+  disagree in sign, so nothing was fitted.
+- A penalty for a crowded channel: measured (+14% to +35%), not modeled; the scope excludes more than
+  eight cores per channel instead.
+- Widening a tolerance to take in a row: never done; a row outside the tolerance narrows the scope.
+- Calling the agreement out-of-sample: it is not. No card was run for this work (the card requests
+  are written, not run), so nothing here was predicted before it was measured.
+
+## Known issues found at 0.4.0 (listed before any fix, 2026-12-21)
+
+Baseline before any change: `python scripts/knc_twin.py selftest` ran 241 tests, 0 failures,
+0 errors, 2 skipped (K1OM toolchain absent; PhiWeather held-out kernel absent).
+
+Sources read for this list: `SKILL.md`, `README.md`, `AUDIT.md`, `AUDIT.json`,
+`CAPABILITY_REPORT.md`, `TEST_RESULTS.md`, `references/` (validation, handoff prompt, multicore
+design, calibration plan), the tests, TODO notes in `scripts/`, and the project's card notes that
+compare the twin with measurements (S15-68 section 4, "the twin against the card").
+
+### Engine and model defects
+
+| id | issue | where it was recorded |
+|---|---|---|
+| K01 | `schedule` writes `result_class` as a plain string; every other command writes a dictionary with `class` and `reasons` | handoff prompt, known issues |
+| K02 | The non-globally-ordered no-read stores (`vmovnrngoaps`, `vmovnrngoapd`) are costed with the ordered form's 157-cycle stall, so a streaming write runs at about 0.5 GB/s per thread against 5.6 to 6.3 GB/s measured per core | S15-68 twin table; S8-01 C1 |
+| K03 | `vprefetchnta` and `vprefetchenta` are classed as second-level hints; they are first-level hints (R01 p.164; S15-68 pool probe: they share the eight first-level slots) | found while listing |
+| K04 | Second-level software hints use the eight first-level miss slots, so a hinted stream holds 8 lines in flight where the card holds 21 to 24: one-core read with 8/64 hints 1.77 GB/s against 5.33 measured (-67%) | S15-68 twin table |
+| K05 | The hardware prefetcher trains on every demand access, also on first-level hits, so hint recipes rank the wrong way: near-only 2.87 GB/s against 1.98, far-only 1.68 against 2.92 | S15-68 twin table |
+| K06 | The per-core "memory service" interval (20 cycles per line, a four-thread figure for streams without hints) throttles every fill, also software prefetches; `memory.load_rt` at four threads is 10% slow | validation.md open misses; S15-68 |
+| K07 | `bounds --scale card` fed with the twin's one-core stream gave 106 GB/s at 60 cores against 188.2 measured (-43%) | S15-68 twin table |
+| K08 | Unit/ring: the address-to-channel map is `line_modulo` (assumed). The card maps physical lines to 16 classes in runs of 62 lines; classes c and c+8 are the two channels of one controller (S15-68 map) | multicore-design.md (assumed); S15-68 |
+| K09 | Unit/ring: channel service is derived from the 186.1 GB/s card plateau by equal sharing, not from a channel measurement, and has no ECC state | multicore-design.md |
+| K10 | Unit/ring: `ring.hop_cycles` 1 is assumed; the idle latency spread by channel class from two cores (34.7 and 43.8 ns) implies about 2 cycles per ring position | multicore-design.md; S15-68 latency |
+| K11 | Unit/ring: no card state. The clock is fixed at 1.238 GHz and the idle memory latency is a cycle count, although part of it is wall time (the card runs with Turbo at 1.333 GHz today) | found while listing |
+| K12 | Unit/ring: 32 injection credits per core are assumed and every request is spaced by the 20-cycle service interval; first-level slots and second-level requests are not distinguished | multicore-design.md |
+| K13 | Ring: the background is open-loop traffic replayed from the previous epoch. Under saturation its queues grow without bound and the run ends `budget_exhausted` (S15-68 trial); the load does not respond to latency | multicore-design.md; S15-68 |
+| K14 | Unit/ring results are hard-coded `unvalidated_scenario_estimate` with the reason "no validation is planned", although 8-core, 16-core and whole-card measurements are on file | SKILL.md; validation.md |
+| K15 | Unit/ring reports only the completion envelope of a finite cold run; there is no steady-state rate to compare with a card bandwidth | found while listing |
+| K16 | Unit/ring refuses atomics, fences and scatter (the lock-prefix cost is unmeasured) | SKILL.md |
+
+### Documentation defects
+
+| id | issue |
+|---|---|
+| D01 | Engine version statements disagree: SKILL.md 0.4.0, README.md 0.3.0, TEST_RESULTS.md 0.3.1 with 154 tests (the suite has 241), CAPABILITY_REPORT.md 0.3 |
+| D02 | The handoff prompt's "Known issues on 2026-11-16" still lists five items that are fixed in the code and covered by tests: `bounds` above `simulate`, `prepare-native` writing `N()`, the roll-up label, the unexecuted indirect jump, the unmeasured scatter cost |
+| D03 | SKILL.md, CAPABILITY_REPORT.md and architecture-model.md say the scatter cost is unknown in every profile; it is measured since window 11 (11.2 cycles per additional line) |
+| D04 | validation.md says no 1/2/4/8-core stream measurement exists; one-core, 8-core and 16-core reads are on file (S15-68) |
+| D05 | `knc-common` `l2.hardware_prefetcher` says the prefetcher is not modeled and a scenario relying on it is unsupported; the sub-model is on by default |
+| D06 | AUDIT.md and AUDIT.json are a 0.3 audit: rows still show `occupancy.scatter_cycles_per_line` as a missing parameter |
+
+### Adapters
+
+| id | issue |
+|---|---|
+| A01 | `from_binary.py` and `from_gcc_s.py` write `unit_of_work.description: "TODO: define the unit"`, and nothing downstream says the unit is undefined |
+
+### Open misses on record (core scale)
+
+These are prediction errors already named in `references/validation.md`. They stay listed there
+with their size unless a fix below names them.
+
+| id | row | measured | twin |
+|---|---|---|---|
+| M01 | S12-30 small cases (16 compiled rows) | 8284-23765 cycles per call | +12 to +18% |
+| M02 | S12-31 row loops and HPCG kernels | 17.5 cycles per iteration | +2 to +7% |
+| M03 | `spill_reload.rt`, one thread | 5.09 | 4.1 (-19%) |
+| M04 | `c2.prefetch1`, two and four threads | 4.5 / 9.0 | 4.0 / 8.0 (-11%) |
+| M05 | `c9.memory.u1/u2/u4`, two threads | 13.1 / 12.0 / 11.0 | 11.0 / 8.5 / 8.3 |
+| M06 | `unpack.lat` | 12.1 / 16.8 / 24.4 | 14.0 / 14.0 / 17.1 |
+| M07 | `c10.branch.random`, four threads | 27.8 | 18.3 (-34%) |
+| M08 | `l2.load_rt` | 23.4 | 26.7 (+14%) |
+| M09 | `gather_scattered`, two and four threads | 275/509, 260/507 | 226/448 (-12 to -18%) |
+| M10 | `memory.load_rt`, four threads | 77.9 | 85.5 (+10%) |
+| M11 | window 10 `scatter_scattered`, two and four threads | 8308 / 16218 | +44% / +48% |
+| M12 | window 11 `div10`, two and four threads | 4287-6638 | -17 to -27% |
+| M13 | window 11 `stmxcsr` rows | 1353 / 4738 | 132 (-90%, -97%) |
+| M14 | window 11 x87 compare rows | 66.4 / 226.4 / 130.8 | +31 to +49% |
+| M15 | held-out replay of `s12-31-hpcg-104` failed in the regular regress; cause not diagnosed | | |
+
+### Limits that are not defects
+
+`latency.fence` (lock prefix, `mfence`) is unmeasured, so a region that executes one stops with
+`missing_parameter`. `vrcp23ps`/`vrsqrt23ps` use captured tables only when the kernel opts in.
+The 3120 and 5110P profiles carry transferred core timing. The one-core engine runs about 20,000
+simulated instructions per second.

@@ -1,0 +1,1 @@
+{"init": {"registers": {"rsi": "0x10000000", "rdx": 1, "rax": 65535}}, "unit_of_work": {"description": "one sixteen-instruction scatter execution", "count": 1}, "entry": "function", "memory_default": 0}

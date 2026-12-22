@@ -1,0 +1,18 @@
+{
+  "reciprocal_tables": {
+    "vrcp23ps": {
+      "entries": 8388608,
+      "exponent_scaling_verified": true,
+      "file": "claude-e9542f61cdb846d79c54857ba1a758aa-vrcp23ps.bin",
+      "source": "native capture claude-e9542f61cdb846d79c54857ba1a758aa (2026-11-16) on card-7120-measured",
+      "status": "measured"
+    },
+    "vrsqrt23ps": {
+      "entries": 16777216,
+      "exponent_scaling_verified": true,
+      "file": "claude-e9542f61cdb846d79c54857ba1a758aa-vrsqrt23ps.bin",
+      "source": "native capture claude-e9542f61cdb846d79c54857ba1a758aa (2026-11-16) on card-7120-measured",
+      "status": "measured"
+    }
+  }
+}

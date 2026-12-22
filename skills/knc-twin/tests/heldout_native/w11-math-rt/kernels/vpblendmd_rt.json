@@ -1,0 +1,1697 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vpblendmd_rt",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "id": "L461",
+          "label": "L1_1",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 461
+        },
+        {
+          "id": "L462",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 462
+        },
+        {
+          "id": "L463",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 463
+        },
+        {
+          "id": "L464",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 464
+        },
+        {
+          "id": "L465",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 465
+        },
+        {
+          "id": "L466",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 466
+        },
+        {
+          "id": "L467",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 467
+        },
+        {
+          "id": "L468",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 468
+        },
+        {
+          "id": "L469",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 469
+        },
+        {
+          "id": "L470",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 470
+        },
+        {
+          "id": "L471",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 471
+        },
+        {
+          "id": "L472",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 472
+        },
+        {
+          "id": "L473",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 473
+        },
+        {
+          "id": "L474",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 474
+        },
+        {
+          "id": "L475",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 475
+        },
+        {
+          "id": "L476",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 476
+        },
+        {
+          "id": "L477",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 477
+        },
+        {
+          "id": "L478",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 478
+        },
+        {
+          "id": "L479",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 479
+        },
+        {
+          "id": "L480",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 480
+        },
+        {
+          "id": "L481",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 481
+        },
+        {
+          "id": "L482",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 482
+        },
+        {
+          "id": "L483",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 483
+        },
+        {
+          "id": "L484",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 484
+        },
+        {
+          "id": "L485",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 485
+        },
+        {
+          "id": "L486",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 486
+        },
+        {
+          "id": "L487",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 487
+        },
+        {
+          "id": "L488",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 488
+        },
+        {
+          "id": "L489",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 489
+        },
+        {
+          "id": "L490",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 490
+        },
+        {
+          "id": "L491",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 491
+        },
+        {
+          "id": "L492",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 492
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L494",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 494,
+          "width": 64
+        },
+        {
+          "id": "L495",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 495
+        }
+      ]
+    },
+    {
+      "context": 1,
+      "instructions": [
+        {
+          "id": "L461",
+          "label": "L1_1",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 461
+        },
+        {
+          "id": "L462",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 462
+        },
+        {
+          "id": "L463",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 463
+        },
+        {
+          "id": "L464",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 464
+        },
+        {
+          "id": "L465",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 465
+        },
+        {
+          "id": "L466",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 466
+        },
+        {
+          "id": "L467",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 467
+        },
+        {
+          "id": "L468",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 468
+        },
+        {
+          "id": "L469",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 469
+        },
+        {
+          "id": "L470",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 470
+        },
+        {
+          "id": "L471",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 471
+        },
+        {
+          "id": "L472",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 472
+        },
+        {
+          "id": "L473",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 473
+        },
+        {
+          "id": "L474",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 474
+        },
+        {
+          "id": "L475",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 475
+        },
+        {
+          "id": "L476",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 476
+        },
+        {
+          "id": "L477",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 477
+        },
+        {
+          "id": "L478",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 478
+        },
+        {
+          "id": "L479",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 479
+        },
+        {
+          "id": "L480",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 480
+        },
+        {
+          "id": "L481",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 481
+        },
+        {
+          "id": "L482",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 482
+        },
+        {
+          "id": "L483",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 483
+        },
+        {
+          "id": "L484",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 484
+        },
+        {
+          "id": "L485",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 485
+        },
+        {
+          "id": "L486",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 486
+        },
+        {
+          "id": "L487",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 487
+        },
+        {
+          "id": "L488",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 488
+        },
+        {
+          "id": "L489",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 489
+        },
+        {
+          "id": "L490",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 490
+        },
+        {
+          "id": "L491",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 491
+        },
+        {
+          "id": "L492",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 492
+        },
+        {
+          "addr": {
+            "start": 1073742848,
+            "stride": 0
+          },
+          "id": "L494",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 494,
+          "width": 64
+        },
+        {
+          "id": "L495",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 495
+        }
+      ]
+    },
+    {
+      "context": 2,
+      "instructions": [
+        {
+          "id": "L461",
+          "label": "L1_1",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 461
+        },
+        {
+          "id": "L462",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 462
+        },
+        {
+          "id": "L463",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 463
+        },
+        {
+          "id": "L464",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 464
+        },
+        {
+          "id": "L465",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 465
+        },
+        {
+          "id": "L466",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 466
+        },
+        {
+          "id": "L467",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 467
+        },
+        {
+          "id": "L468",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 468
+        },
+        {
+          "id": "L469",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 469
+        },
+        {
+          "id": "L470",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 470
+        },
+        {
+          "id": "L471",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 471
+        },
+        {
+          "id": "L472",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 472
+        },
+        {
+          "id": "L473",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 473
+        },
+        {
+          "id": "L474",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 474
+        },
+        {
+          "id": "L475",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 475
+        },
+        {
+          "id": "L476",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 476
+        },
+        {
+          "id": "L477",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 477
+        },
+        {
+          "id": "L478",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 478
+        },
+        {
+          "id": "L479",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 479
+        },
+        {
+          "id": "L480",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 480
+        },
+        {
+          "id": "L481",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 481
+        },
+        {
+          "id": "L482",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 482
+        },
+        {
+          "id": "L483",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 483
+        },
+        {
+          "id": "L484",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 484
+        },
+        {
+          "id": "L485",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 485
+        },
+        {
+          "id": "L486",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 486
+        },
+        {
+          "id": "L487",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 487
+        },
+        {
+          "id": "L488",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 488
+        },
+        {
+          "id": "L489",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 489
+        },
+        {
+          "id": "L490",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 490
+        },
+        {
+          "id": "L491",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 491
+        },
+        {
+          "id": "L492",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 492
+        },
+        {
+          "addr": {
+            "start": 1073743872,
+            "stride": 0
+          },
+          "id": "L494",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 494,
+          "width": 64
+        },
+        {
+          "id": "L495",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 495
+        }
+      ]
+    },
+    {
+      "context": 3,
+      "instructions": [
+        {
+          "id": "L461",
+          "label": "L1_1",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 461
+        },
+        {
+          "id": "L462",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 462
+        },
+        {
+          "id": "L463",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 463
+        },
+        {
+          "id": "L464",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 464
+        },
+        {
+          "id": "L465",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 465
+        },
+        {
+          "id": "L466",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 466
+        },
+        {
+          "id": "L467",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 467
+        },
+        {
+          "id": "L468",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 468
+        },
+        {
+          "id": "L469",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 469
+        },
+        {
+          "id": "L470",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 470
+        },
+        {
+          "id": "L471",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 471
+        },
+        {
+          "id": "L472",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 472
+        },
+        {
+          "id": "L473",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 473
+        },
+        {
+          "id": "L474",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 474
+        },
+        {
+          "id": "L475",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 475
+        },
+        {
+          "id": "L476",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 476
+        },
+        {
+          "id": "L477",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 477
+        },
+        {
+          "id": "L478",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 478
+        },
+        {
+          "id": "L479",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 479
+        },
+        {
+          "id": "L480",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 480
+        },
+        {
+          "id": "L481",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 481
+        },
+        {
+          "id": "L482",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 482
+        },
+        {
+          "id": "L483",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 483
+        },
+        {
+          "id": "L484",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 484
+        },
+        {
+          "id": "L485",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 485
+        },
+        {
+          "id": "L486",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm1",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 486
+        },
+        {
+          "id": "L487",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm2",
+            "zmm2",
+            "zmm31"
+          ],
+          "source": 487
+        },
+        {
+          "id": "L488",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm3",
+            "zmm3",
+            "zmm31"
+          ],
+          "source": 488
+        },
+        {
+          "id": "L489",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm4",
+            "zmm4",
+            "zmm31"
+          ],
+          "source": 489
+        },
+        {
+          "id": "L490",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm5",
+            "zmm5",
+            "zmm31"
+          ],
+          "source": 490
+        },
+        {
+          "id": "L491",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm6",
+            "zmm6",
+            "zmm31"
+          ],
+          "source": 491
+        },
+        {
+          "id": "L492",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm7",
+            "zmm7",
+            "zmm31"
+          ],
+          "source": 492
+        },
+        {
+          "addr": {
+            "start": 1073744896,
+            "stride": 0
+          },
+          "id": "L494",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 494,
+          "width": 64
+        },
+        {
+          "id": "L495",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 495
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

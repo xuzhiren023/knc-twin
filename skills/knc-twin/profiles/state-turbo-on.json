@@ -1,0 +1,23 @@
+{
+  "schema": "knc-twin.profile/1",
+  "id": "state-turbo-on",
+  "version": "0.5.0",
+  "kind": "overlay",
+  "description": "Card state overlay: Turbo on (core clock 1.333 GHz instead of 1.238 GHz). Use with --overlay profiles/state-turbo-on.json when the card runs with Turbo enabled. Parameters given in cycles keep their value; the two below are the ones measured again in this state.",
+  "parameters": {
+    "card.clock_hz": {
+      "value": 1333333333,
+      "unit": "Hz",
+      "status": "measured",
+      "source": "S15-68 probes: the card reports a 1,333,333 kHz core clock with Turbo on (28 steps of 47.619 MHz; 1.238 GHz is 26 steps); the probe's own time-stamp counter calibration gave 1,330,194,498 Hz.",
+      "uncertainty": "0.2% between the reported clock and the calibrated counter"
+    },
+    "latency.memory": {
+      "value": 368,
+      "unit": "cycles",
+      "status": "measured",
+      "source": "S15-68 pool probe, Turbo on, ECC on, 2 MiB pages: 276 ns per demand line from memory on one thread (random lines inside the first-level DTLB); the pointer chase over all lines gave 280 ns from core 59.",
+      "uncertainty": "the fill time is neither constant in ns nor in cycles: 357 cycles (288 ns) at 1.238 GHz, 368 cycles (276 ns) at 1.333 GHz; with ECC off it is not measured"
+    }
+  }
+}

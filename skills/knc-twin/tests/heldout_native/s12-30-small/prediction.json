@@ -1,0 +1,585 @@
+{
+  "case": "s12-30-small",
+  "engine_version": "0.5.0",
+  "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "scenario": "steady state of repeated identical calls (slope between 2 and 3 calls), default memory sub-models, branches predicted from their history",
+  "unit": "one timed call (32 rows)",
+  "variants": [
+    {
+      "completion_cycles": [
+        24772,
+        34283
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 10
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 8809
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8412
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 9511.0,
+      "status": "ok",
+      "variant": "csr13/donor-off"
+    },
+    {
+      "completion_cycles": [
+        25049,
+        34698
+      ],
+      "frontend": {
+        "decode_delay_cycles": 408,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 8809
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8316
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 9649.0,
+      "status": "ok",
+      "variant": "csr13/knc-switch-off"
+    },
+    {
+      "completion_cycles": [
+        25069,
+        34728
+      ],
+      "frontend": {
+        "decode_delay_cycles": 414,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 109
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 8809
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8328
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 9659.0,
+      "status": "ok",
+      "variant": "csr13/knc-switch-on"
+    },
+    {
+      "completion_cycles": [
+        25192,
+        34746
+      ],
+      "frontend": {
+        "decode_delay_cycles": 24,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 3,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 9211
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8334
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 9554.0,
+      "status": "ok",
+      "variant": "csr13/knc-switch-off-two-nests"
+    },
+    {
+      "completion_cycles": [
+        54281,
+        80027
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 10
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 27278
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 15792
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 25746.0,
+      "status": "ok",
+      "variant": "csr27/donor-off"
+    },
+    {
+      "completion_cycles": [
+        54559,
+        80444
+      ],
+      "frontend": {
+        "decode_delay_cycles": 408,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 27278
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 15792
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 25885.0,
+      "status": "ok",
+      "variant": "csr27/knc-switch-off"
+    },
+    {
+      "completion_cycles": [
+        54581,
+        80477
+      ],
+      "frontend": {
+        "decode_delay_cycles": 414,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 109
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 27278
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 15792
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 25896.0,
+      "status": "ok",
+      "variant": "csr27/knc-switch-on"
+    },
+    {
+      "completion_cycles": [
+        54726,
+        80517
+      ],
+      "frontend": {
+        "decode_delay_cycles": 24,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 3,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 27703
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 15792
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 25791.0,
+      "status": "ok",
+      "variant": "csr27/knc-switch-off-two-nests"
+    },
+    {
+      "completion_cycles": [
+        25033,
+        34749
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 10
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 9683
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8200
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 9716.0,
+      "status": "ok",
+      "variant": "ptr13/donor-off"
+    },
+    {
+      "completion_cycles": [
+        25239,
+        35059
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 96,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 9683
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8206
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 9820.0,
+      "status": "ok",
+      "variant": "ptr13/knc-switch-off"
+    },
+    {
+      "completion_cycles": [
+        25657,
+        35686
+      ],
+      "frontend": {
+        "decode_delay_cycles": 588,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 109
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 9683
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8221
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 10029.0,
+      "status": "ok",
+      "variant": "ptr13/knc-switch-on"
+    },
+    {
+      "completion_cycles": [
+        26022,
+        36067
+      ],
+      "frontend": {
+        "decode_delay_cycles": 576,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 10085
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 8227
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 10045.0,
+      "status": "ok",
+      "variant": "ptr13/knc-switch-off-two-nests"
+    },
+    {
+      "completion_cycles": [
+        56728,
+        84255
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 10
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 30751
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 17098
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 27527.0,
+      "status": "ok",
+      "variant": "ptr27/donor-off"
+    },
+    {
+      "completion_cycles": [
+        56932,
+        84561
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 96,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 30751
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 17098
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 27629.0,
+      "status": "ok",
+      "variant": "ptr27/knc-switch-off"
+    },
+    {
+      "completion_cycles": [
+        57350,
+        85188
+      ],
+      "frontend": {
+        "decode_delay_cycles": 588,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 109
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 30751
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 17098
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 27838.0,
+      "status": "ok",
+      "variant": "ptr27/knc-switch-on"
+    },
+    {
+      "completion_cycles": [
+        57737,
+        85591
+      ],
+      "frontend": {
+        "decode_delay_cycles": 576,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 99,
+        "slow_prefix_instructions": 99,
+        "taken_branch_bubbles": 106
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "miss_stall",
+          "context_cycles": 31176
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 17098
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 27854.0,
+      "status": "ok",
+      "variant": "ptr27/knc-switch-off-two-nests"
+    }
+  ]
+}

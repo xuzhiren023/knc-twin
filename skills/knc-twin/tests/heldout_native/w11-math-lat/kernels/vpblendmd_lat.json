@@ -1,0 +1,551 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vpblendmd_lat",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "id": "L493",
+          "label": "L1_1",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 493
+        },
+        {
+          "id": "L494",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 494
+        },
+        {
+          "id": "L495",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 495
+        },
+        {
+          "id": "L496",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 496
+        },
+        {
+          "id": "L497",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 497
+        },
+        {
+          "id": "L498",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 498
+        },
+        {
+          "id": "L499",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 499
+        },
+        {
+          "id": "L500",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 500
+        },
+        {
+          "id": "L501",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 501
+        },
+        {
+          "id": "L502",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 502
+        },
+        {
+          "id": "L503",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 503
+        },
+        {
+          "id": "L504",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 504
+        },
+        {
+          "id": "L505",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 505
+        },
+        {
+          "id": "L506",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 506
+        },
+        {
+          "id": "L507",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 507
+        },
+        {
+          "id": "L508",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 508
+        },
+        {
+          "id": "L509",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 509
+        },
+        {
+          "id": "L510",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 510
+        },
+        {
+          "id": "L511",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 511
+        },
+        {
+          "id": "L512",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 512
+        },
+        {
+          "id": "L513",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 513
+        },
+        {
+          "id": "L514",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 514
+        },
+        {
+          "id": "L515",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 515
+        },
+        {
+          "id": "L516",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 516
+        },
+        {
+          "id": "L517",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 517
+        },
+        {
+          "id": "L518",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 518
+        },
+        {
+          "id": "L519",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 519
+        },
+        {
+          "id": "L520",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 520
+        },
+        {
+          "id": "L521",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 521
+        },
+        {
+          "id": "L522",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 522
+        },
+        {
+          "id": "L523",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 523
+        },
+        {
+          "id": "L524",
+          "mask": "k1",
+          "op": "vpblendmd",
+          "ops": [
+            "zmm0",
+            "zmm0",
+            "zmm31"
+          ],
+          "source": 524
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L526",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 526,
+          "width": 64
+        },
+        {
+          "id": "L527",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 527
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

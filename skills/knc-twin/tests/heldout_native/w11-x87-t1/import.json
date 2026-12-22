@@ -1,0 +1,25 @@
+{
+  "card_profile": "card-7120-measured",
+  "job_id": "claude-8e02ce4afbe74d929d3f9ec0ef13b9d0",
+  "kind": "timing",
+  "measured_utc": "2026-11-16",
+  "results": [
+    {
+      "name": "x87_fcoms.rt",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 2.0756800400861337
+    },
+    {
+      "name": "x87_fcoms_fnstsw.lat",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 7.075858619171216
+    },
+    {
+      "name": "x87_fld_fcomps.rt",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 4.088608206415198
+    }
+  ],
+  "schema": "knc-twin.native-measurement/1",
+  "window": 11
+}

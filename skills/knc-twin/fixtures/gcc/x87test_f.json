@@ -1,0 +1,230 @@
+{
+  "description": "function region from x87test.s (adapter from_gcc_s.py)",
+  "expected": {
+    "memory": [
+      {
+        "addr": "0x2000",
+        "f64": [
+          4.0,
+          -1.0
+        ]
+      }
+    ],
+    "registers": {
+      "0": {
+        "x87_depth": 0
+      }
+    }
+  },
+  "init": {
+    "memory": [
+      {
+        "addr": "0x1000",
+        "f64": [
+          3.0,
+          1.0,
+          2.0
+        ]
+      }
+    ],
+    "registers": {
+      "rdi": "0x1000",
+      "rsi": "0x2000",
+      "rsp": "0x7f000"
+    },
+    "symbols": {}
+  },
+  "memory_default": 0,
+  "name": "x87test__f",
+  "provenance": {
+    "adapter": "from_gcc_s.py",
+    "coverage": {
+      "complete": {
+        "functional": true,
+        "isa": true,
+        "parser": true,
+        "timing": false
+      },
+      "functional_exact": 15,
+      "instructions": 15,
+      "isa_known": 15,
+      "memory_records": 8,
+      "mnemonics_unknown": [],
+      "parser_ok": 15,
+      "timing_only_or_missing": [
+        "missing parameter(s): latency.x87_move"
+      ],
+      "timing_params_known": 13,
+      "unsupported": []
+    },
+    "function": "f",
+    "live_in_registers_placeholders": [
+      "rdi",
+      "rsi"
+    ],
+    "loop_label": null,
+    "parser_notes": [
+      "line 9: labels f and .LFB0 name the same instruction; .LFB0 kept as alias",
+      "line 291: labels .LFE0 and __knc_twin_end name the same instruction; __knc_twin_end kept as alias"
+    ],
+    "source_file": "fixtures/gcc/x87test.s",
+    "source_sha256": "1d660704f55a154e22664e1663b572730e2f68118ab6d6c3277c6368c7cc4ad6",
+    "unresolved_symbols": []
+  },
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "id": "L9",
+          "label": "f",
+          "op": "fldl",
+          "ops": [
+            {
+              "base": "rdi"
+            }
+          ],
+          "source": 9
+        },
+        {
+          "id": "L10",
+          "op": "fldl",
+          "ops": [
+            {
+              "base": "rdi",
+              "disp": 8
+            }
+          ],
+          "source": 10
+        },
+        {
+          "id": "L11",
+          "op": "fld",
+          "ops": [
+            "st(1)"
+          ],
+          "source": 11
+        },
+        {
+          "id": "L12",
+          "op": "fsub",
+          "ops": [
+            "st",
+            "st(1)"
+          ],
+          "source": 12
+        },
+        {
+          "id": "L13",
+          "op": "fdivl",
+          "ops": [
+            {
+              "base": "rdi",
+              "disp": 16
+            }
+          ],
+          "source": 13
+        },
+        {
+          "id": "L14",
+          "op": "fxch",
+          "ops": [
+            "st(2)"
+          ],
+          "source": 14
+        },
+        {
+          "id": "L15",
+          "op": "fmulp",
+          "ops": [
+            "st(1)",
+            "st"
+          ],
+          "source": 15
+        },
+        {
+          "id": "L16",
+          "op": "faddp",
+          "ops": [
+            "st(1)",
+            "st"
+          ],
+          "source": 16
+        },
+        {
+          "id": "L17",
+          "op": "fstpl",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 17
+        },
+        {
+          "id": "L18",
+          "op": "fldl",
+          "ops": [
+            {
+              "base": "rdi"
+            }
+          ],
+          "source": 18
+        },
+        {
+          "id": "L19",
+          "op": "fmull",
+          "ops": [
+            {
+              "base": "rdi",
+              "disp": 8
+            }
+          ],
+          "source": 19
+        },
+        {
+          "id": "L20",
+          "op": "fsubrl",
+          "ops": [
+            {
+              "base": "rdi",
+              "disp": 16
+            }
+          ],
+          "source": 20
+        },
+        {
+          "id": "L21",
+          "op": "fstpl",
+          "ops": [
+            {
+              "base": "rsi",
+              "disp": 8
+            }
+          ],
+          "source": 21
+        },
+        {
+          "id": "L22",
+          "op": "jmp",
+          "ops": [
+            ".LFE0"
+          ],
+          "source": 22
+        },
+        {
+          "id": "L291",
+          "label": ".LFE0",
+          "op": "nop",
+          "ops": [],
+          "source": 291
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one call of f"
+  }
+}

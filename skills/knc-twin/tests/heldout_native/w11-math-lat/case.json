@@ -1,0 +1,90 @@
+{
+  "calibrates": [
+    "latency.vector_arith",
+    "latency.vector_long"
+  ],
+  "kind": "catalog_microbenchmark",
+  "scale": "core",
+  "schema": "knc-twin.heldout-case/3",
+  "unit": "one 32-site catalog body",
+  "variants": [
+    {
+      "calibrates": [],
+      "kernel": "kernels/stmxcsr_movl_lat.json",
+      "name": "stmxcsr_movl_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vfixupnanps_lat.json",
+      "name": "vfixupnanps_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vgetexpps_vaddps_lat.json",
+      "name": "vgetexpps_vaddps_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vgetmantps_lat.json",
+      "name": "vgetmantps_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vgmaxps_lat.json",
+      "name": "vgmaxps_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vgminps_lat.json",
+      "name": "vgminps_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vpblendmd_lat.json",
+      "name": "vpblendmd_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vpcmpd_lat.json",
+      "name": "vpcmpd_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_long"
+      ],
+      "kernel": "kernels/vrsqrt23ps_lat.json",
+      "name": "vrsqrt23ps_lat",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [
+        "latency.vector_arith"
+      ],
+      "kernel": "kernels/vscaleps_lat.json",
+      "name": "vscaleps_lat",
+      "threads_per_core": 1
+    }
+  ]
+}

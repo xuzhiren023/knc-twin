@@ -1,0 +1,32 @@
+{
+  "frozen_profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "name": "HPCG serial pilot: compare-next-to-jump in the SpMV and SymGS row loops (S12-31 rule A)",
+  "notes": [
+    "the row loops stand in for the kernels (27 products per row, data in L1): the pilot's rows stream from memory, so the roll-up is optimistic for the memory-bound part",
+    "measured outcome for comparison (not an input): S12-31 A/B, HPCG rating after/before 1.088 (lead card window 7)"
+  ],
+  "profile": "card-7120-measured",
+  "program": {
+    "measured_per_unit": 243.7,
+    "source": "docs/research/s12-31-hpcg.md 'What the result means' point 3: GCC-KNC pilot about 243.7 s",
+    "unit": "seconds per HPCG pilot run (S11-28 fixed work, serial)"
+  },
+  "regions": [
+    {
+      "baseline": "../../tests/heldout_native/s12-31-microbench/kernels/gas_0.json",
+      "candidate": "../../tests/heldout_native/s12-31-microbench/kernels/adj_0.json",
+      "name": "SpMV row loops",
+      "share": 0.26,
+      "share_source": "S11-28 pilot: 52 SpMV passes of 0.634 s in the 243.7 s run (docs/research/s12-31-hpcg.md)"
+    },
+    {
+      "baseline": "../../tests/heldout_native/s12-31-microbench/kernels/gas_0.json",
+      "candidate": "../../tests/heldout_native/s12-31-microbench/kernels/mid_0.json",
+      "name": "SymGS row loops (MG)",
+      "share": 0.6,
+      "share_source": "S11-28 pilot: 51 MG applications; the SymGS sweeps are the same row loop shape"
+    }
+  ],
+  "schema": "knc-twin.rollup/1",
+  "unvalidated_band_pct": 30
+}

@@ -1,0 +1,1486 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      },
+      {
+        "addr": "0x10000080",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          64,
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          96,
+          0,
+          0,
+          0,
+          112,
+          0,
+          0,
+          0,
+          128,
+          0,
+          0,
+          0,
+          144,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0,
+          176,
+          0,
+          0,
+          0,
+          192,
+          0,
+          0,
+          0,
+          208,
+          0,
+          0,
+          0,
+          224,
+          0,
+          0,
+          0,
+          240,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsi": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040",
+      "scatter": "0x10000080"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "scatter_scattered_t1",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "id": "L225",
+          "label": "L1_1",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 225
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L227",
+          "label": "L30_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm0"
+          ],
+          "source": 227
+        },
+        {
+          "id": "L228",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L30_1"
+          ],
+          "source": 228
+        },
+        {
+          "id": "L229",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 229
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L231",
+          "label": "L31_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm1"
+          ],
+          "source": 231
+        },
+        {
+          "id": "L232",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L31_1"
+          ],
+          "source": 232
+        },
+        {
+          "id": "L233",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 233
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L235",
+          "label": "L32_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm2"
+          ],
+          "source": 235
+        },
+        {
+          "id": "L236",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L32_1"
+          ],
+          "source": 236
+        },
+        {
+          "id": "L237",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 237
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L239",
+          "label": "L33_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm3"
+          ],
+          "source": 239
+        },
+        {
+          "id": "L240",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L33_1"
+          ],
+          "source": 240
+        },
+        {
+          "id": "L241",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 241
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L243",
+          "label": "L34_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm4"
+          ],
+          "source": 243
+        },
+        {
+          "id": "L244",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L34_1"
+          ],
+          "source": 244
+        },
+        {
+          "id": "L245",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 245
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L247",
+          "label": "L35_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm5"
+          ],
+          "source": 247
+        },
+        {
+          "id": "L248",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L35_1"
+          ],
+          "source": 248
+        },
+        {
+          "id": "L249",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 249
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L251",
+          "label": "L36_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm6"
+          ],
+          "source": 251
+        },
+        {
+          "id": "L252",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L36_1"
+          ],
+          "source": 252
+        },
+        {
+          "id": "L253",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 253
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L255",
+          "label": "L37_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm7"
+          ],
+          "source": 255
+        },
+        {
+          "id": "L256",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L37_1"
+          ],
+          "source": 256
+        },
+        {
+          "id": "L257",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 257
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L259",
+          "label": "L38_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm0"
+          ],
+          "source": 259
+        },
+        {
+          "id": "L260",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L38_1"
+          ],
+          "source": 260
+        },
+        {
+          "id": "L261",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 261
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L263",
+          "label": "L39_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm1"
+          ],
+          "source": 263
+        },
+        {
+          "id": "L264",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L39_1"
+          ],
+          "source": 264
+        },
+        {
+          "id": "L265",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 265
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L267",
+          "label": "L310_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm2"
+          ],
+          "source": 267
+        },
+        {
+          "id": "L268",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L310_1"
+          ],
+          "source": 268
+        },
+        {
+          "id": "L269",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 269
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L271",
+          "label": "L311_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm3"
+          ],
+          "source": 271
+        },
+        {
+          "id": "L272",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L311_1"
+          ],
+          "source": 272
+        },
+        {
+          "id": "L273",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 273
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L275",
+          "label": "L312_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm4"
+          ],
+          "source": 275
+        },
+        {
+          "id": "L276",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L312_1"
+          ],
+          "source": 276
+        },
+        {
+          "id": "L277",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 277
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L279",
+          "label": "L313_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm5"
+          ],
+          "source": 279
+        },
+        {
+          "id": "L280",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L313_1"
+          ],
+          "source": 280
+        },
+        {
+          "id": "L281",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 281
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L283",
+          "label": "L314_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm6"
+          ],
+          "source": 283
+        },
+        {
+          "id": "L284",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L314_1"
+          ],
+          "source": 284
+        },
+        {
+          "id": "L285",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 285
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L287",
+          "label": "L315_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm7"
+          ],
+          "source": 287
+        },
+        {
+          "id": "L288",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L315_1"
+          ],
+          "source": 288
+        },
+        {
+          "id": "L289",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 289
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L291",
+          "label": "L316_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm0"
+          ],
+          "source": 291
+        },
+        {
+          "id": "L292",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L316_1"
+          ],
+          "source": 292
+        },
+        {
+          "id": "L293",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 293
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L295",
+          "label": "L317_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm1"
+          ],
+          "source": 295
+        },
+        {
+          "id": "L296",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L317_1"
+          ],
+          "source": 296
+        },
+        {
+          "id": "L297",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 297
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L299",
+          "label": "L318_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm2"
+          ],
+          "source": 299
+        },
+        {
+          "id": "L300",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L318_1"
+          ],
+          "source": 300
+        },
+        {
+          "id": "L301",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 301
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L303",
+          "label": "L319_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm3"
+          ],
+          "source": 303
+        },
+        {
+          "id": "L304",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L319_1"
+          ],
+          "source": 304
+        },
+        {
+          "id": "L305",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 305
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L307",
+          "label": "L320_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm4"
+          ],
+          "source": 307
+        },
+        {
+          "id": "L308",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L320_1"
+          ],
+          "source": 308
+        },
+        {
+          "id": "L309",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 309
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L311",
+          "label": "L321_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm5"
+          ],
+          "source": 311
+        },
+        {
+          "id": "L312",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L321_1"
+          ],
+          "source": 312
+        },
+        {
+          "id": "L313",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 313
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L315",
+          "label": "L322_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm6"
+          ],
+          "source": 315
+        },
+        {
+          "id": "L316",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L322_1"
+          ],
+          "source": 316
+        },
+        {
+          "id": "L317",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 317
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L319",
+          "label": "L323_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm7"
+          ],
+          "source": 319
+        },
+        {
+          "id": "L320",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L323_1"
+          ],
+          "source": 320
+        },
+        {
+          "id": "L321",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 321
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L323",
+          "label": "L324_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm0"
+          ],
+          "source": 323
+        },
+        {
+          "id": "L324",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L324_1"
+          ],
+          "source": 324
+        },
+        {
+          "id": "L325",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 325
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L327",
+          "label": "L325_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm1"
+          ],
+          "source": 327
+        },
+        {
+          "id": "L328",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L325_1"
+          ],
+          "source": 328
+        },
+        {
+          "id": "L329",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 329
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L331",
+          "label": "L326_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm2"
+          ],
+          "source": 331
+        },
+        {
+          "id": "L332",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L326_1"
+          ],
+          "source": 332
+        },
+        {
+          "id": "L333",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 333
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L335",
+          "label": "L327_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm3"
+          ],
+          "source": 335
+        },
+        {
+          "id": "L336",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L327_1"
+          ],
+          "source": 336
+        },
+        {
+          "id": "L337",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 337
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L339",
+          "label": "L328_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm4"
+          ],
+          "source": 339
+        },
+        {
+          "id": "L340",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L328_1"
+          ],
+          "source": 340
+        },
+        {
+          "id": "L341",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 341
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L343",
+          "label": "L329_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm5"
+          ],
+          "source": 343
+        },
+        {
+          "id": "L344",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L329_1"
+          ],
+          "source": 344
+        },
+        {
+          "id": "L345",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 345
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L347",
+          "label": "L330_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm6"
+          ],
+          "source": 347
+        },
+        {
+          "id": "L348",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L330_1"
+          ],
+          "source": 348
+        },
+        {
+          "id": "L349",
+          "op": "kmov",
+          "ops": [
+            "k1",
+            "eax"
+          ],
+          "source": 349
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L351",
+          "label": "L331_1",
+          "lines": 16,
+          "mask": "k1",
+          "op": "vscatterdps",
+          "ops": [
+            {
+              "base": "rsi",
+              "scale": 4,
+              "vindex": "zmm30"
+            },
+            "zmm7"
+          ],
+          "source": 351
+        },
+        {
+          "id": "L352",
+          "op": "jknzd",
+          "ops": [
+            "k1",
+            "L331_1"
+          ],
+          "source": 352
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L354",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 354,
+          "width": 64
+        },
+        {
+          "id": "L355",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 355
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

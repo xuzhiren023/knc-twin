@@ -1,0 +1,286 @@
+{
+  "schema": "knc-twin.profile/1",
+  "id": "card-7120-measured",
+  "version": "0.5.0",
+  "kind": "card",
+  "extends": "core-x100-measured",
+  "synthetic": false,
+  "description": "The GCC-KNC project's card: a Xeon Phi 7120P (x100, 61 cores at 1.238 GHz, 16 GB GDDR5). Latencies, throughputs and bandwidths below were measured natively on this card by the project's characterization runs (S6-03 on 2026-11-06, S8-01/S8-10/S8-12/S8-17 on 2026-11-07..09), recorded in docs/research/knc-characterization.md of the gcc_knc repository, and by the S15-68 bandwidth probe (2026-12, request limits and memory latency). Units are TSC ticks per operation at one thread unless stated; the TSC (about 1232 MHz) and the core clock (1238 MHz, governor performance) agree within 0.5%, so ticks are treated as core cycles. The values describe the card with Turbo off; profiles/state-turbo-on.json and profiles/state-ecc-off.json are overlays for the other card states.",
+  "native_measurement_ids": [
+    "S6-03: card_run jobs claude-0380b2ec, claude-7191652b, claude-b1f534af (2026-11-06), .work/_shared/S6-03/knc-char.mic, median of five group medians, spread <2% unless starred",
+    "S8-01: .work/_shared/tmp/claude-s8-01/job1..job19 (2026-11-07/08), one launch each",
+    "S8-10 C11: .work/_shared/tmp/claude-s8-10-out/c11-*.out (2026-11-09), three launches",
+    "S8-12 reruns: .work/_shared/tmp/claude-s8-12/job{1..6}-*.out (2026-11-08)",
+    "S8-17 C12: .work/_shared/tmp/claude-s8-17/c12.out (2026-11-08)"
+  ],
+  "calibration": {
+    "state": "imported_microbenchmarks_with_compiled_heldout_check",
+    "statement": "Core timing is inherited from core-x100-measured (measured or derived on this card: S6-03, S8-01, S8-12, S12-31, S15-68). Predictions were compared with 119 characterization rows, 58 of them held out (median error 0.9/0.4/1.6% at 1/2/4 threads, worst 14.2/18.2/13.2%, ranking 0.989), and with 97 held-out compiled rows from the binaries that ran on the card (S12-31 row loops, HPCG kernels on a problem that fits the L2, S12-30 sparse products): median error 3.2%, worst 17.9%, 79 rows within 10%, right winner 27 of 27 pairs more than 5% apart. Eleven more compiled rows are calibration rows (the eight HPCG 104-cubed builds, which set the hardware prefetcher's stream rule, and three row loops). The decision bar's error and ranking criteria are met; its breadth (loops from at least five M4 programs) is not: shapes outside validated_shapes are unvalidated_scenario_estimate. Recording run of engine 0.5.0 (profile hash e69b77c7...); the tables are in references/validation.md. Runs on several cores are judged by the scopes of profiles/ring-7120.json (references/card-validation.md), not by this block.",
+    "held_out_validation_cases": 155,
+    "validated_shapes": {
+      "register_vector_chain_l1": {
+        "evidence": "S6-03 vector throughput rows, swizzles, conversions and the C7 reductions: 25 held-out rows at one, two and four threads",
+        "rows": [
+          "c7.reduce.a1",
+          "c7.reduce.a2",
+          "swizzle_aaaa.rt",
+          "swizzle_badc.rt",
+          "swizzle_bbbb.rt",
+          "swizzle_cccc.rt",
+          "swizzle_cdab.rt",
+          "swizzle_dacb.rt",
+          "swizzle_dddd.rt",
+          "vaddpd.rt",
+          "vcvtfxpntdq2ps.rt",
+          "vcvtfxpntpd2dq.rt",
+          "vcvtfxpntpd2udq.rt",
+          "vcvtfxpntps2dq.rt",
+          "vcvtfxpntps2udq.rt",
+          "vcvtfxpntudq2ps.rt",
+          "vfmadd213pd.rt",
+          "vfmadd213ps.rt",
+          "vmulpd.rt",
+          "vmulps.rt",
+          "vpaddd.rt",
+          "vpermd.rt",
+          "vpermf32x4.rt",
+          "vpxord.rt",
+          "vrcp23ps.rt"
+        ],
+        "points": 71,
+        "median_abs_error_pct": 0.9,
+        "worst_abs_error_pct": 11.1,
+        "note": "L1-resident vector arithmetic with register dependencies, pairing and loop control; worst point vpaddd.rt at two threads (measured 2.32, a flagged row), every other point within 2%"
+      },
+      "scalar_mask_l1": {
+        "evidence": "S6-03 scalar_add/xor, kmov/kand/kxor and pair.* rows: 12 held-out rows at one, two and four threads",
+        "rows": [
+          "kand.lat",
+          "kand.rt",
+          "kmov.lat",
+          "kmov.rt",
+          "kxor.lat",
+          "kxor.rt",
+          "pair.scalar_scalar",
+          "pair.vector_scalar",
+          "pair.vector_vector",
+          "scalar_add.rt",
+          "scalar_xor.lat",
+          "scalar_xor.rt"
+        ],
+        "points": 36,
+        "median_abs_error_pct": 2.0,
+        "worst_abs_error_pct": 5.1,
+        "note": "scalar integer and mask chains and pairing; the address-generation interlock rows (agi.gap0-4) are calibration rows"
+      },
+      "x87_register_chain": {
+        "evidence": "S6-03 x87_add.rt at one, two and four threads; the x87 latency rows and the multiply and divide rows are calibration rows",
+        "rows": [
+          "x87_add.rt"
+        ],
+        "points": 3,
+        "median_abs_error_pct": 2.7,
+        "worst_abs_error_pct": 2.9,
+        "note": "x87 register chains; one held-out row only, and memory-form x87 chains are not separately measured (the window-11 x87 compare rows are 31 to 49% slow, references/validation.md)"
+      },
+      "l1_l2_dependent_loads": {
+        "evidence": "S6-03 l1.load_rt, l2.load_rt, masked loads, conversions from and to memory, masked store-reload chains, unpack.rt: 11 held-out rows at one, two and four threads",
+        "rows": [
+          "l1.load_rt",
+          "l2.load_rt",
+          "masked_load.rt",
+          "masked_load_sparse.lat",
+          "masked_load_sparse.rt",
+          "convert_down.lat",
+          "convert_down.rt",
+          "convert_up.rt",
+          "masked_store.lat",
+          "masked_store_sparse.lat",
+          "unpack.rt"
+        ],
+        "points": 33,
+        "median_abs_error_pct": 0.9,
+        "worst_abs_error_pct": 14.2,
+        "note": "loads and store-reload chains with L1- or L2-resident data; l2.load_rt is 13 to 14% slow at every thread count, masked_load.rt 13% fast at two threads; lines from memory are not part of this shape"
+      },
+      "l1_resident_stores_prefetch_pairing": {
+        "evidence": "S6-03 l1.store_normal, masked_store throughput rows and the C2 prefetch pairing rows: 7 held-out rows at one, two and four threads",
+        "rows": [
+          "l1.store_normal",
+          "masked_store.rt",
+          "masked_store_sparse.rt",
+          "c2.prefetch0",
+          "c2.vector",
+          "c2.vector_prefetch0",
+          "c2.vector_prefetch1"
+        ],
+        "points": 21,
+        "median_abs_error_pct": 0.9,
+        "worst_abs_error_pct": 11.5,
+        "note": "stores to resident lines and vprefetch0/vprefetch1 beside vector work; a second-level hint beside vector work is 11% fast at two and four threads (c2.vector_prefetch1)"
+      },
+      "x87_row_loop_l1": {
+        "evidence": "S12-31 microbench, 65 held-out variants (tests/heldout_native/s12-31-microbench), one thread",
+        "case": "s12-31-microbench",
+        "points": 65,
+        "median_abs_error_pct": 2.9,
+        "worst_abs_error_pct": 3.8,
+        "note": "x87 sparse row products with data in L1, converted from the binary with code layout; padding, prefixes and loop-body order included; every row 2.3 to 3.8% slow"
+      },
+      "x87_sparse_rows_l2": {
+        "evidence": "S12-31 HPCG toy, 16 held-out kernels (ComputeSPMV_ref, ComputeSYMGS_ref, eight builds; tests/heldout_native/s12-31-hpcg-toy), one thread",
+        "case": "s12-31-hpcg-toy",
+        "points": 16,
+        "median_abs_error_pct": 6.3,
+        "worst_abs_error_pct": 10.6,
+        "note": "HPCG-shaped x87 sparse rows on a problem that fits the L2: the products are 2.4 to 4.2% slow, the sweeps 8.4 to 10.6% slow. The case places every array at a multiple of 64 KiB, so about 92 lines per call come from memory in the model; whether they do on the card is not measured (references/validation.md, open misses)"
+      }
+    },
+    "not_validated_shapes": {
+      "x87_sparse_rows_l1": {
+        "evidence": "S12-30 small cases, 16 held-out rows (tests/heldout_native/s12-30-small), one thread",
+        "case": "s12-30-small",
+        "points": 16,
+        "median_abs_error_pct": 16.0,
+        "worst_abs_error_pct": 17.9,
+        "note": "random-column sparse products into a 32 KiB x: uniformly 12 to 18% slow (L1 conflict misses under true LRU, input instance), rankings right; the median exceeds the 10% bar, so results stay unvalidated_scenario_estimate"
+      },
+      "x87_sparse_rows_memory_stream": {
+        "evidence": "S12-31 HPCG 104-cubed SpMV, eight builds (tests/heldout_native/s12-31-hpcg-104), one thread",
+        "case": "s12-31-hpcg-104",
+        "points": 0,
+        "note": "the same rows streaming from memory. The eight builds are calibration rows since 0.5.0: they set the hardware prefetcher's stream rule (fitted within 0.5 to 1.2%). No held-out row of this shape exists, and none at several threads"
+      }
+    }
+  },
+  "parameters": {
+    "card.model": {
+      "value": "Xeon Phi 7120P: 61 cores, 1.238 GHz, 16 GB GDDR5",
+      "unit": "text",
+      "status": "documented",
+      "source": "project records name the card (docs/research/knc-memory-bandwidth.md, docs/research/S18-115-phi-read-ceiling.md of the gcc_knc repository); core count and clock read on the card (S6-01 R1 logs)",
+      "note": "Every measurement in this profile is from this card. The S18-135 rows of references/card-validation.md are the mean of this card and a Xeon Phi 7120A (the same processor with passive cooling) in the same host."
+    },
+    "card.clock_hz": {
+      "value": 1238000000,
+      "unit": "Hz",
+      "status": "measured",
+      "source": "S6-01 run logs (governor performance, 1,238,094 kHz; S8-17 C12 confirmed no throttling)"
+    },
+    "card.tsc_hz": {
+      "value": 1232199000,
+      "unit": "Hz",
+      "status": "measured",
+      "source": "S6-01 R1 lines 245-265 (about 1232.199 MHz); invariance not proven"
+    },
+    "card.cores": {
+      "value": 61,
+      "unit": "cores",
+      "status": "documented",
+      "source": "card cpuinfo (S6-01); Intel 7120 specification"
+    },
+    "card.usable_cores": {
+      "value": 60,
+      "unit": "cores",
+      "status": "measured",
+      "source": "S6-01 placement protocol: cores 0-59 for jobs, OS core CPUs {0,241,242,243} excluded"
+    },
+    "card.memory_bytes": {
+      "value": 17179869184,
+      "unit": "bytes",
+      "status": "documented",
+      "source": "Intel 7120 specification; project card-full.json allows 13312 MB per job"
+    },
+    "card.peak_memory_bandwidth_gbs": {
+      "value": 352,
+      "unit": "GB/s",
+      "status": "documented",
+      "source": "Intel 7120 specification; R08 ('Peak Memory Bandwidth of Xeon Phi SE10P is 352 GB/s')"
+    },
+    "card.sustained_bandwidth_gbs": {
+      "value": {
+        "read_only": 186.1,
+        "read_modify_write": 179.4,
+        "write_normal": 82.4,
+        "write_ngo": 169.7
+      },
+      "unit": "GB/s of useful bytes by traffic type, whole card, best measured configuration",
+      "status": "measured",
+      "source": "read_only 186.14, read_modify_write 179.39, write_ngo 169.74: S11-06 sweep 2 winner table (lead run 2026-11-12, 2048 MiB x 32 passes, five samples, completion envelope; read with 120 threads, the others with 60; docs/research/knc-memory-bandwidth.md and knc-machine.yaml stream_sweep2_bandwidth). write_normal 82.4: S8-01 C1 60-core table, slowest-worker completion estimate (c1_completed_store_bandwidth)",
+      "uncertainty": "Each value is the winner of a configuration sweep (threads, page size, prefetch distance), not a configuration-independent ceiling: the same read loop with 4 KiB pages and 60 threads measured 147.2 GB/s, an fp32 GEMV 125.3 GB/s, and a second read screen 189.1 GB/s. 0.2.x held worker-median figures (156.5 read-modify-write, 226.1 NGO), which the machine file says not to use as completed card throughput. Excludes read-for-ownership traffic.",
+      "alternatives": [
+        {
+          "read_only": 147.2,
+          "note": "4 KiB pages, 60 threads (membw-second case 6)"
+        },
+        {
+          "read_only": 189.1,
+          "note": "S11-09 case 8, 2 MiB pages"
+        }
+      ]
+    },
+    "card.barrier_ns": {
+      "value": {
+        "tree": 6000,
+        "counter": 27500
+      },
+      "unit": "ns per 240-thread barrier",
+      "status": "measured",
+      "source": "S8-10 C11: fan-in-4 tree 5,521-6,469 ns; one shared counter 26,810-28,410 ns (three launches)"
+    },
+    "latency.remote_l2_line_ns": {
+      "value": 192,
+      "unit": "ns per load of a line in another core's L2",
+      "status": "measured",
+      "source": "S8-10 C11: 190.6-195.0 ns, near and far owner alike",
+      "uncertainty": "R08 reports ~275 ns on SE10P; R22 shows physical address matters."
+    },
+    "latency.memory": {
+      "value": 357,
+      "unit": "cycles, idle demand miss to memory (1.238 GHz)",
+      "status": "measured",
+      "source": "S6-03 memory.load_lat 356.53 ticks per dependent hop at one thread = 289 ns (4 KiB pages; nearly every hop misses the first-level TLB). S15-29 P1: 292 ns for the same chain on 2 MiB pages at the same clock. The TLB sub-model adds nothing to a fill from memory.",
+      "uncertainty": "357.96 at two threads, 365.76 at four. The fill time without any TLB miss is not measured at 1.238 GHz; at 1.333 GHz it is 276 ns without (S15-68 pool probe, core 0) and 280 ns with misses (chain, core 59). By core and memory class the idle fill time varies by about +/-6% (S15-68 latency phase), which the core scale does not resolve. 0.3.0-0.4.0 used 328 (357 minus a 29-cycle TLB miss), which the 2 MiB-page and 1.333 GHz measurements rule out.",
+      "alternatives": [
+        328,
+        361
+      ]
+    },
+    "l2.outstanding_read_requests_per_core": {
+      "value": 24,
+      "unit": "lines on their way from memory for one core (demand misses, software prefetches and hardware prefetches together)",
+      "status": "measured",
+      "source": "S15-68 (1.333 GHz, 2 MiB pages): a stream with vprefetch0 8 lines and vprefetch1 64 lines ahead reads 5.331 GB/s on one core = 23.0 lines in flight at the 276 ns fill time; with 59 other cores streaming, 24.1-24.3 lines (201.6 and 216.8 GB/s against a loaded fill time of 455 and 419 ns read by a pointer chain on the sixtieth core). R08 gives about 24.",
+      "alternatives": [
+        23,
+        32
+      ],
+      "uncertainty": "23.0 at idle, 24.3 under load; the twin's one-core hinted stream holds 23.4 lines and reads 0.9% above the card (5.379 against 5.331 GB/s). Bursts of vprefetch2 hints show about 38 requests accepted before the thread waits (R01 p.19); only the lines in flight are modeled, so a burst of 25-48 second-level hints ends up to 10% earlier on the card. Bursts of vprefetch1 to unrelated lines are accepted at one per 20 cycles on the card (S15-68 pool probe) and faster in the twin."
+    },
+    "l2.request_entry_grant": {
+      "value": "random",
+      "unit": "which of several threads of one core that wait for a request entry gets the one that frees",
+      "status": "derived",
+      "source": "S15-68 map phase (references/card-validation.md): with two threads per core a whole-card block walk reads 6.4% less than the channel-ordered class walk (203.5 against 217.3 GB/s), with one thread per core 1.2% less. When the freed entry always goes to the thread that issued longest ago, the twin's two-thread block walk settles into even channel use and reads 208.6 GB/s, 0.4% less than its class walk; with an even draw between the waiting threads the two threads of a core drift apart, channel use stays uneven and the walk reads 203.2 GB/s, 3.4% less than its class walk. The choice moves the 46 compared read rows of several cores by 2.8 points at most and none across its tolerance; a one-core class walk with two threads moves by 6.0 points (-0.2% with the draw, +5.8% without).",
+      "alternatives": [
+        "oldest"
+      ],
+      "uncertainty": "How the hardware chooses is not documented. The draw comes from a fixed generator, so a run repeats exactly. LEAD-REQUEST.md request 6 measures the drift between two threads of one core directly."
+    },
+    "l1.outstanding_demand_misses_per_core": {
+      "value": 8,
+      "unit": "first-level fills in flight for one core (demand misses and vprefetch0/vprefetche0/vprefetchnta/vprefetchenta hints)",
+      "status": "measured",
+      "source": "S15-68 pool probe (1.333 GHz): bursts of first-level hints to unrelated lines finish eight lines per fill time (last line of 8 after 362 ns, of 10 after 540 ns, of 96 after 3456 ns); all 96 lines are in the L1 afterwards, so a hint that finds no slot waits and is not dropped. Second-level hints do not use these slots (alternating vprefetch1/vprefetch0 steps every 16 hints). R08 documents 8.",
+      "alternatives": [],
+      "uncertainty": "A near-hint-only stream holds 8.7-8.9 lines on the card (1.98 GB/s); the twin holds 8 (about 8% slow)."
+    },
+    "memory.lines_per_cycle_per_core_measured": {
+      "value": 0.0513,
+      "unit": "lines per core cycle, sequential loads at four threads with the hardware prefetcher active",
+      "status": "measured",
+      "source": "S6-03 memory.load_rt 77.92 per thread at four threads (19.5 ticks per line per core, about 4 GB/s per core at one core)",
+      "note": "Informational; no model reads it. It is the four-thread row of the kernel from which core-x100-measured derives the hardware prefetcher's depth and in-flight share; the simulation gives 79.05 ticks per line and thread on that row (+1.4%)."
+    }
+  }
+}

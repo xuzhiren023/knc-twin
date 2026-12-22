@@ -1,0 +1,14 @@
+{
+  "card_profile": "card-7120-measured",
+  "job_id": "claude-9ff69c42d2f445e1ab72247e84215189",
+  "kind": "scatter",
+  "measured_utc": "2026-11-16",
+  "results": [
+    {
+      "cycles_per_line": 11.198651298694818,
+      "note": "window 11; 32 scatter sites/body; (scattered-all)/(32*15), 1 thread only; TSC ticks treated as core cycles (1.232 ticks/ns)"
+    }
+  ],
+  "schema": "knc-twin.native-measurement/1",
+  "window": 11
+}

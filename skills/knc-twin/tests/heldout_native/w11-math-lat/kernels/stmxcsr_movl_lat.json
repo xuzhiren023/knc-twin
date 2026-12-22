@@ -1,0 +1,1161 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "mxcsr": 0,
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsi": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "stmxcsr_movl_lat",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L825",
+          "label": "L1_1",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 825
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L826",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 826,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L827",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 827
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L828",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 828,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L829",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 829
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L830",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 830,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L831",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 831
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L832",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 832,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L833",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 833
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L834",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 834,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L835",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 835
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L836",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 836,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L837",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 837
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L838",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 838,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L839",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 839
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L840",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 840,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L841",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 841
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L842",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 842,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L843",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 843
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L844",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 844,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L845",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 845
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L846",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 846,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L847",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 847
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L848",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 848,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L849",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 849
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L850",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 850,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L851",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 851
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L852",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 852,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L853",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 853
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L854",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 854,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L855",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 855
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L856",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 856,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L857",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 857
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L858",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 858,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L859",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 859
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L860",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 860,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L861",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 861
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L862",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 862,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L863",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 863
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L864",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 864,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L865",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 865
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L866",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 866,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L867",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 867
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L868",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 868,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L869",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 869
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L870",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 870,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L871",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 871
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L872",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 872,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L873",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 873
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L874",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 874,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L875",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 875
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L876",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 876,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L877",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 877
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L878",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 878,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L879",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 879
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L880",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 880,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L881",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 881
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L882",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 882,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L883",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 883
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L884",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 884,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L885",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 885
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L886",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 886,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L887",
+          "op": "stmxcsr",
+          "ops": [
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 887
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L888",
+          "op": "mov",
+          "ops": [
+            "eax",
+            {
+              "base": "rsi"
+            }
+          ],
+          "source": 888,
+          "width": 32
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L890",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 890,
+          "width": 64
+        },
+        {
+          "id": "L891",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 891
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

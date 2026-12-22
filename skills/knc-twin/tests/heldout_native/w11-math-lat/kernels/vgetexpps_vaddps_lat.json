@@ -1,0 +1,807 @@
+{
+  "description": "",
+  "init": {
+    "memory": [
+      {
+        "addr": "0x10000000",
+        "u8": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "addr": "0x10000040",
+        "u8": [
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63,
+          0,
+          0,
+          128,
+          63
+        ]
+      }
+    ],
+    "registers": {
+      "rbp": 0,
+      "rcx": 0,
+      "rdi": 0,
+      "rdx": 0,
+      "rsp": 0
+    },
+    "symbols": {
+      "indices": "0x10000000",
+      "ones": "0x10000040"
+    }
+  },
+  "loop": {
+    "label": "L1_1",
+    "trip_count": 8
+  },
+  "memory_default": 0,
+  "name": "vgetexpps_vaddps_lat",
+  "schema": "knc-twin.kernel/1",
+  "streams": [
+    {
+      "context": 0,
+      "instructions": [
+        {
+          "id": "L46",
+          "label": "L1_1",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 46
+        },
+        {
+          "id": "L47",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 47
+        },
+        {
+          "id": "L48",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 48
+        },
+        {
+          "id": "L49",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 49
+        },
+        {
+          "id": "L50",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 50
+        },
+        {
+          "id": "L51",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 51
+        },
+        {
+          "id": "L52",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 52
+        },
+        {
+          "id": "L53",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 53
+        },
+        {
+          "id": "L54",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 54
+        },
+        {
+          "id": "L55",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 55
+        },
+        {
+          "id": "L56",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 56
+        },
+        {
+          "id": "L57",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 57
+        },
+        {
+          "id": "L58",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 58
+        },
+        {
+          "id": "L59",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 59
+        },
+        {
+          "id": "L60",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 60
+        },
+        {
+          "id": "L61",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 61
+        },
+        {
+          "id": "L62",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 62
+        },
+        {
+          "id": "L63",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 63
+        },
+        {
+          "id": "L64",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 64
+        },
+        {
+          "id": "L65",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 65
+        },
+        {
+          "id": "L66",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 66
+        },
+        {
+          "id": "L67",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 67
+        },
+        {
+          "id": "L68",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 68
+        },
+        {
+          "id": "L69",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 69
+        },
+        {
+          "id": "L70",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 70
+        },
+        {
+          "id": "L71",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 71
+        },
+        {
+          "id": "L72",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 72
+        },
+        {
+          "id": "L73",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 73
+        },
+        {
+          "id": "L74",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 74
+        },
+        {
+          "id": "L75",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 75
+        },
+        {
+          "id": "L76",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 76
+        },
+        {
+          "id": "L77",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 77
+        },
+        {
+          "id": "L78",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 78
+        },
+        {
+          "id": "L79",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 79
+        },
+        {
+          "id": "L80",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 80
+        },
+        {
+          "id": "L81",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 81
+        },
+        {
+          "id": "L82",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 82
+        },
+        {
+          "id": "L83",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 83
+        },
+        {
+          "id": "L84",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 84
+        },
+        {
+          "id": "L85",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 85
+        },
+        {
+          "id": "L86",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 86
+        },
+        {
+          "id": "L87",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 87
+        },
+        {
+          "id": "L88",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 88
+        },
+        {
+          "id": "L89",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 89
+        },
+        {
+          "id": "L90",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 90
+        },
+        {
+          "id": "L91",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 91
+        },
+        {
+          "id": "L92",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 92
+        },
+        {
+          "id": "L93",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 93
+        },
+        {
+          "id": "L94",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 94
+        },
+        {
+          "id": "L95",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 95
+        },
+        {
+          "id": "L96",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 96
+        },
+        {
+          "id": "L97",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 97
+        },
+        {
+          "id": "L98",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 98
+        },
+        {
+          "id": "L99",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 99
+        },
+        {
+          "id": "L100",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 100
+        },
+        {
+          "id": "L101",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 101
+        },
+        {
+          "id": "L102",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 102
+        },
+        {
+          "id": "L103",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 103
+        },
+        {
+          "id": "L104",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 104
+        },
+        {
+          "id": "L105",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 105
+        },
+        {
+          "id": "L106",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 106
+        },
+        {
+          "id": "L107",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 107
+        },
+        {
+          "id": "L108",
+          "op": "vgetexpps",
+          "ops": [
+            "zmm1",
+            "zmm0"
+          ],
+          "source": 108
+        },
+        {
+          "id": "L109",
+          "op": "vaddps",
+          "ops": [
+            "zmm0",
+            "zmm1",
+            "zmm31"
+          ],
+          "source": 109
+        },
+        {
+          "addr": {
+            "start": 1073741824,
+            "stride": 0
+          },
+          "id": "L111",
+          "op": "sub",
+          "ops": [
+            "rdi",
+            {
+              "imm": 1
+            }
+          ],
+          "source": 111,
+          "width": 64
+        },
+        {
+          "id": "L112",
+          "op": "jnz",
+          "ops": [
+            "L1_1"
+          ],
+          "source": 112
+        }
+      ]
+    }
+  ],
+  "unit_of_work": {
+    "count": 1,
+    "description": "one catalog body (32 sites)"
+  }
+}

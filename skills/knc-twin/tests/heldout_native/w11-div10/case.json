@@ -1,0 +1,45 @@
+{
+  "calibrates": [],
+  "kind": "compiled_kernel",
+  "scale": "core",
+  "schema": "knc-twin.heldout-case/3",
+  "unit": "16-row div_rows call",
+  "variants": [
+    {
+      "calibrates": [],
+      "kernel": "kernels/n10_t1.json",
+      "name": "n10_t1",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/n10_t2.json",
+      "name": "n10_t2",
+      "threads_per_core": 2
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/n10_t4.json",
+      "name": "n10_t4",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/n16_t1.json",
+      "name": "n16_t1",
+      "threads_per_core": 1
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/n16_t2.json",
+      "name": "n16_t2",
+      "threads_per_core": 2
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/n16_t4.json",
+      "name": "n16_t4",
+      "threads_per_core": 4
+    }
+  ]
+}

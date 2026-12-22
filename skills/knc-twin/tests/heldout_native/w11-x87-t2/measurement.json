@@ -1,0 +1,36 @@
+{
+  "job_id": "claude-39d4f2a221744fa1836a143fe5d37b59",
+  "per_variant": {
+    "x87_fcoms_fnstsw_lat": 419.37444528802246,
+    "x87_fcoms_rt": 66.33617993598277,
+    "x87_fld_fcomps_rt": 130.66391348773843
+  },
+  "rows": [
+    {
+      "max_ticks_per_execution": 66.63193354889998,
+      "median_ticks_per_execution": 66.33617993598277,
+      "min_ticks_per_execution": 66.10622932436874,
+      "samples": 210,
+      "test": "x87_fcoms.rt",
+      "threads": 2
+    },
+    {
+      "max_ticks_per_execution": 420.1089285014133,
+      "median_ticks_per_execution": 419.37444528802246,
+      "min_ticks_per_execution": 418.3220448332032,
+      "samples": 210,
+      "test": "x87_fcoms_fnstsw.lat",
+      "threads": 2
+    },
+    {
+      "max_ticks_per_execution": 131.12448910081744,
+      "median_ticks_per_execution": 130.66391348773843,
+      "min_ticks_per_execution": 130.40289416221864,
+      "samples": 210,
+      "test": "x87_fld_fcomps.rt",
+      "threads": 2
+    }
+  ],
+  "source_log": ".work/_shared/calib-w10/out/C2-x87-t2.out",
+  "window": 11
+}

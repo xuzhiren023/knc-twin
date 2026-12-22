@@ -1,0 +1,40 @@
+{
+  "card_profile": "card-7120-measured",
+  "job_id": "claude-453592b1860f42aba30f0dbcb2359b9c",
+  "kind": "timing",
+  "measured_utc": "2026-11-16",
+  "results": [
+    {
+      "name": "n10_t1",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 3043.666
+    },
+    {
+      "name": "n10_t2",
+      "threads_per_core": 2,
+      "ticks_per_unit_per_thread": 4287.351
+    },
+    {
+      "name": "n10_t4",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 6637.637
+    },
+    {
+      "name": "n16_t1",
+      "threads_per_core": 1,
+      "ticks_per_unit_per_thread": 2822.193
+    },
+    {
+      "name": "n16_t2",
+      "threads_per_core": 2,
+      "ticks_per_unit_per_thread": 3701.049
+    },
+    {
+      "name": "n16_t4",
+      "threads_per_core": 4,
+      "ticks_per_unit_per_thread": 5433.727
+    }
+  ],
+  "schema": "knc-twin.native-measurement/1",
+  "window": 11
+}

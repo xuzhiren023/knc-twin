@@ -1,0 +1,32 @@
+{
+  "case": "stream-rmw-card",
+  "core": {
+    "contexts": 1,
+    "cycles_per_unit_core": 13.125,
+    "limiting": [
+      {
+        "constraint": "dependency",
+        "context_cycles": 40
+      },
+      {
+        "constraint": "spacing",
+        "context_cycles": 32
+      }
+    ],
+    "predicted_cycles": 105,
+    "status": "ok"
+  },
+  "engine_version": "0.5.0",
+  "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "scenarios": [
+    {
+      "achieved_bandwidth_gbs_if_total": 179.4,
+      "bandwidth_gbs": 179.4,
+      "binding": "memory",
+      "compute_seconds": 0.18972619063004847,
+      "memory_seconds": 0.7661034195763656,
+      "total_seconds": 0.7661034195763656
+    }
+  ],
+  "status": "ok"
+}

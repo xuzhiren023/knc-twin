@@ -1,0 +1,99 @@
+{
+  "job_id": "claude-b24dd087310243e08274072aea418e97",
+  "per_variant": {
+    "stmxcsr_movl_lat": 1353.302839807686,
+    "vfixupnanps_lat": 128.81033832546674,
+    "vgetexpps_vaddps_lat": 257.1897486436169,
+    "vgetmantps_lat": 128.8137935110218,
+    "vgmaxps_lat": 128.75431415774636,
+    "vgminps_lat": 128.79995250957867,
+    "vpblendmd_lat": 128.80887136128433,
+    "vpcmpd_lat": 128.80043408899363,
+    "vrsqrt23ps_lat": 193.19623404818302,
+    "vscaleps_lat": 128.82152606866416
+  },
+  "rows": [
+    {
+      "max_ticks_per_execution": 1356.1716479207964,
+      "median_ticks_per_execution": 1353.302839807686,
+      "min_ticks_per_execution": 1350.7655652783405,
+      "samples": 105,
+      "test": "stmxcsr_movl.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 129.43370426041466,
+      "median_ticks_per_execution": 128.81033832546674,
+      "min_ticks_per_execution": 128.5583385532447,
+      "samples": 105,
+      "test": "vfixupnanps.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 258.72241740877246,
+      "median_ticks_per_execution": 257.1897486436169,
+      "min_ticks_per_execution": 256.6838335105422,
+      "samples": 105,
+      "test": "vgetexpps_vaddps.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 129.44051769989954,
+      "median_ticks_per_execution": 128.8137935110218,
+      "min_ticks_per_execution": 128.52968393228426,
+      "samples": 105,
+      "test": "vgetmantps.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 129.35092388272585,
+      "median_ticks_per_execution": 128.75431415774636,
+      "min_ticks_per_execution": 128.34919445767102,
+      "samples": 105,
+      "test": "vgmaxps.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 129.35734178276033,
+      "median_ticks_per_execution": 128.79995250957867,
+      "min_ticks_per_execution": 128.34686165674955,
+      "samples": 105,
+      "test": "vgminps.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 129.1473640876151,
+      "median_ticks_per_execution": 128.80887136128433,
+      "min_ticks_per_execution": 128.55971782419797,
+      "samples": 105,
+      "test": "vpblendmd.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 129.50068478129998,
+      "median_ticks_per_execution": 128.80043408899363,
+      "min_ticks_per_execution": 128.56557237826587,
+      "samples": 105,
+      "test": "vpcmpd.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 197.5378890521839,
+      "median_ticks_per_execution": 193.19623404818302,
+      "min_ticks_per_execution": 192.7352500486166,
+      "samples": 105,
+      "test": "vrsqrt23ps.lat",
+      "threads": 1
+    },
+    {
+      "max_ticks_per_execution": 129.40006537191567,
+      "median_ticks_per_execution": 128.82152606866416,
+      "min_ticks_per_execution": 128.55554838758235,
+      "samples": 105,
+      "test": "vscaleps.lat",
+      "threads": 1
+    }
+  ],
+  "source_log": ".work/_shared/calib-w10/out/B-math-lat-t1.out",
+  "window": 11
+}

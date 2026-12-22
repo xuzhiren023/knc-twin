@@ -1,0 +1,2457 @@
+{
+  "case": "s12-31-microbench",
+  "engine_version": "0.5.0",
+  "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
+  "scenario": "arrays warm in L1, default memory sub-models, branches predicted from their history",
+  "unit": "one 27-product row (27 inner iterations plus the outer loop step)",
+  "variants": [
+    {
+      "completion_cycles": [
+        2139,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "gas_0"
+    },
+    {
+      "completion_cycles": [
+        2141,
+        4157
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 67,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1253
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_1"
+    },
+    {
+      "completion_cycles": [
+        2139,
+        4155
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 66,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1252
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_2"
+    },
+    {
+      "completion_cycles": [
+        2137,
+        4153
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 65,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1251
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_3"
+    },
+    {
+      "completion_cycles": [
+        2135,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 64,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1250
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_4"
+    },
+    {
+      "completion_cycles": [
+        2133,
+        4149
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 63,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1249
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_5"
+    },
+    {
+      "completion_cycles": [
+        2131,
+        4147
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 62,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1248
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_6"
+    },
+    {
+      "completion_cycles": [
+        2129,
+        4145
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 61,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1247
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_7"
+    },
+    {
+      "completion_cycles": [
+        2127,
+        4143
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_8"
+    },
+    {
+      "completion_cycles": [
+        2125,
+        4141
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 59,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1245
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "gas_9"
+    },
+    {
+      "completion_cycles": [
+        2131,
+        4155
+      ],
+      "frontend": {
+        "decode_delay_cycles": 16,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 58,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1244
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "gas_10"
+    },
+    {
+      "completion_cycles": [
+        2137,
+        4169
+      ],
+      "frontend": {
+        "decode_delay_cycles": 32,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 57,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1243
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 508.0,
+      "status": "ok",
+      "variant": "gas_11"
+    },
+    {
+      "completion_cycles": [
+        2143,
+        4183
+      ],
+      "frontend": {
+        "decode_delay_cycles": 48,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 56,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1242
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 510.0,
+      "status": "ok",
+      "variant": "gas_12"
+    },
+    {
+      "completion_cycles": [
+        2149,
+        4197
+      ],
+      "frontend": {
+        "decode_delay_cycles": 64,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 55,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1241
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 512.0,
+      "status": "ok",
+      "variant": "gas_13"
+    },
+    {
+      "completion_cycles": [
+        2155,
+        4211
+      ],
+      "frontend": {
+        "decode_delay_cycles": 80,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 54,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1240
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 514.0,
+      "status": "ok",
+      "variant": "gas_14"
+    },
+    {
+      "completion_cycles": [
+        2161,
+        4225
+      ],
+      "frontend": {
+        "decode_delay_cycles": 96,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 53,
+        "slow_prefix_instructions": 8,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1239
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 516.0,
+      "status": "ok",
+      "variant": "gas_15"
+    },
+    {
+      "completion_cycles": [
+        2139,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "one_0"
+    },
+    {
+      "completion_cycles": [
+        2141,
+        4157
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 67,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1253
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "one_1"
+    },
+    {
+      "completion_cycles": [
+        2147,
+        4171
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 74,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1260
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "one_2"
+    },
+    {
+      "completion_cycles": [
+        2153,
+        4185
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 81,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1267
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 508.0,
+      "status": "ok",
+      "variant": "one_3"
+    },
+    {
+      "completion_cycles": [
+        2159,
+        4199
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 88,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1274
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 510.0,
+      "status": "ok",
+      "variant": "one_4"
+    },
+    {
+      "completion_cycles": [
+        2165,
+        4213
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 95,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1281
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 512.0,
+      "status": "ok",
+      "variant": "one_5"
+    },
+    {
+      "completion_cycles": [
+        2171,
+        4227
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 102,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1288
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 514.0,
+      "status": "ok",
+      "variant": "one_6"
+    },
+    {
+      "completion_cycles": [
+        2177,
+        4241
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 109,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1295
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 516.0,
+      "status": "ok",
+      "variant": "one_7"
+    },
+    {
+      "completion_cycles": [
+        2183,
+        4255
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 116,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1302
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 518.0,
+      "status": "ok",
+      "variant": "one_8"
+    },
+    {
+      "completion_cycles": [
+        2189,
+        4269
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 123,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1309
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 520.0,
+      "status": "ok",
+      "variant": "one_9"
+    },
+    {
+      "completion_cycles": [
+        2195,
+        4283
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 130,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1316
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 522.0,
+      "status": "ok",
+      "variant": "one_10"
+    },
+    {
+      "completion_cycles": [
+        2201,
+        4297
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 137,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1323
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 524.0,
+      "status": "ok",
+      "variant": "one_11"
+    },
+    {
+      "completion_cycles": [
+        2207,
+        4311
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 144,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1330
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 526.0,
+      "status": "ok",
+      "variant": "one_12"
+    },
+    {
+      "completion_cycles": [
+        2213,
+        4325
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 151,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1337
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 528.0,
+      "status": "ok",
+      "variant": "one_13"
+    },
+    {
+      "completion_cycles": [
+        2219,
+        4339
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 158,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1344
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 530.0,
+      "status": "ok",
+      "variant": "one_14"
+    },
+    {
+      "completion_cycles": [
+        2225,
+        4353
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 165,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1351
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 532.0,
+      "status": "ok",
+      "variant": "one_15"
+    },
+    {
+      "completion_cycles": [
+        2139,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "pf_0"
+    },
+    {
+      "completion_cycles": [
+        2141,
+        4157
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 67,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1253
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "pf_1"
+    },
+    {
+      "completion_cycles": [
+        2147,
+        4171
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 74,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1260
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_2"
+    },
+    {
+      "completion_cycles": [
+        2137,
+        4153
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 65,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1251
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "pf_3"
+    },
+    {
+      "completion_cycles": [
+        2135,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 64,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1250
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "pf_4"
+    },
+    {
+      "completion_cycles": [
+        2133,
+        4149
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 63,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1249
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "pf_5"
+    },
+    {
+      "completion_cycles": [
+        2139,
+        4163
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 70,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1256
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_6"
+    },
+    {
+      "completion_cycles": [
+        2129,
+        4145
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 61,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1247
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "pf_7"
+    },
+    {
+      "completion_cycles": [
+        2127,
+        4143
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 504.0,
+      "status": "ok",
+      "variant": "pf_8"
+    },
+    {
+      "completion_cycles": [
+        2133,
+        4157
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 67,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1253
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_9"
+    },
+    {
+      "completion_cycles": [
+        2131,
+        4155
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 66,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1252
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_10"
+    },
+    {
+      "completion_cycles": [
+        2129,
+        4153
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 65,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1251
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_11"
+    },
+    {
+      "completion_cycles": [
+        2127,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 64,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1250
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_12"
+    },
+    {
+      "completion_cycles": [
+        2125,
+        4149
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 63,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1249
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_13"
+    },
+    {
+      "completion_cycles": [
+        2123,
+        4147
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 62,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1248
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_14"
+    },
+    {
+      "completion_cycles": [
+        2121,
+        4145
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 61,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1247
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 506.0,
+      "status": "ok",
+      "variant": "pf_15"
+    },
+    {
+      "completion_cycles": [
+        2019,
+        4031
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1186
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_4"
+    },
+    {
+      "completion_cycles": [
+        2027,
+        4039
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 4,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1190
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_8"
+    },
+    {
+      "completion_cycles": [
+        2035,
+        4047
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 8,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1194
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_12"
+    },
+    {
+      "completion_cycles": [
+        2043,
+        4055
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 12,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1198
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_16"
+    },
+    {
+      "completion_cycles": [
+        2051,
+        4063
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 16,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1202
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_20"
+    },
+    {
+      "completion_cycles": [
+        2059,
+        4071
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 20,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1206
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_24"
+    },
+    {
+      "completion_cycles": [
+        2067,
+        4079
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 24,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1210
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_28"
+    },
+    {
+      "completion_cycles": [
+        2075,
+        4087
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 28,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1214
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_32"
+    },
+    {
+      "completion_cycles": [
+        2083,
+        4095
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 32,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1218
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_36"
+    },
+    {
+      "completion_cycles": [
+        2091,
+        4103
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 36,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1222
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_40"
+    },
+    {
+      "completion_cycles": [
+        2099,
+        4111
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 40,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1226
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_44"
+    },
+    {
+      "completion_cycles": [
+        2107,
+        4119
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 44,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1230
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_48"
+    },
+    {
+      "completion_cycles": [
+        2115,
+        4127
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 48,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1234
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_52"
+    },
+    {
+      "completion_cycles": [
+        2123,
+        4135
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 52,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1238
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_56"
+    },
+    {
+      "completion_cycles": [
+        2131,
+        4143
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 56,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1242
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mis_60"
+    },
+    {
+      "completion_cycles": [
+        2139,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "inc_0"
+    },
+    {
+      "completion_cycles": [
+        1923,
+        3719
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 1030
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 449.0,
+      "status": "ok",
+      "variant": "adj_0"
+    },
+    {
+      "completion_cycles": [
+        1923,
+        3719
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        },
+        {
+          "constraint": "spacing",
+          "context_cycles": 1030
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 449.0,
+      "status": "ok",
+      "variant": "mid_0"
+    },
+    {
+      "completion_cycles": [
+        2139,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mov_adj_0"
+    },
+    {
+      "completion_cycles": [
+        2139,
+        4151
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": true,
+        "padding_nops": 60,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 1
+      },
+      "functional": [
+        "ok",
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1246
+        },
+        {
+          "constraint": "x87_serial",
+          "context_cycles": 1080
+        }
+      ],
+      "memory_submodels": [
+        "tlb",
+        "hardware_prefetcher",
+        "memory_service"
+      ],
+      "predicted_cycles_per_unit": 503.0,
+      "status": "ok",
+      "variant": "mov_split_0"
+    }
+  ]
+}

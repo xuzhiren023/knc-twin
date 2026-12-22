@@ -1,0 +1,35 @@
+{
+  "case": "w11-rcp23",
+  "engine_version": "0.4.0",
+  "profile_hash": "bc88d4c8399c3d4f617d6422e7a1fdb91823f88e5c260d8a13b1c3ad7075b821",
+  "scenario": null,
+  "unit": "captured reciprocal pair (functional validation only)",
+  "variants": [
+    {
+      "completion_cycles": [
+        8
+      ],
+      "frontend": {
+        "decode_delay_cycles": 0,
+        "icache_misses": 0,
+        "layout": false,
+        "padding_nops": 0,
+        "slow_prefix_instructions": 0,
+        "taken_branch_bubbles": 0
+      },
+      "functional": [
+        "ok"
+      ],
+      "limiting": [
+        {
+          "constraint": "spacing",
+          "context_cycles": 1
+        }
+      ],
+      "memory_submodels": [],
+      "predicted_cycles_per_unit": 8.0,
+      "status": "ok",
+      "variant": "captured_words"
+    }
+  ]
+}

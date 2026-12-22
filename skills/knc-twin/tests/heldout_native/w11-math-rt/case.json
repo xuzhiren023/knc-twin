@@ -1,0 +1,69 @@
+{
+  "calibrates": [],
+  "kind": "catalog_microbenchmark",
+  "scale": "core",
+  "schema": "knc-twin.heldout-case/3",
+  "unit": "one 32-site catalog body",
+  "variants": [
+    {
+      "calibrates": [],
+      "kernel": "kernels/stmxcsr_rt.json",
+      "name": "stmxcsr_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vfixupnanps_rt.json",
+      "name": "vfixupnanps_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vgetexpps_rt.json",
+      "name": "vgetexpps_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vgetmantps_rt.json",
+      "name": "vgetmantps_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vgmaxps_rt.json",
+      "name": "vgmaxps_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vgminps_rt.json",
+      "name": "vgminps_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vpblendmd_rt.json",
+      "name": "vpblendmd_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vpcmpd_rt.json",
+      "name": "vpcmpd_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vrsqrt23ps_rt.json",
+      "name": "vrsqrt23ps_rt",
+      "threads_per_core": 4
+    },
+    {
+      "calibrates": [],
+      "kernel": "kernels/vscaleps_rt.json",
+      "name": "vscaleps_rt",
+      "threads_per_core": 4
+    }
+  ]
+}
