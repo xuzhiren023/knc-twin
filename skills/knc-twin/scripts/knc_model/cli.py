@@ -11,7 +11,8 @@ import time
 from . import ENGINE_VERSION, KERNEL_SCHEMA
 from .errors import (BudgetExhausted, FunctionalMismatch, InvalidInput, MissingParameter, NeedsParameters, STATUS_EXIT_CODES,
                      TwinError, Unsupported)
-from .util import dump_json, load_json, parse_int, resource_path, sha256_of_file, sha256_of_obj, skill_root, utc_stamp
+from .util import (dump_json, folder_name, load_json, parse_int, plain_text, referenced_path, refuse_other_computer, resource_path,
+                   sha256_of_file, sha256_of_obj, skill_root, utc_stamp)
 from . import isa
 from .profile import list_profiles, load_profile
 from .kernel import ADAPTER_DEFAULT_UNIT, load_kernel, Kernel
@@ -83,6 +84,26 @@ def rollup_result_class(regions, skipped):
     from . import rollup as _rmod
     return _rmod.result_class(regions, skipped)
 
+
+
+def _check_manifest(man, base_dir):
+    """Names and paths a batch or roll-up manifest carries into reports and file accesses."""
+    if "name" in man:
+        plain_text(man["name"], "manifest name")
+    for path in [man["profile"]] if "profile" in man else []:
+        refuse_other_computer(base_dir, path, "manifest profile")
+    for path in man.get("overlays") or []:
+        refuse_other_computer(base_dir, path, "manifest overlay")
+    for c in man.get("candidates") or []:
+        if c.get("name"):
+            plain_text(c["name"], "candidate name")
+        refuse_other_computer(base_dir, c.get("kernel"), "candidate kernel")
+    regions = [r for p in man.get("phases") or [man] for r in p.get("regions") or []]
+    for r in regions + list(man.get("phases") or []):
+        plain_text(r["name"], "region name")
+        for side in ("baseline", "candidate"):
+            if r.get(side) is not None:
+                refuse_other_computer(base_dir, r[side], "region " + side)
 
 
 def _prepare_out(args, cmd, name):
@@ -863,7 +884,7 @@ def _batch_candidate(task, identity_only=False):
     args = argparse.Namespace(**options)
     prof = load_profile(man.get("profile", args.profile), list(man.get("overlays", [])) + list(args.overlay or []))
     name = c.get("name") or os.path.basename(c["kernel"])
-    kpath = c["kernel"] if os.path.isabs(c["kernel"]) else os.path.join(base_dir, c["kernel"])
+    kpath = referenced_path(base_dir, c["kernel"], "candidate kernel")
     row = {"name": name, "kernel": kpath, "status": "ok", "message": None, "uncertain": False}
     cargs = argparse.Namespace(**vars(args))
     cargs.trace_source = c.get("trace_source", "functional")
@@ -961,6 +982,7 @@ def cmd_batch(args):
         if man.get("schema") != BATCH_SCHEMA:
             raise InvalidInput("batch manifest schema must be %r" % BATCH_SCHEMA)
         base_dir = os.path.dirname(os.path.abspath(args.manifest))
+        _check_manifest(man, base_dir)
         prof = load_profile(man.get("profile", args.profile), list(man.get("overlays", [])) + list(args.overlay or []))
         r["profile"] = prof.describe()
         r["calibration_status"] = _calib(prof)
@@ -1004,7 +1026,7 @@ def cmd_batch(args):
         if args.queue:
             for x in rows:
                 if x["uncertain"]:
-                    qdir = os.path.join(out, "queue", re.sub(r"[^A-Za-z0-9_.-]+", "_", x["name"]))
+                    qdir = os.path.join(out, "queue", folder_name(x["name"]))
                     try:
                         kernel, h = _kernel_and_hash(x["kernel"])
                         os.makedirs(qdir, exist_ok=True)
@@ -1133,6 +1155,7 @@ def cmd_rollup(args):
     try:
         m = rmod.load_rollup(args.manifest)
         base_dir = os.path.dirname(os.path.abspath(args.manifest))
+        _check_manifest(m, base_dir)
         prof = load_profile(m.get("profile", args.profile), args.overlay)
         if m.get("frozen_profile_hash") and m["frozen_profile_hash"] != prof.hash:
             raise InvalidInput("the manifest freezes profile hash %s... but %s resolves to %s...; rerun with the frozen profile or re-freeze the manifest" % (

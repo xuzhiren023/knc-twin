@@ -185,13 +185,28 @@ class TestVectorForms(unittest.TestCase):
         k = kernel([{"op": "vmovdqa32", "ops": ["zmm1", {"reg": "zmm0", "swizzle": "cdab"}], "id": "s"},
                     {"op": "vpaddd", "ops": ["zmm2", {"reg": "zmm0", "swizzle": "aaaa"}, "zmm0"], "id": "a"}],
                    init={"registers": {"zmm0": {"u32": list(range(16))}}},
-                   expected={"registers": {"0": {"zmm1": {"u32": [2, 3, 0, 1, 6, 7, 4, 5, 10, 11, 8, 9, 14, 15, 12, 13]},
+                   expected={"registers": {"0": {"zmm1": {"u32": [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14]},
                                                  "zmm2": {"u32": [0, 1, 2, 3, 8, 9, 10, 11, 16, 17, 18, 19, 24, 25, 26, 27]}}}})
         interp, check = run(k)
         self.assertEqual(check["status"], "ok", check["mismatches"][:1])
         res, sim, _ = simulate(k)
         log = {e["id"]: e for e in sim.issue_log}
         self.assertEqual(log["s"]["done"] - log["s"]["cycle"], 6, "a swizzled source costs the long-vector latency")
+
+    def test_every_swizzle_pattern_at_both_element_sizes(self):
+        """The letters name the elements from the highest to the lowest: {cdab} swaps neighbours, {badc}
+        swaps two-away, {dacb} is the cross-product order (R27 Tables 2.2 and 2.3, pp.29-30)."""
+        low_first = {"cdab": (1, 0, 3, 2), "badc": (2, 3, 0, 1), "dacb": (1, 2, 0, 3), "aaaa": (0,) * 4, "bbbb": (1,) * 4,
+                     "cccc": (2,) * 4, "dddd": (3,) * 4}
+        for name, order in sorted(low_first.items()):
+            want32 = [4 * g + n for g in range(4) for n in order]
+            want64 = [d for g in range(2) for n in order for d in (2 * (4 * g + n), 2 * (4 * g + n) + 1)]
+            for op, want in (("vmovdqa32", want32), ("vmovaps", want32), ("vmovdqa64", want64), ("vmovapd", want64)):
+                k = kernel([{"op": op, "ops": ["zmm1", {"reg": "zmm0", "swizzle": name}], "id": "s"}],
+                           init={"registers": {"zmm0": {"u32": list(range(16))}}},
+                           expected={"registers": {"0": {"zmm1": {"u32": want}}}})
+                _, check = run(k)
+                self.assertEqual(check["status"], "ok", (op, name, check["mismatches"][:1]))
 
     def test_unpack_pack_round_trip_unaligned(self):
         # load 16 floats from an address 16 bytes into a line, store them to another unaligned address

@@ -1,6 +1,6 @@
 # Bounds, candidates and optima
 
-*Copied from knc-twin 0.5.1 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.2 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
 Three different things, never mixed:
 

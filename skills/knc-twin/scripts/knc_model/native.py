@@ -18,7 +18,7 @@ from .errors import InvalidInput, Unsupported
 from .functional import encode_values, zmm_from_spec
 from .functional import load_input_file
 from .kernel import GPR64
-from .util import dump_json, load_json, parse_int, sha256_of_obj, utc_now_iso
+from .util import dump_json, find_program, load_json, parse_int, plain_text, referenced_path, sha256_of_obj, utc_now_iso
 
 CALLEE_SAVED = ("rbx", "rbp", "r12", "r13", "r14", "r15")
 MAX_IMAGE_BYTES = 32 << 20   # maximum size of one page-aligned segment
@@ -549,7 +549,10 @@ def _run_host_files(out_dir, gcc, limit_mb):
                 raise InvalidInput("host smoke segment must be a local filename")
             shutil.copyfile(os.path.join(req_dir, name), os.path.join(tmp, name))
         exe = os.path.join(tmp, "knc_twin_host_smoke")
-        build = subprocess.run([gcc, "-O1", "-pthread", "-o", exe, "driver_host.c", "kernel_host.S"], cwd=tmp,
+        compiler = find_program(gcc)
+        if compiler is None:
+            print("BUILD FAILED\ncompiler %s not found" % gcc); return 2
+        build = subprocess.run([compiler, "-O1", "-pthread", "-o", exe, "driver_host.c", "kernel_host.S"], cwd=tmp,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
         if build.returncode:
             print("BUILD FAILED\n" + build.stdout[-3000:]); return 2
@@ -562,7 +565,7 @@ def _run_host_files(out_dir, gcc, limit_mb):
         else:
             command.extend(["--cpus", ",".join(str(i) for i in range(n_ctx))])
         if limit_mb is not None:
-            bash = shutil.which("bash")
+            bash = find_program("bash")
             if not bash:
                 print("host smoke --limit-mb requires bash with ulimit -v"); return 2
             # Values are positional arguments, never interpolated shell code.
@@ -731,6 +734,8 @@ def import_native(measurement_path, request_path, out_dir, prediction_path=None)
     for key in ("job_id", "measured_utc", "card_profile", "results"):
         if key not in m:
             raise InvalidInput("measurement is missing %r" % key)
+    for key in ("job_id", "measured_utc", "card_profile"):
+        plain_text(str(m[key]), "measurement." + key)
     if not isinstance(m["results"], list) or not m["results"]:
         raise InvalidInput("measurement.results must be a non-empty list")
     kind = m.get("kind", "timing")
@@ -756,7 +761,7 @@ def import_native(measurement_path, request_path, out_dir, prediction_path=None)
             file = row.get("file")
             if not isinstance(file, str):
                 raise InvalidInput("reciprocal table result needs file")
-            src = os.path.join(os.path.dirname(os.path.abspath(measurement_path)), file)
+            src = referenced_path(os.path.dirname(os.path.abspath(measurement_path)), file, "reciprocal table file")
             name = re.sub(r"[^A-Za-z0-9_.-]", "_", str(m["job_id"])) + "-" + str(op) + ".bin"
             desc = {"file": name, "entries": row.get("entries"), "status": "synthetic" if m.get("synthetic") is True else "measured",
                     "exponent_scaling_verified": row.get("exponent_scaling_verified"),

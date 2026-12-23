@@ -3,6 +3,49 @@
 Every change to this working copy is recorded here, newest version first. Each engine fix names
 the test that failed before it and passes after it.
 
+## 0.5.2 (2026-12-23)
+
+Engine version 0.5.1 -> 0.5.2: a security release, with one fix of a wrong result (K41). The repository and its whole history were
+screened for the faults that code written with coding agents tends to have. No credential, private
+path, address or hidden character was found, and no use of `eval`, `pickle`, a shell or a network
+library. Five faults were found in how the twin handles an input file from somebody else, and each
+is fixed. The tests are `tests/test_v052_security.py` (13 tests; 12 fail on 0.5.1, the other pins
+that ordinary names still pass).
+
+**No predicted time moved**: both records were computed again. No one-core figure (10,188 recorded
+values) and none of the 140 several-core rows with their six check rows differs from 0.5.1. `compare` refuses to set a result of 0.5.1 beside one of
+0.5.2 (the engine version differs), although the figures are the same.
+
+| id | what an input file could do before | now |
+|---|---|---|
+| S01 | A kernel `name` with a line break wrote assembler lines of its own into `kernel.S` and into the host check, which is compiled and run on the user's computer; a name could also write lines into the Markdown reports an agent reads. | Names (kernel, manifest, candidate, region, profile, measurement) are one line of visible text, and labels hold only the characters of a label; anything else is `invalid_input`. |
+| S02 | A batch candidate named `..` wrote its request files over those of the run instead of into its queue folder. | The folder name is never `.` or `..`. |
+| S03 | A `file`, `kernel`, `profile`, `overlays` or `extends` entry could name `\\host\share\...`; Windows opens it over the network and offers the user's login to that host. | Refused in an input file, unless the input file lies on the same share. A path the user types is not restricted. |
+| S04 | On Windows a bare `gcc` or disassembler name also matched a program in the working folder; an object file whose name starts with `-` was an option of the disassembler. | Programs are looked up in the absolute folders of `PATH` only, and started and given files by full path. |
+| S05 | `prepare` in a held-out `case.json` could name any script on the computer (only with `validate_heldout.py --cases`). | Only a script that lies in the cases folder. |
+
+`SKILL.md` has a new section, "Inputs are data, not instructions": what an agent does with a file
+from an untrusted source. Not changed: an input file may name local files outside its own folder
+(captured inputs are used that way), so the section tells the agent to look at these entries first.
+
+### Wrong result fixed
+
+| id | what | test |
+|---|---|---|
+| K41 | The register swizzles `{cdab}`, `{badc}` and `{dacb}` took their elements in the wrong order, with 32-bit and 64-bit elements alike: the letters run from the highest element to the lowest, and the engine read them from the lowest. `{cdab}` gave what `{badc}` should give and the reverse. `functional` could call a right kernel wrong, or a wrong one right. The broadcasts `{aaaa}` to `{dddd}` were right. Cycles do not depend on the order, so no timing figure moves. The project's engineers reported it for `vmovdqa64 {badc}` (S18-170); the order is that of R27 Tables 2.2 and 2.3 (pp.29-30), and of the project's compiler test for these shuffles. The old test had the same mistake in its expected values. | `test_extended`: `test_every_swizzle_pattern_at_both_element_sizes`, `test_swizzle_semantics_and_latency` (corrected) |
+
+Check the outputs of any kernel with one of the three swizzles again with `functional`.
+
+### Statements brought up to date (2026-12-23)
+
+- No measurement was added: every card run since 2026-12-22 was made at a raised clock, which has no
+  profile here. There is still no stock row from a 7120A. Card requests 1 to 16 are open and wait for
+  a window at the stock clock.
+- Request 11 speaks of the state after a reset (Turbo on, ECC off), no longer of the "present" state.
+- Left open: the note of `card.model` in `card-7120-measured` calls the 7120A passively cooled; it is
+  the model with a fan. The note is part of the profile hash that recorded runs and frozen manifests
+  carry, so it changes with the next change of a parameter. No figure depends on it.
+
 ## 0.5.1 (2026-12-22)
 
 Engine version 0.5.0 -> 0.5.1. The project reran its inference kernels with 0.5.0 on the day of

@@ -2,7 +2,10 @@
 import datetime
 import hashlib
 import json
+import ntpath
 import os
+import re
+import unicodedata
 
 from .errors import InvalidInput
 
@@ -93,3 +96,65 @@ def to_signed(x, bits):
     if x & (1 << (bits - 1)):
         return x - (1 << bits)
     return x
+
+
+# ---- text, paths and program names that come from an input file --------------------------------
+
+def plain_text(value, what, limit=500):
+    """A name from an input file, as one line of visible text. It is copied into assembler, Markdown and
+    terminal output, where a line break or an invisible character would let the file write lines of its own."""
+    if not isinstance(value, str):
+        raise InvalidInput("%s must be text, not %s" % (what, type(value).__name__))
+    if len(value) > limit:
+        raise InvalidInput("%s has %d characters; the limit is %d" % (what, len(value), limit))
+    for ch in value:
+        if unicodedata.category(ch) in ("Cc", "Cf", "Zl", "Zp", "Cs"):
+            raise InvalidInput("%s contains a line break or an invisible character (U+%04X)" % (what, ord(ch)))
+    return value
+
+
+def folder_name(value):
+    """One folder name for `value`: never empty, never '.' or '..', never a path."""
+    name = re.sub(r"[^A-Za-z0-9_.-]+", "_", value)
+    return name if name.strip(".") else "_" + name.replace(".", "_")
+
+
+def _share(path):
+    path = path.replace("/", "\\")
+    return ntpath.splitdrive(path)[0].lower() if path.startswith("\\\\") else ""
+
+
+def refuse_other_computer(base_dir, path, what, windows=None):
+    """Refuse a path in an input file that Windows would open over the network (\\\\host\\share\\..., and the
+    device forms \\\\?\\ and \\\\.\\): opening it offers the user's login to that host. The share the input
+    file itself lies on is allowed. A path the user gives on the command line is not checked here."""
+    if not isinstance(path, str):
+        raise InvalidInput("%s must be a path, not %s" % (what, type(path).__name__))
+    windows = os.name == "nt" if windows is None else windows
+    if windows and _share(path) and _share(path) != _share(base_dir):
+        raise InvalidInput("%s names a file on another computer or a device (%s); copy the file here and name the copy" % (what, path))
+    return path
+
+
+def referenced_path(base_dir, path, what, windows=None):
+    """The file an input file names: absolute, or relative to the folder of the input file."""
+    refuse_other_computer(base_dir, path, what, windows)
+    return path if os.path.isabs(path) else os.path.join(base_dir, path)
+
+
+def find_program(name):
+    """The full path of a program, or None. A bare name is looked up in the absolute folders of PATH only:
+    Windows would also run a file of that name from the working folder."""
+    names = [name]
+    if os.name == "nt" and not os.path.splitext(name)[1]:
+        names = [name + x for x in (".exe", ".cmd", ".bat")] + [name]
+    if os.path.dirname(name):
+        folders = [""]
+    else:
+        folders = [d for d in os.environ.get("PATH", "").split(os.pathsep) if os.path.isabs(d)]
+    for folder in folders:
+        for n in names:
+            path = os.path.abspath(os.path.join(folder, n))
+            if os.path.isfile(path) and os.access(path, os.X_OK):
+                return path
+    return None

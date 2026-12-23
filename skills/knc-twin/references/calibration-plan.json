@@ -383,7 +383,7 @@
       "status": "card-request",
       "role": "validation rows; a row that fixes a parameter becomes a calibration row",
       "parameters": [],
-      "settles": "the fifteen one-core rows in the card's present state (Turbo on, ECC off)",
+      "settles": "the fifteen one-core rows in the card's state after a reset (Turbo on, ECC off)",
       "variants": "LEAD-REQUEST.md request 11: exact job lines, the probe sources and the twin's figure for every row, written down before any run",
       "why": "all one-core rows on file are from Turbo on with ECC on; within 10% on every row adds the state to the one-core scope",
       "body": []

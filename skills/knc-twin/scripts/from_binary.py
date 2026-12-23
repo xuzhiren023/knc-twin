@@ -38,7 +38,7 @@ from knc_model import layout  # noqa: E402
 from knc_model.elf import Elf, SHF_ALLOC, SHF_EXECINSTR  # noqa: E402
 from knc_model.errors import InvalidInput, TwinError, Unsupported  # noqa: E402
 from knc_model.profile import load_profile  # noqa: E402
-from knc_model.util import dump_json, load_json, sha256_of_file  # noqa: E402
+from knc_model.util import dump_json, find_program, load_json, sha256_of_file  # noqa: E402
 import from_gcc_s  # noqa: E402
 
 DATA_BASE = 0x20000000
@@ -59,8 +59,11 @@ def disassemble(path, dis_path=None, tool=None):
     tool = tool or os.environ.get("KNC_OBJDUMP")
     if not tool:
         raise InvalidInput("give --disassembly FILE (text of 'objdump -dr'), or --objdump TOOL, or set KNC_OBJDUMP")
-    try:
-        out = subprocess.run([tool, "-dr", path], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+    program = find_program(tool)
+    if program is None:
+        raise InvalidInput("disassembler %s not found (give its full path)" % tool)
+    try:        # the full path: a file name that starts with '-' is not an option
+        out = subprocess.run([program, "-dr", os.path.abspath(path)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
     except (OSError, subprocess.CalledProcessError) as e:
         raise InvalidInput("could not run %s -dr %s: %s" % (tool, path, e))
     return out.stdout.decode("utf-8", errors="replace")

@@ -1,6 +1,6 @@
 # The core model
 
-*Copied from knc-twin 0.5.1 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.2 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
 Target: one Knights Corner core (K1OM, IMCI). Not Knights Landing, not AVX-512, not an
 out-of-order x86. Source ids (R01, R02, ...) are listed in `sources.md`; measured values

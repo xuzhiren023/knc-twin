@@ -1,28 +1,47 @@
-# Test results, knc-twin 0.5.1
+# Test results, knc-twin 0.5.2
 
-Status on 2026-12-22 (host: Windows 11, Python 3.12, 48 logical processors). These are model tests
+Status on 2026-12-23 (host: Windows 11, Python 3.12, 48 logical processors). These are model tests
 and checks against independent oracles. They are not validation against hardware: that is
 `references/validation.md` for one core and `references/card-validation.md` for several cores.
 
-## Runs on the final engine (2026-12-22)
+## Runs on the final engine (2026-12-23)
 
-- `python scripts/knc_twin.py selftest`: 460 tests, 0 failures, 0 errors, 2 skipped; 2 min 35 s on
-  six processes (`--jobs 6`) and 7 min 30 s in one (`--jobs 1`), with the same counts.
-  Per module: test_asm 4, test_bounds 11, test_catalog_calibration 8, test_cli 19, test_extended 22,
+- `python scripts/knc_twin.py selftest`: 474 tests, 0 failures, 0 errors, 2 skipped.
+  Per module: test_asm 4, test_bounds 11, test_catalog_calibration 8, test_cli 19, test_extended 23,
   test_fp 13, test_functional 15, test_multicore_cli 8, test_multicore_protocol 8,
   test_multicore_usability 3, test_native_emit 10, test_native_segments 2, test_sampling_loop 5,
   test_sampling_phases 3, test_scheduling_explorer 10, test_timing 22, test_v03 49,
-  test_v051_fixes 31, test_v05_card 52, test_v05_fixes 63, test_v05_jobs 24, test_v05_multicore 48,
-  test_wrf_coverage 9, test_wrf_forms 15, test_wrf_imports 3, test_x87_rounding 3.
+  test_v051_fixes 31, test_v052_security 13, test_v05_card 52, test_v05_fixes 63,
+  test_v05_jobs 24, test_v05_multicore 48, test_wrf_coverage 9, test_wrf_forms 15, test_wrf_imports 3, test_x87_rounding 3.
+- `scripts/validate_heldout.py --cases tests/heldout_native --record` with the characterization
+  catalog, run again: of 10,188 recorded values none that comes from the model differs from 0.5.1
+  (what differs is the engine version, the time and length of the run and its options).
+- `scripts/validate_card.py --out DIR`, run again, with `--mode check` for the six check rows: every
+  twin figure equals 0.5.1 to the last digit; 76 rows inside a scope, 28 calibration rows, 36 outside.
+- After the swizzle order was corrected (K41) the fourteen swizzle rows of the catalog were replayed:
+  the same cycles. No several-core row has a swizzle.
 - The two skips, each with the reason it prints:
   - `test_native_emit.NativeEmit.test_generated_two_context_program_is_k1om_legal` checks the
     generated program for the mnemonics a K1OM assembler refuses and then skips its build and lint,
     because no K1OM compiler sits where it looks (beside the skill, inside the project). The two
     steps were done by hand at 0.5.0 with the project's compiler (GCC-KNC 16.2.0-5) and its
-    instruction lint: the generated program builds and the lint passes. 0.5.1 does not touch the
-    generator.
+    instruction lint: the generated program builds and the lint passes. 0.5.1 and 0.5.2 leave
+    the generated program as it was.
   - `test_native_emit.NativeEmit.test_phiweather_kernel_has_no_empty_memory_operands` needs a
     PhiWeather kernel that is not part of the skill.
+
+## Red before green (0.5.2)
+
+`tests/test_v052_security.py` (13 tests) has one class for every fault S01 to S05 of `CHANGELOG.md` and one
+for the new section of `SKILL.md`. On the engine and documents of 0.5.1, 12 of the 13 fail; the other
+pins that ordinary names and labels still pass. The test that a file in another file's name is not
+opened over the network runs on Windows only; the rule behind it is tested everywhere.
+
+`test_extended` has one new test and one with corrected expected values for the swizzle order (K41);
+both fail on 0.5.1.
+
+## Runs on 0.5.1 (2026-12-22), not repeated for 0.5.2
+
 - `examples/run_examples.py` (`examples/RESULTS.md`): 41 commands, 34 ok and 7 with the intended
   non-ok status and exit code (functional_mismatch 6, needs_parameters 7, unsupported 3,
   missing_parameter 4 twice, budget_exhausted 5, incompatible 8). Against 0.5.0 three messages

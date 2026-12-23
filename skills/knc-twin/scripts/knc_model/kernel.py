@@ -6,10 +6,13 @@ table, derives register/flag/mask/memory dependencies, and rejects anything the
 table does not list. It does not validate instruction encodings, loading, or the ABI.
 """
 import os
+import re
 
 from . import KERNEL_SCHEMA
 from .errors import InvalidInput, Unsupported
-from .util import load_json, parse_int
+from .util import load_json, parse_int, plain_text
+
+_LABEL = re.compile(r"[A-Za-z0-9_.$@+-]+\Z")     # what an assembler label or an adapter's symbol+offset holds
 from . import isa
 
 GPR64 = ["rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp"] + ["r%d" % i for i in range(8, 16)]
@@ -243,6 +246,8 @@ class Insn(object):
             self.spec = dict(spec, transfer=d.get("transfer", "jmp"), operand=d.get("operand", "*"))
         self.cls = spec["class"]
         self.label = d.get("label")
+        if self.label is not None and not (isinstance(self.label, str) and _LABEL.match(self.label)):
+            raise InvalidInput("instruction %s: label %r is not an assembler label" % (self.id, self.label))
         self.comment = d.get("comment", "")
         self.source = d.get("source")
         self.explicit_deps = list(d.get("deps", []))
@@ -632,7 +637,7 @@ class Kernel(object):
         self.raw = raw
         self.path = path
         self.dir = os.path.dirname(os.path.abspath(path)) if path else os.getcwd()
-        self.name = raw.get("name", "unnamed")
+        self.name = plain_text(raw.get("name", "unnamed"), "kernel name")
         self.description = raw.get("description", "")
         self.unit_of_work = raw.get("unit_of_work", {"description": "whole kernel run", "count": 1})
         if "count" not in self.unit_of_work or parse_int(self.unit_of_work["count"], "unit_of_work.count") <= 0:

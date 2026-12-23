@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 
 import from_gcc_s  # noqa: E402
 from knc_model import functional, jobs, timing, trace  # noqa: E402
-from knc_model.errors import TwinError  # noqa: E402
+from knc_model.errors import InvalidInput, TwinError  # noqa: E402
 from knc_model.kernel import Kernel  # noqa: E402
 from knc_model.profile import load_profile  # noqa: E402
 from knc_model.util import dump_json, load_json, utc_now_iso  # noqa: E402
@@ -350,7 +350,10 @@ def _case_parts(case_dir, profile_id, tmp, max_seconds):
     if case.get("prepare") and not os.path.isdir(os.path.join(case_dir, "input")):
         import subprocess
         parts = case["prepare"].split()
-        subprocess.check_call([sys.executable, os.path.join(os.path.dirname(case_dir), parts[0])] + parts[1:])
+        script = os.path.join(os.path.dirname(os.path.abspath(case_dir)), parts[0] if parts else "")
+        if not parts or not re.match(r"[A-Za-z0-9_]+\.py$", parts[0]) or not os.path.isfile(script):
+            raise InvalidInput("%s: prepare must name a Python script of the cases folder, not %r" % (case_dir, case["prepare"]))
+        subprocess.check_call([sys.executable, script] + parts[1:])
     if case["scale"] == "card":
         return case, [(case_dir, None, profile_id, tmp, max_seconds)]
     return case, [(case_dir, n, profile_id, tmp, max_seconds) for n in range(len(case["variants"]))]

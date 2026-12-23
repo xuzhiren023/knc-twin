@@ -13,14 +13,15 @@ import time
 
 from .errors import BudgetExhausted, InvalidInput, Unsupported
 from .kernel import Imm, Label, Mem, Reg, GPR64
-from .util import mask32, mask64, parse_int, to_signed
+from .util import mask32, mask64, parse_int, referenced_path, to_signed
 from . import fp
 
 LINE = 64
 INT_INDEFINITE = {1: 0x80, 2: 0x8000, 4: 0x80000000, 8: 0x8000000000000000}
 ENTRY_SENTINEL = 0x7D5E4E7141E10000   # return address of the simulated function's caller
 ENTRY_STACK = 0x7F0000000000
-SWIZZLE_MAP = {"cdab": (2, 3, 0, 1), "badc": (1, 0, 3, 2), "dacb": (3, 0, 2, 1), "aaaa": (0, 0, 0, 0), "bbbb": (1, 1, 1, 1), "cccc": (2, 2, 2, 2), "dddd": (3, 3, 3, 3)}
+# element taken for result elements 0, 1, 2, 3; the letters of a name run from the highest element to the lowest
+SWIZZLE_MAP = {"cdab": (1, 0, 3, 2), "badc": (2, 3, 0, 1), "dacb": (1, 2, 0, 3), "aaaa": (0, 0, 0, 0), "bbbb": (1, 1, 1, 1), "cccc": (2, 2, 2, 2), "dddd": (3, 3, 3, 3)}
 
 
 class TraceEvent(object):
@@ -229,9 +230,7 @@ def load_input_file(blk, kernel_dir, what):
     measured run (raw dump, default) or a text file of numbers in the named element format.
     Returns (data, record) where record names the file and its SHA-256 for the report."""
     import hashlib
-    path = blk["file"]
-    if not os.path.isabs(path):
-        path = os.path.join(kernel_dir, path)
+    path = referenced_path(kernel_dir, blk["file"], what + ".file")
     if not os.path.isfile(path):
         raise InvalidInput("%s: input file %s not found" % (what, path))
     with open(path, "rb") as f:

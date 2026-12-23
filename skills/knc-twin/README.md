@@ -90,7 +90,7 @@ Independent simulations run side by side on the host's cores: `batch`, `rollup`,
 environment variable `KNC_TWIN_JOBS`). The default uses the host's processors, eight at most, and
 the results do not depend on the number of processes. One simulation is one sequential run.
 
-Status: engine 0.5.1. `card-7120-measured` is built from the gcc_knc project's native
+Status: engine 0.5.2. `card-7120-measured` is built from the gcc_knc project's native
 microbenchmarks on a Xeon Phi 7120P. One core: its predictions are compared with 119 measured
 characterization rows and with compiled code from the binaries that ran on the card (S12-31 row
 loops and HPCG kernels, S12-30 sparse products); `references/validation.md` gives the held-out

@@ -116,14 +116,15 @@ python skills/knc-twin/scripts/knc_twin.py simulate skills/knc-twin/fixtures/sax
 python skills/knc-twin/scripts/knc_twin.py selftest
 ```
 
-`selftest` runs the bundled tests: 460 of them, two to three minutes on six processors.
+`selftest` runs the bundled tests: 474 of them, two to three minutes on six processors.
 
 ## What it touches
 
 The twin runs locally and offline. It opens no network connection and collects nothing; it reads
 the files you give it and writes results to an output folder (`knc-twin-runs/` unless you name
 one). It starts another program only on request: a disassembler for the binary adapter, and a
-compiler for the optional host check of a native bundle.
+compiler for the optional host check of a native bundle. An input file from somebody else can name
+local files for it to read: see [SECURITY.md](SECURITY.md) before you use one.
 
 ## The guide plugin
 
@@ -136,7 +137,7 @@ a stale copy or a rule of such a directory that the folder breaks.
 
 ## Status
 
-Version 0.5.1. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:
+Version 0.5.2. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:
 lines that move between cores, 4 KiB pages, a raised clock, and the 7120A, 3120 and 5110P cards.
 The open measurements are named in `references/validation.md`, and
 [CHANGELOG.md](skills/knc-twin/CHANGELOG.md) lists every change. The documents cite

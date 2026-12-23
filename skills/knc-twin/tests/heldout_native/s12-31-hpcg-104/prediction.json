@@ -1,6 +1,6 @@
 {
   "case": "s12-31-hpcg-104",
-  "engine_version": "0.5.1",
+  "engine_version": "0.5.2",
   "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
   "scenario": "cold start, every array from memory, default memory sub-models (TLB with 4 KiB pages, L2 hardware prefetcher, memory service), branches predicted from their history",
   "unit": "27 nonzeros (one interior row)",

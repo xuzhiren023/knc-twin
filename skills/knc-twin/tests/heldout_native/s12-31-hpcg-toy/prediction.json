@@ -1,6 +1,6 @@
 {
   "case": "s12-31-hpcg-toy",
-  "engine_version": "0.5.1",
+  "engine_version": "0.5.2",
   "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
   "scenario": "arrays resident in L2 (touched by the preceding run), output vector in L1, default memory sub-models, branches predicted from their history",
   "unit": "the bench's timed call (SpMV: two passes; SymGS: one call)",

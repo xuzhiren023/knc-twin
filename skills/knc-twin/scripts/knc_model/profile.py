@@ -4,7 +4,7 @@ import os
 
 from . import PROFILE_SCHEMA
 from .errors import InvalidInput, MissingParameter
-from .util import load_json, resource_path, sha256_of_obj
+from .util import load_json, plain_text, refuse_other_computer, resource_path, sha256_of_obj
 
 VALID_STATUSES = ("documented", "measured", "literature", "derived", "assumed", "unknown", "synthetic")
 
@@ -127,6 +127,7 @@ def _validate_raw(raw, path):
     for key in ("id", "version", "parameters"):
         if key not in raw:
             raise InvalidInput("profile %s: missing %r" % (path, key))
+    plain_text(raw["id"], "profile id")
     if not isinstance(raw["parameters"], dict):
         raise InvalidInput("profile %s: parameters must be an object" % path)
     for name, d in raw["parameters"].items():
@@ -159,6 +160,7 @@ def load_profile(name_or_path, overlays=None, extra_dirs=None):
         base = raw.get("extends")
         if not base:
             break
+        refuse_other_computer(os.path.dirname(path), base, "profile extends")
         path = _resolve_profile_file(base, [os.path.dirname(path)] + search_dirs)
     for ov in overlays or []:
         raw = load_json(ov, "overlay profile")
