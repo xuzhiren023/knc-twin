@@ -30,6 +30,20 @@ their cycles from one hardware thread to the whole card, computes lower bounds a
 schedules. It is published separately under the Apache License 2.0 on the project page linked
 above, and its installation instructions are there.
 
+## What the simulator is for, and what it cannot do
+
+It is for engineers and coding agents who tune code for a Knights Corner card: ranking compiled
+variants of a hot function or loop before time on the card, finding what binds a loop, lower
+bounds, checking results exactly, and estimating memory-bound code on many cores inside its
+validated scopes.
+
+It cannot replace the card, and it does not run programs: no operating system, files or MPI, and
+functions and loops rather than application runs. It simulates Knights Corner only, at the
+card's stock clocks (1.238 GHz by default, 1.333 GHz with Turbo); an overclocked card is not
+simulated. It supports a subset of instructions and stops on anything else. On several cores it
+gives a forecast only inside four scopes; three or four threads per core and kernels that
+compute on what they read are outside them.
+
 ## How far to trust the simulator
 
 | What | Compared with | Result |

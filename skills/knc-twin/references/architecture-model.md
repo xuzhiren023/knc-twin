@@ -174,6 +174,9 @@ multiply (3); only the sum of the two latencies is measured (7 cycles per `fldl;
   `memory.store_normal`, because the hardware prefetcher has the line in the second level).
 - Software prefetches are nonblocking (R27 pp.641-656): they install the line with an arrival
   time; a later demand access to a line in flight waits for the arrival instead of missing again.
+  That holds for an instruction with a memory operand as for a plain load, and both wait for a
+  first-level TLB miss (0.5.1: up to 0.5.0 a memory operand at one-core scale took the cost of
+  a hit in both cases).
 - Requests a core can hold (0.5.0; S15-68 pool probe and one-core streams, R08, R02 p.68):
   - first-level fills: `l1.outstanding_demand_misses_per_core` (8, measured: bursts of
     first-level hints finish eight lines per fill time and none is dropped). Demand misses and

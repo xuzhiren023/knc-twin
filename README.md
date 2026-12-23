@@ -23,6 +23,55 @@ card decides.
   schedule explorer, comparison of candidates, program roll-ups.
 - **Adapters** from GCC assembly output and from disassembled binaries.
 
+## When to use it
+
+For engineers and coding agents who tune code for a Knights Corner card and want an answer
+before, or without, time on the card:
+
+- **Rank variants** of a hot function or loop as compiled: simulate each with the same profile
+  and scenario and compare the cycles (`simulate`, `compare`, `batch`).
+- **Find what binds a loop**: issue slots and pairing, a dependency chain, x87 serialization,
+  cache misses, prefix decode. The result names the limiting constraints.
+- **Ask how fast a region could run at best** (`bounds`), before effort goes into it.
+- **Check results**: a kernel's outputs against expected outputs, exactly (`functional`).
+- **Search instruction orders** of a small block and export the best one as assembly
+  (`schedule`).
+- **Estimate memory-bound code on many cores**: read streams on the whole card, inside the
+  validated scopes (`simulate --scale unit|ring`).
+- **Get a program-level figure** from region results and measured time shares (`rollup`), and
+  the request for the card measurement that settles a close call (`prepare-native`).
+
+An agent follows [SKILL.md](skills/knc-twin/SKILL.md): it fixes the workflow and the reporting
+rules. Every number carries a class (bound, estimate or forecast), and a status other than `ok`
+is the answer, not something to work around.
+
+## What it cannot do
+
+- **Replace the card.** Simulated cycles are model results, never measurements. Final speed
+  numbers come from a run on the card.
+- **Run a program.** It is not a system emulator: no operating system, system calls, files, MPI
+  or shared-memory processes. At about 20,000 simulated instructions per second it covers
+  functions and loops, not an application run.
+- **Simulate another processor.** Knights Corner only (x100 family, IMCI): not Knights Landing,
+  not AVX-512, not any other x86 processor.
+- **Simulate an overclocked card.** The twin simulates the card at its stock clocks. The default
+  profile is 1.238 GHz with Turbo off and ECC on; Turbo on (1.333 GHz) and ECC off are measured
+  states that an overlay selects. A raised reference clock has no profile and no measurement.
+- **Speak for another card with confidence.** Every measurement is from one Xeon Phi 7120P. A
+  7120A has no row, so a figure for it is an estimate; the 3120 and 5110P profiles are transfers
+  and always give estimates.
+- **Execute every instruction.** It supports a subset of IMCI, x87 and scalar instructions and
+  stops with `unsupported` on anything else. The cost of a lock prefix and of a fence is
+  unmeasured: a region that executes one stops with `missing_parameter`.
+- **Forecast every several-core case.** At most eight cores are simulated in detail; the others
+  repeat their traffic. A forecast with a tolerance exists only inside four scopes. Outside them
+  the result is an estimate: three or four threads per core, a kernel that computes on what it
+  reads, more than eight cores on a memory channel, stores by several cores, 4 KiB pages. Kernels
+  in which one thread writes a line that another reads or writes, atomics, fences and scatter are
+  refused at these scales.
+- **Judge numerical quality.** It checks that outputs equal the expected ones on the inputs
+  given; it does not say whether an application's answer is accurate enough.
+
 ## How far to trust it
 
 Every result carries a class: conditional bound, unvalidated scenario estimate, or calibrated
@@ -67,7 +116,7 @@ python skills/knc-twin/scripts/knc_twin.py simulate skills/knc-twin/fixtures/sax
 python skills/knc-twin/scripts/knc_twin.py selftest
 ```
 
-`selftest` runs the bundled tests: 429 of them, two to three minutes on six processors.
+`selftest` runs the bundled tests: 460 of them, two to three minutes on six processors.
 
 ## What it touches
 
@@ -87,8 +136,9 @@ a stale copy or a rule of such a directory that the folder breaks.
 
 ## Status
 
-Version 0.5.0. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:
-lines that move between cores, 4 KiB pages, a raised clock, and the 7120A, 3120 and 5110P cards. The open measurements are named in `references/validation.md`, and
+Version 0.5.1. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:
+lines that move between cores, 4 KiB pages, a raised clock, and the 7120A, 3120 and 5110P cards.
+The open measurements are named in `references/validation.md`, and
 [CHANGELOG.md](skills/knc-twin/CHANGELOG.md) lists every change. The documents cite
 `LEAD-REQUEST.md` for measurements still to be made: that file is the GCC-KNC project's internal
 work list and is not part of this distribution.

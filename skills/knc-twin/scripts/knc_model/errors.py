@@ -33,9 +33,11 @@ class BudgetExhausted(TwinError):
     status = "budget_exhausted"
     exit_code = 5
 
-    def __init__(self, message, details=None, partial=None):
+    def __init__(self, message, details=None, partial=None, budget=None):
         super().__init__(message, details)
         self.partial = partial or {}
+        # which limit ended the run: "seconds", "cycles", "steps", "events", "requests" or "states"
+        self.budget = budget
 
 
 class FunctionalMismatch(TwinError):

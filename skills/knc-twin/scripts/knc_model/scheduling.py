@@ -275,7 +275,7 @@ def _modulo(region, order, budget, assume):
             found = False
             for cycle in range(earliest, horizon + 1):
                 if used >= budget:
-                    raise BudgetExhausted("modulo placement state budget exhausted", {"states_visited": used, "next_ii": ii})
+                    raise BudgetExhausted("modulo placement state budget exhausted", {"states_visited": used, "next_ii": ii}, budget="states")
                 used += 1
                 if any((w == u and v in placed and cycle < placed[v] + l - d * ii)
                        or (v == u and w in placed and placed[w] < cycle + l - d * ii)
@@ -320,7 +320,7 @@ def _modulo(region, order, budget, assume):
                         dependencies=[{"from": body[u].id, "to": body[v].id, "latency": l, "distance": d}
                                       for (u, v, d), l in sorted(edges.items())])
         ii += 1
-    raise BudgetExhausted("modulo placement state budget exhausted", {"states_visited": used, "next_ii": ii})
+    raise BudgetExhausted("modulo placement state budget exhausted", {"states_visited": used, "next_ii": ii}, budget="states")
 
 
 def explore(kernel, profile, method="beam", seed=0, max_states=512, beam_width=8, lookahead=8, _selected=None):

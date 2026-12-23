@@ -108,7 +108,9 @@ cost, taken-branch bubble at two threads, gather cost between one and sixteen li
 depth and stride. For several cores the list has thirteen card requests (`card-01` to `card-13`):
 whole programs with exact commands, described in `validation.md` under "Open card requests". Two
 more (`card-14`, `card-15`) are one-core probes for assumed rules of the core model: what else
-runs during an integer multiply, and stores to lines that come from memory.
+runs during an integer multiply, and stores to lines that come from memory. One (`card-16`, added
+at 0.5.1) asks for three decode kernels of the project measured like for like, to decide whether
+the read scope can take kernels that compute on what they read.
 
 ## Other cards
 

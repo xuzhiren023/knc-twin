@@ -431,8 +431,13 @@ class CoreSim(object):
                 if insn.folded_load:
                     base_lat = self.latency_of(insn, ev)
                     l1lat = self.mem.latency("l1", bool(vector))
+                    # What delays a first-level access beyond the hit itself is waited for, as a plain load waits
+                    # for it and as the several-core engine does: a line that is in the first-level cache but
+                    # still on its way (a first-level hint's fill, another thread's miss) and a first-level
+                    # TLB miss. The hit itself keeps its cost.
+                    held = max(0, ready - now - self.mem.latency("l1", vector)) if level == "l1" else 0
                     done = now + result_latency(insn, self._param, self.assume,
-                                                memory=l1lat if level == "l1" else max(l1lat, ready - now), l1=l1lat)
+                                                memory=l1lat + held if level == "l1" else max(l1lat, ready - now), l1=l1lat)
                     if fwd > now:
                         done = max(done, fwd + base_lat)
                     if cls == "scalar_imul":
@@ -704,10 +709,11 @@ class CoreSim(object):
             if self.max_cycles is not None and now > self.max_cycles:
                 raise BudgetExhausted("cycle budget %d exhausted; %d of %d dynamic instructions issued (partial, not a result)" % (self.max_cycles, sum(c.issued for c in active), total_events),
                                       {"cycles_simulated": now, "issued": sum(c.issued for c in active), "events": total_events},
-                                      partial={"cycles": now, "issued": sum(c.issued for c in active)})
+                                      partial={"cycles": now, "issued": sum(c.issued for c in active)}, budget="cycles")
             if self.deadline is not None and (now & 1023) == 0 and time.time() > self.deadline:
                 raise BudgetExhausted("python time budget exhausted after %d simulated cycles (partial, not a result)" % now,
-                                      {"cycles_simulated": now, "issued": sum(c.issued for c in active)})
+                                      {"cycles_simulated": now, "issued": sum(c.issued for c in active)},
+                                      partial={"cycles": now, "issued": sum(c.issued for c in active)}, budget="seconds")
             self.step()
         end_issue = max((c.last_issue_cycle or 0) for c in active) + 1
         completion = max(end_issue, max(c.max_done for c in active))

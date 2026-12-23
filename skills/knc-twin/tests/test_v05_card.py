@@ -296,7 +296,8 @@ class TestCardReport(unittest.TestCase):
     """scripts/card_report.py does not decide what is validated: it holds every run to the result class
     the engine gave it."""
 
-    OBSERVED = {"active_cores": 60, "threads_per_core": 2, "cores_per_channel": 3.75, "software_hints": True, "steady_cycles": 150000}
+    OBSERVED = {"active_cores": 60, "threads_per_core": 2, "cores_per_channel": 3.75, "software_hints": True, "steady_cycles": 150000,
+                "instructions_per_line": 5.8}
     FORECAST = {"class": "calibrated_forecast", "shape": "stream_read", "tolerance_percent": 11, "evidence": "e", "conditions": "c",
                 "observed": OBSERVED}
     OUTSIDE = {"class": "unvalidated_scenario_estimate", "shape": "stream_write", "observed": OBSERVED,

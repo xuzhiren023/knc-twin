@@ -1,6 +1,6 @@
 {
   "case": "s12-30-small",
-  "engine_version": "0.5.0",
+  "engine_version": "0.5.1",
   "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
   "scenario": "steady state of repeated identical calls (slope between 2 and 3 calls), default memory sub-models, branches predicted from their history",
   "unit": "one timed call (32 rows)",

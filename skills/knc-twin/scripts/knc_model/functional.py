@@ -443,10 +443,10 @@ class Interpreter(object):
                 if steps >= self.max_steps:
                     raise BudgetExhausted("functional step budget (%d) exhausted in context %d at %s; the kernel did not finish" % (self.max_steps, stream.context, stream.insns[cx.pc].id),
                                           {"context": stream.context, "steps": steps, "pc": stream.insns[cx.pc].id},
-                                          partial={"contexts_completed": sorted(k for k in self.traces if k != stream.context)})
+                                          partial={"contexts_completed": sorted(k for k in self.traces if k != stream.context)}, budget="steps")
                 if self.deadline is not None and (steps & 255) == 0 and time.time() > self.deadline:
                     raise BudgetExhausted("python time budget exhausted during functional execution (context %d, step %d)" % (stream.context, steps),
-                                          {"context": stream.context, "steps": steps})
+                                          {"context": stream.context, "steps": steps}, budget="seconds")
                 insn = stream.insns[cx.pc]
                 nxt = self.execute(cx, insn, stream, trace, steps)
                 cx.pc = nxt
@@ -517,10 +517,10 @@ class Interpreter(object):
             if steps >= self.max_steps:
                 raise BudgetExhausted("functional step budget (%d) exhausted in context %d at %s; the kernel did not finish" % (self.max_steps, stream.context, stream.insns[cx.pc].id),
                                       {"context": stream.context, "steps": steps, "pc": stream.insns[cx.pc].id},
-                                      partial={"contexts_completed": sorted(k for k in self.traces if k != stream.context)})
+                                      partial={"contexts_completed": sorted(k for k in self.traces if k != stream.context)}, budget="steps")
             if self.deadline is not None and (steps & 255) == 0 and time.time() > self.deadline:
                 raise BudgetExhausted("python time budget exhausted during functional execution (context %d, step %d)" % (stream.context, steps),
-                                      {"context": stream.context, "steps": steps})
+                                      {"context": stream.context, "steps": steps}, budget="seconds")
             insn = stream.insns[cx.pc]
             nxt = self.execute(cx, insn, stream, trace, steps)
             cx.pc = nxt

@@ -41,7 +41,7 @@
           "predicted_cycles": 34,
           "status": "ok"
         },
-        "engine_version": "0.5.0",
+        "engine_version": "0.5.1",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -89,7 +89,7 @@
           "predicted_cycles": 33,
           "status": "ok"
         },
-        "engine_version": "0.5.0",
+        "engine_version": "0.5.1",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -141,7 +141,7 @@
           "predicted_cycles": 105,
           "status": "ok"
         },
-        "engine_version": "0.5.0",
+        "engine_version": "0.5.1",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -193,7 +193,7 @@
           "predicted_cycles": 93,
           "status": "ok"
         },
-        "engine_version": "0.5.0",
+        "engine_version": "0.5.1",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -366,7 +366,7 @@
       "worst_abs_error_pct": 13.2
     }
   },
-  "generated_utc": "2026-12-22T15:15:23Z",
+  "generated_utc": "2026-12-22T21:16:30Z",
   "invocation": [
     "scripts/validate_heldout.py",
     "--kernels-s",
@@ -383,7 +383,7 @@
     "--max-seconds",
     "0",
     "--out",
-    "<outside repository: ho-final7>",
+    "<outside repository: ho-rec>",
     "--jobs",
     "6"
   ],
@@ -564,7 +564,7 @@
     "synthetic": false,
     "version": "0.5.0"
   },
-  "python_seconds": 345.3,
+  "python_seconds": 334.5,
   "ranking": {
     "groups": {
       "agi_gap@threads_1": {

@@ -67,17 +67,33 @@ rule and count for nothing, 36 are outside every scope. The scopes, all with 2 M
 | scope | conditions | tolerance | rows; median and largest error |
 |---|---|---|---|
 | one core | one or two threads that read or store whole lines in address order, any hints; Turbo on, ECC on | 10% | 11; 2.5%, 9.3% |
-| reads by several cores | read streams with software hints, 2 to 16 or 48 to 60 cores, one or two threads per core, at most eight cores on a channel; Turbo on with ECC on, or Turbo off with ECC off; 60 cores with Turbo on and ECC off | 11% | 46; 3.7%, 9.3% |
+| reads by several cores | threads that only read: streams with software hints and at most 13 instructions for every line from memory (the compared loops have 5.8 to 12.2); 2 to 16 or 48 to 60 cores, one or two threads per core, at most eight cores on a channel; Turbo on with ECC on, or Turbo off with ECC off; 60 cores with Turbo on and ECC off | 11% | 46; 3.7%, 9.3% |
 | read latency | a dependent load from memory on core 29 or 59 (the two measured cores), card idle or beside a read load of the scope above; Turbo on, ECC on | 6% | 18; 1.6%, 5.9% |
 | arithmetic on every core | no memory traffic: the core model's figure times the core count | 5% | 1; 2.0% |
 
-Outside these scopes the twin was, where the card was measured: +15% on 30 cores walking their
-blocks (17 to 47 cores); +3% to +35% with more than eight cores on one channel; +18% on streams
-without hints with four threads per core; -15% to +28% on no-read stores by several cores; -16%
-to +31% with readers beside writers; -60% on the read latency beside stores. Not compared with a
-card at all: lines that move between cores, a read latency from a core other than 29 and 59, one
-core or latency with ECC off, Turbo off with ECC on, a raised clock, 4 KiB pages, and the 7120A,
-3120 and 5110P cards.
+Four cases are outside every scope however a run is set up:
+
+- **Three or four threads per core.** The scopes end at two. On file with four: +18% and +5% on
+  the two memory rows of the power demo (no hints). Reported by the project and not rows of the
+  record: its inference kernels on 59 cores with four threads each were 4% to 14% from the card,
+  one-row tiles slower in the twin and wider tiles faster.
+- **A kernel that computes on what it reads, on more than one core.** The read scope was compared
+  with threads that only read, so it ends at 13 instructions for every line from memory. Decode
+  kernels with 16 to 17 were 17% and 25% to 32% below, and 2% to 8% above, card rates reported
+  for later builds: not like for like, so neither misses nor agreement.
+- **A raised core clock.** The profiles describe the card at 1.238 GHz and, with Turbo, at
+  1.333 GHz. Nothing was measured at a raised reference clock, so an overclocked card is not
+  simulated.
+- **Another card.** Every measurement is from one Xeon Phi 7120P. Applied to a 7120A (the same
+  part with a fan) a forecast is an estimate until rows from that card agree. The 3120 and 5110P
+  profiles are transfers and always give estimates.
+
+Where the card was measured outside the scopes the twin was: +15% on 30 cores walking their
+blocks (17 to 47 cores); +3% to +35% with more than eight cores on one channel; -15% to +28% on
+no-read stores by several cores; -16% to +31% with readers beside writers; -60% on the read
+latency beside stores. Not compared with a card at all: lines that move between cores, a read
+latency from a core other than 29 and 59, one core or latency with ECC off, Turbo off with ECC
+on, 4 KiB pages.
 
 The several-core comparison is in-sample: every row was on file while the model was built, and
 the tolerances are the envelope of the rows that agree, not a guarantee for a new case.
@@ -91,6 +107,12 @@ the tolerances are the envelope of the rows that agree, not a guarantee for a ne
 - **Not for**: replacing a run on the card. It is not a system emulator: no operating system,
   system calls, files, MPI or shared-memory processes, and no whole-program execution. At about
   20,000 simulated instructions per second it covers functions and loops, not an application run.
+- **Clock and card**: every measurement is from one Xeon Phi 7120P, and the simulator covers that
+  card at its stock clocks: 1.238 GHz with Turbo off and ECC on by default, Turbo on (1.333 GHz)
+  and ECC off as measured card states. An overclocked card has no profile and no measurement: a
+  figure for one, or for another card, is an estimate at best.
+- **Only Knights Corner**: not Knights Landing, not AVX-512, not another x86 processor. It
+  supports a subset of the IMCI, x87 and scalar instructions and stops on anything else.
 - **Inputs**: a whole function or loop as built, from an object file, a linked executable or
   compiler assembly, with the data of the measured run.
 - **Refused**: at several-core scales, kernels in which one thread writes a line that another
@@ -112,7 +134,7 @@ the tolerances are the envelope of the rows that agree, not a guarantee for a ne
 
 ## 6. About the reference documents
 
-They are copies of the simulator's own documents at version 0.5.0. Files they name under
+They are copies of the simulator's own documents at version 0.5.1. Files they name under
 `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the
 project repository. `LEAD-REQUEST.md`, which they cite for measurements still to be made, is the
 GCC-KNC project's internal work list and is not published.

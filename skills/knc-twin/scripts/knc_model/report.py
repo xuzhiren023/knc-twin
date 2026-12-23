@@ -75,6 +75,14 @@ def summary_markdown(r):
     if r.get("error_details"):
         L.append("")
         L.append("Details: `%s`" % r["error_details"])
+    cut = r.get("truncated")
+    if cut:
+        L.extend(["", "## Truncated run", "",
+                  "The run reached a limit and was stopped before its end. Nothing in this file is a result of the model.", "",
+                  "- limit reached: %s (%s)%s" % (cut.get("limits"), cut.get("set_by"),
+                                                  ", %s" % _fmt_val(cut["limit"]) if cut.get("limit") is not None else ""),
+                  "- how far it got: %s" % (", ".join("%s %s" % (k.replace("_", " "), _fmt_val(v)) for k, v in sorted(cut.get("reached", {}).items())) or "not recorded"),
+                  "- to finish: %s" % cut.get("to_finish")])
     pred = r.get("prediction")
     if pred:
         L.append("")

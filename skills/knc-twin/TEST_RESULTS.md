@@ -1,4 +1,4 @@
-# Test results, knc-twin 0.5.0
+# Test results, knc-twin 0.5.1
 
 Status on 2026-12-22 (host: Windows 11, Python 3.12, 48 logical processors). These are model tests
 and checks against independent oracles. They are not validation against hardware: that is
@@ -6,47 +6,87 @@ and checks against independent oracles. They are not validation against hardware
 
 ## Runs on the final engine (2026-12-22)
 
-- `python scripts/knc_twin.py selftest`: 429 tests, 0 failures, 0 errors, 2 skipped; 2 min 11 s to 3 min 22 s on
-  six processes (`--jobs 6`) and 7 min 1 s in one (`--jobs 1`), with the same counts.
+- `python scripts/knc_twin.py selftest`: 460 tests, 0 failures, 0 errors, 2 skipped; 2 min 35 s on
+  six processes (`--jobs 6`) and 7 min 30 s in one (`--jobs 1`), with the same counts.
   Per module: test_asm 4, test_bounds 11, test_catalog_calibration 8, test_cli 19, test_extended 22,
   test_fp 13, test_functional 15, test_multicore_cli 8, test_multicore_protocol 8,
   test_multicore_usability 3, test_native_emit 10, test_native_segments 2, test_sampling_loop 5,
-  test_sampling_phases 3, test_scheduling_explorer 10, test_timing 22, test_v03 49, test_v05_card 52,
-  test_v05_fixes 63, test_v05_jobs 24, test_v05_multicore 48, test_wrf_coverage 9, test_wrf_forms 15,
-  test_wrf_imports 3, test_x87_rounding 3.
+  test_sampling_phases 3, test_scheduling_explorer 10, test_timing 22, test_v03 49,
+  test_v051_fixes 31, test_v05_card 52, test_v05_fixes 63, test_v05_jobs 24, test_v05_multicore 48,
+  test_wrf_coverage 9, test_wrf_forms 15, test_wrf_imports 3, test_x87_rounding 3.
 - The two skips, each with the reason it prints:
   - `test_native_emit.NativeEmit.test_generated_two_context_program_is_k1om_legal` checks the
     generated program for the mnemonics a K1OM assembler refuses and then skips its build and lint,
-    because no K1OM compiler sits where it looks (beside the skill, inside the project). For this
-    version the two steps were done by hand with the project's compiler (GCC-KNC 16.2.0-5) and its
-    instruction lint: the generated program builds and the lint passes.
+    because no K1OM compiler sits where it looks (beside the skill, inside the project). The two
+    steps were done by hand at 0.5.0 with the project's compiler (GCC-KNC 16.2.0-5) and its
+    instruction lint: the generated program builds and the lint passes. 0.5.1 does not touch the
+    generator.
   - `test_native_emit.NativeEmit.test_phiweather_kernel_has_no_empty_memory_operands` needs a
     PhiWeather kernel that is not part of the skill.
 - `examples/run_examples.py` (`examples/RESULTS.md`): 41 commands, 34 ok and 7 with the intended
   non-ok status and exit code (functional_mismatch 6, needs_parameters 7, unsupported 3,
-  missing_parameter 4 twice, budget_exhausted 5, incompatible 8).
-- `tests/trial/knc_trial.py`: 16 of 16 cases convert and check as recorded.
+  missing_parameter 4 twice, budget_exhausted 5, incompatible 8). Against 0.5.0 three messages
+  differ: the truncated run says so first, the calibration plan lists one more request, and the
+  native request has another hash.
 - The gcc_knc repository's regression test for the twin (`tests/regress/test_knc_twin.py` there,
   with `KNC_TWIN_ROOT` at this copy and `KNC_TWIN_HELDOUT=1`): the suite and the 16 trial cases
-  pass, and 13 of the 15 case directories reproduce their `prediction.json` exactly (22 minutes in
+  pass, and 13 of the 15 case directories reproduce their `prediction.json` exactly (20 minutes in
   one process). The other two, `w11-div10` (six rows) and `w11-rcp23`, need reciprocal words
   captured on the card, local files that are not on this host; they are skipped with that reason
-  (K19), and the repository's test counts a skipped variant as a failure. The installed 0.4.0 fails
-  the same two cases for the same reason.
+  (K19), and the repository's test counts a skipped variant as a failure. 0.5.0 and the 0.4.0 before
+  it fail the same two cases for the same reason.
 - `scripts/validate_heldout.py --cases tests/heldout_native --record` with the characterization
-  catalog: 266 rows in 5 min 46 s on six processes (22 min 29 s in one). The record made after the
-  last engine change equals the one before it row by row. Figures: `references/validation.md`.
-- `scripts/validate_card.py --out DIR`: the 140 rows in 22 min 22 s on five processes (25 min 9 s
-  on six beside other work), and `--mode check` for the six check rows in 2 min 8 s. This is the
-  run after the last engine change; every figure equals the run before it. `--report DIR
-  --write-doc`: 76 rows inside a scope, 28 calibration rows, 36 outside every scope; no row
+  catalog: 266 rows in 5 min 35 s on six processes. The record equals the 0.5.0 record in every
+  figure: of 7,204 values seven differ (the engine version of the four card cases, the time of the
+  run, its length and its output folder), and thirteen `prediction.json` files changed in their
+  engine version alone. Before the record the same comparison was made twice without recording,
+  once after each change to the one-core simulator. Figures: `references/validation.md`.
+- `scripts/validate_card.py --out DIR`: the 140 rows in 21 min 33 s on six processes, and
+  `--mode check` for the six check rows in 3 min 11 s on three. Every twin figure equals the 0.5.0
+  record to the last digit. Of 6,906 values, what differs is the new `instructions_per_line` of
+  every run, the engine version, run times, and the texts quoted from the read scope. `--report
+  DIR --write-doc`: 76 rows inside a scope, 28 calibration rows, 36 outside every scope; no row
   undeclared, missing or stale. Figures: `references/card-validation.md`.
-- Worker processes (`scripts/knc_model/jobs.py`): beside `test_v05_jobs`, a randomized run outside
-  the suite (150 runs of 2 to 40 tasks on 2 to 5 processes, with failing tasks, abandoned runs and
-  priorities) ended without a wrong or lost result.
-- The card probes of the open card requests are not part of the skill. They build for the host and,
-  with the project's compiler, for the Xeon Phi without a message, pass the project's instruction
-  lint, and every mode ran on the host in emulation. Nothing ran on a card.
+- The bound against the simulation, outside the suite: 364 random kernels on cold, warm and
+  shared lines (one to four threads; hints at either level, both or none; plain and scalar loads,
+  memory operands, stores, no-read stores and copies; the hardware prefetcher and the
+  memory-service model on and off; 4 KiB and 2 MiB pages) with no bound above its simulation, the
+  nearest at 0.997 of it. The seventeen one-core kernels of the project's recheck: every bound
+  under its simulation (0.38 to 0.95 of it).
+- The three decode kernels of the recheck at `ring` (60 cores, two threads each), run again with
+  0.5.1 and no `--max-seconds`: the figures of 0.5.0 to the last digit (102.8, 161.9 and 78.7 GB/s)
+  in 2 min 51 s, 2 min 31 s and 4 min 11 s of host time, each now an estimate with its reason.
+- Worker processes (`scripts/knc_model/jobs.py`, unchanged at 0.5.1): beside `test_v05_jobs`, a
+  randomized run outside the suite at 0.5.0 (150 runs of 2 to 40 tasks on 2 to 5 processes, with
+  failing tasks, abandoned runs and priorities) ended without a wrong or lost result.
+- The card probes of the open card requests are not part of the skill. At 0.5.0 they built for the
+  host and, with the project's compiler, for the Xeon Phi without a message, passed the project's
+  instruction lint, and every mode ran on the host in emulation. Request 16 (new) has no probe:
+  its kernels belong to the project. Nothing ran on a card.
+
+## Red before green (0.5.1)
+
+`tests/test_v051_fixes.py` (31 tests) has one class for every finding of the project's recheck of
+0.5.0; `CHANGELOG.md` names the tests beside each fix (K36 to K40, D07, D09). In a copy of the released
+0.5.0 (its engine and its documents) with this module added, 25 of the 31 tests fail. The six that
+pass there are meant to: four pin what must not change (the cost of a first-level hit, the memory
+term where only demand misses fetch, a bound that stays useful with hints, the bound for memory
+operands behind first-level hints), and two hold the engine to what it already did (three and
+four threads per core and a raised core clock are estimates).
+
+- `TestBoundNeverAboveSimulationOnColdLines` (10 tests): the memory term of `bounds` against the
+  simulation of the same kernel over twelve shapes of cold stream, the counts it reports, and what
+  it must not count (lines a costed call touches, a read the model does not hold for its line, a
+  line a no-read store wrote, a line declared warm).
+- `TestAReadWaitsForItsLine` (5 tests): an instruction with a memory operand waits for a line that
+  is on its way and for a first-level TLB miss, as a plain load does.
+- `TestATruncatedRunSaysSo` (6 tests): the wall time a run gets when none is given, and what a run
+  that any limit ended says in its message, its result, its summary and the row of a batch.
+- `TestAKernelThatComputesIsNotAProbeRow` (5 tests): the work per line a run states, the limit of
+  the read scope, and the reported comparisons on record as not like for like.
+- `TestWhatIsOutsideEveryScope` (5 tests): what the engine and the documents say about three and
+  four threads per core, a raised core clock, and the card requests that cover them; and that
+  `README.md` says what the twin is for and what it cannot do, the clocks it simulates among them.
 
 ## Red before green (0.5.0)
 

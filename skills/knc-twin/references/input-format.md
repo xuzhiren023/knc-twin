@@ -314,9 +314,11 @@ measured card states (`--overlay profiles/state-turbo-on.json`,
 `--overlay profiles/state-ecc-off.json`) to stay inside the compared conditions.
 A synthetic channel or directory map, replaced stops, an unmeasured card state or
 4 KiB pages make the result an `unvalidated_scenario_estimate`; the reasons are in
-`prediction.result_class`. `--max-cycles`, `--max-seconds`, event and
-pending-transaction budgets stop with `budget_exhausted`; partial diagnostics are
-not predictions.
+`prediction.result_class`. `--max-cycles`, `--max-seconds` (3600 by default at
+these scales, 0 for no limit), event and pending-transaction budgets stop with
+`budget_exhausted`: the message starts `TRUNCATED RUN, NO PREDICTION`, `truncated`
+names the limit and how to run to the end, and partial diagnostics are not
+predictions.
 
 `prediction.steady_state` holds the rate between a quarter of the way and the
 cycle the first thread with memory accesses ran out of work (`card_gbs` for the

@@ -1,6 +1,6 @@
 # Bounds, candidates and optima
 
-*Copied from knc-twin 0.5.0 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.1 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
 Three different things, never mixed:
 
@@ -39,8 +39,30 @@ Terms, each in cycles for the whole trace of the active contexts:
   claiming a cold miss without a proof. With it off and no possible earlier fill, a first
   touch uses the warm-range level or cold level (L2 or memory); later touches use L1.
   Capacity, TLB penalties and prefetch timing cannot strengthen this dependency bound.
-- `memory_concurrency`: distinct missing lines times level latency divided by the outstanding
-  miss slots (Little's law, R08 slides 23-28), ignoring the hardware prefetcher.
+- `memory_concurrency`: the least the lines that must be fetched can cost. It is the larger of
+  two counts, each with the limits the simulator itself has (`memory_concurrency` in the result
+  gives the numbers):
+  - Every line a read needs that is not in the first-level cache at the start takes one
+   first-level fill of at least the second-level latency, and the core has
+   `l1.outstanding_demand_misses_per_core` fill slots (8; R08 slides 23-28): lines times latency
+   over slots. A line that only a demand miss can fetch (no hint anywhere, hardware prefetcher
+   off) costs the memory latency.
+  - Every such line that comes from memory is on its way for `latency.memory` cycles, and the
+   model holds a limited number of lines on their way at once: the fill slots, the read window
+   (`l2.outstanding_read_requests_per_core`, 24) when a software hint or the hardware prefetcher
+   can use it, and the prefetcher's own lines (`l2.hw_prefetch_outstanding_per_core`, 18) when
+   the memory-service sub-model counts them apart. That is 50 with hints and the prefetcher,
+   and 8 with neither. Lines over that number, rounded up, times the latency.
+
+  Not counted: a line that only a prefetch hint, a costed call or an instruction the simulator
+  does not hold for its line touches (the x87 control forms, locked forms, scalar divide), and,
+  in the second count, a line that a no-read store writes anywhere in the trace (such a store
+  leaves the line in the second-level cache without a read). Warm ranges count by line, as in the
+  simulator, and a line declared at both levels is in the first. Up to 0.5.0 the term divided
+  every missing line by the eight fill slots alone, as 0.4.0 held lines in flight, and stood
+  above the simulation of the same kernel on cold streams with hints (79,387 against 43,401
+  cycles on a one-row kernel of the project); `tests/test_v051_fixes.py` holds the bound under
+  the simulation on such streams.
 
 `scenario_terms.dependency_critical_path_cold` reports the separate cold-latency
 critical path: each first load of a line uses its warm/cold level, later loads use L1,

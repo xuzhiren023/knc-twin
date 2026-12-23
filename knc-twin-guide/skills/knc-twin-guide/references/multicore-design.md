@@ -1,8 +1,8 @@
 # The multi-core model (`--scale unit|ring`)
 
-*Copied from knc-twin 0.5.0 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.1 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
-Engine 0.5.0. This file says what the unit and ring scales simulate, where each number comes
+Engine 0.5.1. This file says what the unit and ring scales simulate, where each number comes
 from, and how to read a result. What was compared with the card, row by row, is
 `references/card-validation.md`; the summary and the limits are in `references/validation.md`.
 
@@ -163,8 +163,12 @@ on the card's state. A state is a pair of overlays over `card-7120-measured`:
 | Turbo off, ECC off ("C") | `state-ecc-off` | 1.238 GHz | channel service times, reads, stores |
 | Turbo on, ECC off ("D") | both | 1.333 GHz | two whole-card reads and the power demo |
 
-A raised reference clock (overclock) has no overlay: nothing was measured in it. The 7120A is
-assumed to equal the 7120P; no row from it was compared.
+A raised reference clock (overclock) has no overlay: nothing was measured in it, and whether the
+channels and the idle latency follow the reference clock is not known. A profile whose clock,
+idle latency or channel times are not those of a state above is in no state the engine knows,
+and every run on it is an estimate (`--clock-hz` of `validate_card.py --predict` changes the
+core clock alone). The 7120A is assumed to equal the 7120P; no row from it was compared, so a
+forecast applied to that card is an estimate until rows from it agree (request 13).
 
 ## Running a case
 
@@ -195,6 +199,17 @@ Streams name their core and thread: `"core": 0..`, `"context": 0..3`. The scenar
 Use 2 MiB pages (`"page_bytes": 2097152`) to stay inside the compared conditions; the default
 is 4 KiB.
 
+**Budgets.** A run at these scales can be long: the compared runs take up to 104 seconds of host
+time each and one of them 17 minutes (the power demo's mixed row), and a kernel that computes on
+its lines takes several minutes. `--max-seconds` is therefore 3600 by default at `unit` and
+`ring` (120 at the core scales; 0 for no limit).
+`--max-cycles` (20,000,000 simulated core cycles) and the scenario keys `max_events` and
+`max_pending` are the other limits. A run that reaches one ends with status `budget_exhausted`
+and exit code 5 and has no prediction: `message` starts with `TRUNCATED RUN, NO PREDICTION` and
+names what set the limit, and `truncated` holds the limit, how far the run got (`reached`) and
+how to run it to the end (`to_finish`). Up to 0.5.0 these scales had the 120 seconds of the
+core scales, no document said so, and the message named no option.
+
 The result (`prediction`) holds, besides the per-core rows of the core scale:
 
 - `steady_state`: lines per cycle and GB/s of the card (`card_gbs`) and of the detailed cores
@@ -208,7 +223,8 @@ The result (`prediction`) holds, besides the per-core rows of the core scale:
   cycles, not of wall time.
 - `result_class`: class, shape, and either tolerance, evidence and conditions (a forecast) or
   the reasons (an estimate); `observed` lists what the run did (active cores, threads per core,
-  cores per channel, hints, lines from memory and from other cores, card state, page size, the
+  cores per channel, hints, lines from memory and from other cores, the instructions the
+  detailed cores issued for every line they exchanged with memory, card state, page size, the
   length of the steady-state window).
 
 `scripts/validate_card.py --predict CASE ...` builds and runs any case of the S15-68 probe's
@@ -234,9 +250,21 @@ a window of 11,000 cycles and 5.38 with 50,400, where the card reads 5.33; eight
 | scope | conditions | tolerance | rows | median error | largest |
 |---|---|---|---|---|---|
 | `one_core` | one core, one or two threads, reads or stores of whole lines in address order, any hints; Turbo on, ECC on | 10% | 11 | 2.5% | 9.3% |
-| `stream_read` | 2 to 16 or 48 to 60 cores that only read, hinted streams, one or two threads per core, at most eight cores per channel; Turbo on with ECC on, Turbo off with ECC off; 60 cores with Turbo on and ECC off | 11% | 46 | 3.7% | 9.3% |
+| `stream_read` | 2 to 16 or 48 to 60 cores that only read (at most 13 instructions for every line from memory), hinted streams, one or two threads per core, at most eight cores per channel; Turbo on with ECC on, Turbo off with ECC off; 60 cores with Turbo on and ECC off | 11% | 46 | 3.7% | 9.3% |
 | `latency` | a dependent load from memory on core 29 or 59, card idle or beside a read load inside `stream_read`; Turbo on, ECC on | 6% | 18 | 1.6% | 5.9% |
 | `compute` | arithmetic without memory traffic on every core (the core model times the core count; one row) | 5% | 1 | 2.0% | 2.0% |
+
+**Work per line.** The 46 read rows are loops that only read. A block walk issues 5.8 to 5.9
+instructions for every line its core exchanges with memory and a class walk 12.1 to 12.2
+(`result_class.observed.instructions_per_line`), so the scope ends at 13
+(`requires.max_instructions_per_line`): no kernel that computes on what it reads was compared on
+more than one core. 0.5.0 had no such condition and called every hinted read kernel inside the
+other conditions a forecast within 11%. Three decode kernels of the project (16 to 17
+instructions a line, 60 cores, two threads each) were called forecasts that way and stood 17%
+and 25% to 32% below, and 2% to 8% above, the card rates on file for those formats. Those rates
+come from later builds of the kernels and were taken during whole decode runs, so the
+comparison is not like for like and counts neither as a miss nor as agreement. Request 16 of
+the card requests asks for the like-for-like rows; until they agree such a run is an estimate.
 
 **How far the agreement goes.** The comparison is in-sample: every one of the 140 rows was on file
 while the model was built. The tolerances are the envelope of the rows that agree, rounded up, and
@@ -277,7 +305,7 @@ third core was measured, so the engine calls a latency from any other core an es
 loaded rows (the chase beside 59 reading cores, +1.6% and +5.9%) set the tolerance.
 
 The test the model could not have been fitted to is `LEAD-REQUEST.md` of the development copy:
-fifteen card requests (thirteen for this model, two for the core model), each row with the twin's
+sixteen card requests (fourteen for this model, two for the core model), each row with the twin's
 figure written down before the run
 (`references/validation.md`, "Open card requests").
 
@@ -287,7 +315,11 @@ Outside every scope, with the error measured where a measurement exists:
 |---|---|
 | reads by 17 to 47 cores | +15.0% on 30 cores walking their blocks; -2.2% to +2.7% on class walks (three rows) |
 | more than eight cores reading one channel | +14% to +35% with ECC on, +3% to +26% with ECC off |
-| reads without software hints on several cores; more than two threads per core | +17.9% on the one row (the power demo's memory arm) |
+| more than two threads per core | +17.9% and +5.1% on the two power-demo rows (four threads per core, no hints). Reported by the project and no rows of this record: its inference kernels on 59 cores with four threads each were 4% to 14% from the card, one-row tiles slower in the twin and wider tiles faster (S18-033) |
+| reads without software hints on several cores | the two power-demo rows above; no row with one or two threads per core |
+| a kernel that computes on what it reads (more than 13 instructions for every line from memory) | not compared like for like; reported against rates of later builds: -17%, -25% to -32% and +2% to +8% (request 16) |
+| a raised core clock | not measured: no overlay, and every run in a state the engine does not know is an estimate |
+| the Xeon Phi 7120A | not measured; assumed to equal the 7120P (request 13) |
 | no-read stores by several cores | -15% to +28% over 15 rows; block walks +10% (15 cores) to +28% (60 cores) |
 | readers beside writers | -16% to +31% over three rows |
 | read latency beside stores | -60% on the one row; beside 16 cores on one channel +12% on the loaded channel |
@@ -327,4 +359,6 @@ traffic replayed from the previous epoch; every result was an unvalidated estima
 comparison with the card was planned. 0.5.0 replaced the geometry, the channel map, the service
 times, the request limits and the background by the ones above, added the steady-state rate, and
 compared 140 rows with the card. `CHANGELOG.md` lists each change; the scenario keys
-`background.epoch_cycles` and `seed` no longer exist.
+`background.epoch_cycles` and `seed` no longer exist. 0.5.1 changed no figure of this model: it
+narrowed the read scope by the work per line, gave these scales their own wall-time budget and
+made a truncated run say so.

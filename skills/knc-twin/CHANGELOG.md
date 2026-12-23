@@ -3,7 +3,85 @@
 Every change to this working copy is recorded here, newest version first. Each engine fix names
 the test that failed before it and passes after it.
 
+## 0.5.1 (2026-12-22)
+
+Engine version 0.5.0 -> 0.5.1. The project reran its inference kernels with 0.5.0 on the day of
+the release (47 runs of compiled tile functions on one core and on 59 and 60 cores;
+`docs/research/S18-twin050-recheck.md` in the project) and reported five items. Three are
+defects (K36, K39, K40), two are statements that were missing (D07, D08); K37 and K38 were found
+while fixing K36, and D09 answers a question asked when the fixes were reported: where a reader
+finds what the twin is for and what it cannot do. Every fix names the test that failed before it
+and passes after it; the tests are `tests/test_v051_fixes.py` (31 tests). In a copy of the
+released 0.5.0 with this module added, 25 of them fail; the other six pin what must not change.
+
+**No recorded row moved.** The core profiles are those of 0.5.0 (profile hash of
+`card-7120-measured` e69b77c7... as before). The one-core record made with 0.5.1 holds the
+figures of the 0.5.0 record on every one of its rows (7,204 values compared, none differs), and
+the 140 several-core rows are the same to the last digit: 76 validated, 28 calibration, 36
+outside, as before. `ring-7120` is version 0.5.1 (one more condition in a scope, and texts), so
+a result at `unit` or `ring` has a new profile hash. `compare` refuses to set a result of 0.5.0
+beside one of 0.5.1 (the engine version differs).
+
+**What does move.** A one-core kernel with instructions that compute straight from memory behind
+first-level hints (K38): the seventeen one-core kernels of the recheck are 0.0% to 4.9% slower
+than at 0.5.0 (one-row tiles 1.8% to 3.5%, the two-thread decode kernels 2.0% to 4.9%,
+eight-row and wider tiles 0.1% to 1.7%). Make one-core figures of such kernels again.
+
+### Defects fixed
+
+| id | fix | test (red before, green after) |
+|---|---|---|
+| K36 | `bounds`: the `memory_concurrency` term stood above the simulation of the same kernel on cold lines behind hints: 79,387 against 43,401 simulated cycles on a one-row kernel of the project, 79,963 against 56,818 on two rows, 58,532 against 26,922 on a Q4_0 row. The term divided every missing line by the eight first-level fill slots, which is how 0.4.0 held lines in flight; the simulator of 0.5.0 also holds 24 lines in the read window and 18 for the prefetcher (K04, K06), and the term was not changed with it. It is now the larger of two counts that take the limits and the start state from the simulator's own memory model: first-level fills of at least the second-level latency over the 8 fill slots, and flights of `latency.memory` over the lines the model can hold on their way (8 fill slots, the 24 of the read window when a hint or the prefetcher can use it, the prefetcher's 18 when they are counted apart: 50 with hints and the prefetcher, 8 with neither). The three bounds are 41,552, 54,580 and 24,780 against 44,469, 58,000 and 27,852 simulated at 0.5.1, the bound is under the simulation on all seventeen one-core kernels of the recheck and on 364 random kernels, and `memory_concurrency` in the result gives the counts. Where only demand misses fetch (no hint, prefetcher off) the term is what it was | `TestBoundNeverAboveSimulationOnColdLines`: `test_no_shape_of_cold_stream_beats_its_bound` (12 shapes, 8 red), `test_the_bound_says_how_many_lines_it_let_fly_at_once`, `test_one_cold_line_costs_one_fill`, `test_a_line_a_no_read_store_wrote_needs_no_fill_from_memory`; unchanged behaviour pinned by `test_the_bound_is_still_exact_where_only_demand_misses_fetch` and `test_the_bound_stays_useful_with_hints` |
+| K37 | Found with K36, in the same term. It counted lines that only a costed call touches (a `memcpy` stub over 64 lines: bound 2,856 against 362 simulated) and lines read by an instruction the simulator does not hold for its line (`fldcw`: 45 against 7). It matched a warm range by address where the simulator warms every line the range touches, and it priced a line declared warm at both levels as a second-level line | `test_lines_a_costed_call_touches_are_not_counted`, `test_a_read_the_model_does_not_hold_for_its_line_is_not_counted`, `test_a_warm_range_that_starts_inside_a_line_warms_the_whole_line`, `test_a_line_declared_warm_at_both_levels_is_in_the_first` |
+| K38 | Found while testing K36, a defect of the one-core simulator. An instruction with a memory operand (`vaddps zmm1, zmm2, [mem]`) took the cost of a first-level hit when its line was in the first-level cache but still on its way (the fill of a first-level hint, or of another thread's miss), and when its page missed the first-level TLB: 6 cycles instead of 361 behind a `vprefetch0` of a cold line. A plain load waited in both cases, and so did every load at `unit` and `ring`, where the cores have their own retire path; `references/architecture-model.md` stated the rule for every demand access. The memory operand now waits for the line and for the TLB miss, and a hit costs what it did | `TestAReadWaitsForItsLine`: the three `test_a_memory_operand_waits_for_...` tests; `test_a_first_level_hit_costs_what_it_did` pins the hit, and `test_the_bound_holds_for_memory_operands_behind_hints` holds the bound of K36 to the simulator that waits |
+| K39 | A run on several cores takes from seconds to several minutes of host time (the longest compared run 17 minutes), and `--max-seconds` was 120 at every scale. A longer run ended `budget_exhausted` with a message such as "multicore wall-time budget exhausted", which named no option, and no document gave the default. `--max-seconds` is now 3600 at `unit` and `ring` when it is not given (120 at the core scales; 0 for no limit; a `batch` candidate gets the default of its own scale). A run that any limit ended has a message that starts `TRUNCATED RUN, NO PREDICTION` and says what set the limit and how to go on, a `truncated` block in `result.json` (`budget`, `limits`, `set_by`, `limit`, `reached`, `to_finish`) and a "Truncated run" section in `summary.md`; a `simulate` result states the limits it ran with (`budgets`). A candidate of a `batch` and a side of a `rollup` that a limit ended carry the same message and block in their row. `BudgetExhausted` carries the name of its limit at all fifteen places that raise it | `TestATruncatedRunSaysSo` (6 tests) |
+| K40 | The `stream_read` scope claimed every hinted read kernel inside its other conditions, and its 46 rows are loops that only read. Three decode kernels of the project (16 to 17 instructions for every line from memory, 60 cores, two threads each) were called forecasts within 11% and stood 17% and 25% to 32% below, and 2% to 8% above, the card rates on file. Those rates are from later builds of the kernels and from whole decode runs, so the comparison is not like for like and no miss is established; but the scope had no row for a kernel that computes on what it reads. Every result at `unit` and `ring` now states `observed.instructions_per_line` (instructions the detailed cores issued over the lines they exchanged with memory), and the scope ends at 13 (`requires.max_instructions_per_line`; the compared block walks have 5.8 to 5.9 and the class walks 12.1 to 12.2). The three runs, made again with 0.5.1, are estimates with 16.6, 17.0 and 17.2 instructions a line, and their figures are those of 0.5.0 to the last digit (161.9, 78.7 and 102.8 GB/s). Card request 16 asks for the three kernels measured like for like | `TestAKernelThatComputesIsNotAProbeRow` (5 tests) |
+
+### Statements that were missing
+
+| id | change | test |
+|---|---|---|
+| D07 | SKILL.md lists what is outside every scope however a run is set up: three or four threads per core (how the project's inference kernels run; they were 4% to 14% from the card either way), a kernel that computes on what it reads on more than one core, a raised core clock (on the day of the recheck the project ran its cards at 1470 to 1642 MHz; no overlay exists and nothing was measured there), and another card than the measured Xeon Phi 7120P, the 7120A included. The engine already called the first and the third an estimate; it cannot know which card a figure is applied to, so that one is a rule for the reader. The same list is in `references/multicore-design.md`, `references/validation.md`, `CAPABILITY_REPORT.md` and the hand-off prompt | `TestWhatIsOutsideEveryScope` (4 tests: two hold the engine to what it did, two read the documents and the card requests) |
+| D08 | Stated late, about 0.5.0: one-core figures for cold kernels that 0.4.0 produced are void. 0.4.0 held eight lines in flight per core and spaced fills by a 20-cycle service interval (one core read 1.77 GB/s against 5.3 measured); since 0.5.0 a hinted stream holds up to 24 lines and the prefetcher 18 more (K04, K06). The project's four-thread tile kernels on cold lines show the size by rows per tile: 1 row 80,565 -> 43,401 cycles (-46%), 2 rows 84,793 -> 56,818 (-33%), 4 rows 101,446 -> 84,070 (-17%), 8 rows 151,284 -> 138,721 (-8%), 16 rows 261,810 -> 257,382 (-1.7%), 32 rows 527,823 -> 525,718 (-0.4%); other eight-row and wider tiles moved by 0.4% to 11%. A one-row or two-row cold kernel is memory-bound and a third to a half faster than 0.4.0 said; wide tiles are bound by issue and hardly move. The table, with the 0.5.1 figures beside it, is in `references/validation.md` ("0.5.1: what a recheck on real kernels found") | none (a statement) |
+| D09 | `README.md` did not say whom the twin is for and what it cannot do: the uses were in `SKILL.md` and the limits spread over the references. It has two sections now, "Use it for" (ranking compiled variants, finding what binds a loop, bounds, checking results, instruction orders, memory-bound code on many cores inside the scopes, a program-level figure) and "Not for" (replacing the card, running a program, another processor, an overclocked card, another card, unsupported instructions, several-core cases outside the scopes, numerical quality). Both documents name the clocks the twin simulates: the stock clocks of the card, 1.238 GHz with Turbo off and ECC on by default, Turbo on (1.333 GHz) and ECC off through an overlay; an overclocked card has no profile and no measurement | `TestWhatIsOutsideEveryScope.test_the_readme_says_what_the_twin_is_for_and_what_it_cannot_do` |
+
+### Card requests
+
+`LEAD-REQUEST.md` has a sixteenth request: the three decode kernels like for like (the build the
+twin's input came from, the tile function alone on cold weights, 60 cores with two threads each,
+the rate over the steady part of the run), with the twin's three figures on file before any such
+run. Request 13 names the clocks the two cards run at today. `references/calibration-plan.json`
+has the item as `card-16-kernel-that-computes`.
+
+### Found and left open
+
+Named in `references/validation.md` ("Recorded in the project's notes and still open"): at
+one-core scale an x87 control, locked or scalar divide instruction with a memory operand does not
+wait for a missing line; a memory operand under a mask or a conversion costs the plain vector
+load at a first-level hit on one core and the merge form on several; a hardware prefetch that
+waited for room in the read window is dated back to the moment it was wanted, so the one-core
+model can hold more than 24 lines on their way (the bound of K36 allows for it). Seen in the
+recheck's runs and not changed: the header of a result made with a card-state overlay
+(`state-turbo-on`, `state-ecc-off`) describes the last overlay and so prints "Calibration:
+uncalibrated. No calibration block in profile."; the result class of the run is right.
+
+### Documents and records
+
+`SKILL.md` (scopes, what is outside every scope, budgets), `references/bounds.md` (the memory
+term), `references/multicore-design.md` (work per line, budgets, card states),
+`references/validation.md` (the 0.5.1 section, three open items, request 16),
+`references/architecture-model.md`, `references/input-format.md`, `references/calibration.md`,
+the hand-off prompt, `CAPABILITY_REPORT.md`, `README.md` and `TEST_RESULTS.md`. `schemas/result.schema.json` describes
+`truncated` and `budgets`. Recorded again with 0.5.1: the held-out cases
+(`tests/heldout_native`, each `prediction.json` and the characterization run), the 140 card
+rows (`references/card-validation.md` and `.json`) and the example runs (`examples/RESULTS.md`).
+The suite has 460 tests in 26 modules (429 in 25 at 0.5.0); the run, its counts and its two skips
+are in `TEST_RESULTS.md`.
+
 ## 0.5.0 (2026-12-22)
+
+One-core figures for cold kernels made with 0.4.0 are void at this version (stated at 0.5.1, D08
+above): a one-row or two-row cold kernel is a third to a half faster than 0.4.0 said.
 
 Engine version 0.4.0 -> 0.5.0. Profile hash of `card-7120-measured` 2058f0ec... -> e69b77c7...
 (states of this work that were recorded and replaced: 6ebc42d4..., 6e8ab49f..., 5057a61f...,

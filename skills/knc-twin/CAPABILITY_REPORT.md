@@ -1,4 +1,4 @@
-# Capability and acceptance-gap report, knc-twin 0.5.0
+# Capability and acceptance-gap report, knc-twin 0.5.1
 
 Machine-readable: `python scripts/knc_twin.py capabilities --out <dir>` (`capabilities.json`);
 coverage of real compiler output: `AUDIT.md` / `AUDIT.json` (the 0.3 audit); hardware agreement,
@@ -6,7 +6,7 @@ the decision bar and the open misses: `references/validation.md`; several cores 
 row by row: `references/card-validation.md`; what to measure next: `knc_twin.py calibration-plan`;
 every change since 0.4.0: `CHANGELOG.md`.
 
-## 0. Where 0.5.0 stands
+## 0. Where 0.5.1 stands
 
 | scale | what runs | compared with the card | result |
 |---|---|---|---|
@@ -16,15 +16,16 @@ every change since 0.4.0: `CHANGELOG.md`.
 
 A unit or ring result is a `calibrated_forecast` only inside four scopes, all with 2 MiB pages:
 one core that reads or stores whole lines in address order (within 10%), read streams with hints
-on 2 to 16 or 48 to 60 cores (within 11%), the read latency of a dependent load on core 29 or 59
-(within 6%), and arithmetic without memory traffic on every core (within 5%). Everything else is
-an `unvalidated_scenario_estimate` with the reason in the result: no-read stores by several
-cores, readers beside writers, 17 to 47 cores, more than eight cores on one channel, streams
-without hints with several threads per core, lines that move between cores, 4 KiB pages, other
-card states, a raised clock, the other card models.
+on 2 to 16 or 48 to 60 cores whose threads only read (within 11%), the read latency of a
+dependent load on core 29 or 59 (within 6%), and arithmetic without memory traffic on every core
+(within 5%). Everything else is an `unvalidated_scenario_estimate` with the reason in the
+result: three or four threads per core, a kernel that computes on what it reads on more than
+one core, no-read stores by several cores, readers beside writers, 17 to 47 cores, more than
+eight cores on one channel, streams without hints, lines that move between cores, 4 KiB pages,
+other card states, a raised clock, the other card models and the 7120A.
 
 The several-core comparison is in-sample: every row was on file while the model was built, and
-the tolerances are the envelope of the rows that agree. Fifteen card requests with the twin's
+the tolerances are the envelope of the rows that agree. Sixteen card requests with the twin's
 figure for every row, written down before any run, are the independent test
 (`references/validation.md`, "Open card requests"). Two things the card shows are not in the
 model and are named there: the time of a line grows with the number of cores walking a buffer,
@@ -112,7 +113,7 @@ scatter loops are timed today; `latency.fence` is still unmeasured and a region 
 stops with `missing_parameter`. The audit was not run again: its inputs are build outputs of the
 repository.
 
-Native time displaced so far (engine 0.5.0 figures): the S12-31 microbench window (68 variants,
+Native time displaced so far (engine 0.5.0 figures, the same at 0.5.1): the S12-31 microbench window (68 variants,
 one card window) is reproduced to 2 to 4% and its two rankings fully; the S12-31 HPCG toy
 kernels to 2 to 11% (SpMV 2 to 4%, SymGS 8 to 11%) with every ranking right; the memory-bound
 104-cubed SpMV builds within 1.2% (they are calibration rows now); the S12-30 gate's small cases

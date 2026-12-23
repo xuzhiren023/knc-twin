@@ -491,7 +491,8 @@ class TestComparedStates(unittest.TestCase):
     def test_the_scope_conditions_follow_the_state(self):
         block = self.block()
         req = block["scopes"]["stream_read"]["requires"]
-        base = dict(threads_per_core=2, cores_per_channel=3.75, software_hints=True, page_bytes=2 << 20, steady_cycles=150000)
+        base = dict(threads_per_core=2, cores_per_channel=3.75, software_hints=True, page_bytes=2 << 20, steady_cycles=150000,
+                    instructions_per_line=5.8)
         ok = lambda **o: multicore.scope_failures(req, dict(base, **o), block["states"])      # noqa: E731
         self.assertEqual(ok(card_state="B", active_cores=8), [])
         self.assertEqual(ok(card_state="C", active_cores=48), [])
@@ -540,7 +541,8 @@ class TestRunLength(unittest.TestCase):
     def test_the_window_is_a_condition_like_the_others(self):
         block = self.block()
         req = block["scopes"]["stream_read"]["requires"]
-        base = dict(card_state="B", active_cores=8, threads_per_core=2, cores_per_channel=1.0, software_hints=True, page_bytes=2 << 20)
+        base = dict(card_state="B", active_cores=8, threads_per_core=2, cores_per_channel=1.0, software_hints=True, page_bytes=2 << 20,
+                    instructions_per_line=5.8)
         fails = lambda **o: multicore.scope_failures(req, dict(base, **o), block["states"])      # noqa: E731
         self.assertEqual(fails(steady_cycles=100000), [])
         self.assertEqual(len(fails(steady_cycles=99999)), 1)

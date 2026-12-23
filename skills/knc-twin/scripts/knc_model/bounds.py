@@ -16,7 +16,7 @@ import time
 from .errors import BudgetExhausted, InvalidInput, Unsupported
 from .trace import loop_body
 from . import isa
-from .instruction_timing import reads, writes, result_latency, forwards_flags, vector_access
+from .instruction_timing import reads, writes, result_latency, forwards_flags, vector_access, no_read_form
 from .cache import MemoryModel
 
 
@@ -76,9 +76,16 @@ class _Lat(object):
         if la in self.seen_lines:
             return "l1"
         self.seen_lines.add(la)
+        # as the memory model fills its caches: a range warms every line it touches, and a line declared at
+        # both levels is in the first
+        declared = None
         for rng in self.sc.get("warm", []):
-            if rng["start"] <= la < rng["end"]:
-                return rng["level"]
+            if (rng["start"] & ~63) <= la < rng["end"]:
+                if rng["level"] == "l1":
+                    return "l1"
+                declared = rng["level"]
+        if declared is not None:
+            return declared
         self.assume("cold-line accounting under line_tracking: each line costs its cold level once and L1 afterwards (capacity and prefetch timing ignored); this is not the dependency lower bound when prefetch or prior residency is possible")
         return self.sc["cold_level"]
 
@@ -215,26 +222,111 @@ def trace_bounds(kernel, profile, traces, assume):
         per_ctx[str(ctx)]["critical_path_cycles"] = longest
         cp_max = max(cp_max, longest)
     terms["dependency_critical_path"] = cp_max
-    # memory concurrency (Little's law): lines that miss / outstanding slots x latency
-    miss_lines = {"l2": set(), "memory": set()}
-    lat2 = _Lat(profile, kernel, assume)
-    for ctx, events in traces.items():
-        for e in events:
-            if (e.insn.is_load or e.insn.folded_load or e.insn.cls == "vector_gather") and e.lines:
-                for la in e.lines:
-                    lvl = lat2.level_for(type("E", (), {"addr": la})())
-                    if lvl != "l1":
-                        miss_lines[lvl].add(la)
-    if miss_lines["l2"] or miss_lines["memory"]:
-        slots = profile.get("l1.outstanding_demand_misses_per_core")
-        cyc = _ceil_div(len(miss_lines["l2"]) * profile.get("latency.l2_hit") + len(miss_lines["memory"]) * profile.get("latency.memory"), slots)
-        terms["memory_concurrency"] = cyc
-        assume("memory concurrency bound: distinct missing lines x level latency / %d outstanding misses per core; ignores the L2 hardware prefetcher" % slots)
+    memory = memory_concurrency(kernel, profile, traces, assume)
+    if memory is not None:
+        terms["memory_concurrency"] = memory["cycles"]
     bound = max(terms.values()) if terms else 0
     binding = sorted(terms.items(), key=lambda kv: -kv[1])[0][0] if terms else None
-    return {"kind": "trace_lower_bound", "lower_bound_cycles": bound, "binding_term": binding, "terms": terms, "per_context": per_ctx,
-            "scenario_terms": {"dependency_critical_path_cold": cold_cp_max},
-            "statement": "No schedule of these dynamic instructions on this core model can complete in fewer cycles than the largest term; the terms are independent optimistic constraints (issue slots, same-context spacing, resource occupancy, dependency chains, memory concurrency)."}
+    res = {"kind": "trace_lower_bound", "lower_bound_cycles": bound, "binding_term": binding, "terms": terms, "per_context": per_ctx,
+           "scenario_terms": {"dependency_critical_path_cold": cold_cp_max},
+           "statement": "No schedule of these dynamic instructions on this core model can complete in fewer cycles than the largest term; the terms are independent optimistic constraints (issue slots, same-context spacing, resource occupancy, dependency chains, memory concurrency)."}
+    if memory is not None:
+        res["memory_concurrency"] = memory
+    return res
+
+
+# Classes the timing model costs by their occupancy alone: their completion does not wait for a line that has
+# to be fetched (not measured), so such a line gives no lower bound.
+NOT_HELD_FOR_A_LINE = ("x87_control", "locked_rmw", "scalar_idiv", "fence")
+
+
+def memory_concurrency(kernel, profile, traces, assume):
+    """The lower bound from the lines the core can have on their way at once, or None when no counted line
+    has to be fetched. Two constraints of the memory model, each over the distinct lines that a read waits
+    for and that do not start in the first-level cache:
+
+    first-level fills   every such line is filled into the first-level cache at least once, in one of the
+                        fill slots (a gather or scatter that misses on more lines than the slots is charged
+                        them all at once, so the widest one counts as the slots). A fill holds its slot for
+                        at least the second-level latency; for the memory latency when the line starts in
+                        memory and nothing but a demand miss can fetch it (no hint in the trace, no hardware
+                        prefetcher). Sum of the times / slots.
+    from memory         every such line that starts in memory spends the memory latency on its way, and the
+                        model holds at most `most` lines on their way at once: the fill slots (demand misses
+                        do not wait for the window), the read window when the trace has hints or the
+                        prefetcher shares it, and the prefetcher's own lines when the memory-service
+                        sub-model counts them apart (a prefetch that waited is dated back to the cycle its
+                        slot came free, so it can overlap a window that was full). Equal times on at most
+                        `most` tracks: ceil(lines / most) x latency.
+
+    Not counted, because the model fetches them outside these limits or not at all: lines a costed call
+    touches (a mem* stub touches its lines at once), lines a no-read store wrote (left in the second-level
+    cache without a read; from-memory count only), and lines read only by an instruction class the model
+    does not hold for its line (NOT_HELD_FOR_A_LINE)."""
+    mem = MemoryModel(kernel.scenario, profile, lambda text: None)
+    tracking = mem.type == "line_tracking"
+    read, called, written_unread = set(), set(), set()
+    hints = False
+    widest = 0
+    for events in traces.values():
+        for e in events:
+            if not e.lines:
+                continue
+            insn = e.insn
+            if e.stub is not None:
+                called.update(e.lines)
+            elif insn.cls in ("prefetch_l1", "prefetch_l2"):
+                hints = True
+            else:
+                if insn.cls in ("vector_gather", "vector_scatter"):
+                    widest = max(widest, len(set(e.lines)))
+                if no_read_form(insn):
+                    written_unread.update(e.lines)
+                if (insn.is_load or insn.folded_load) and insn.cls not in NOT_HELD_FOR_A_LINE:
+                    read.update(e.lines)
+
+    def start_level(la):
+        """Where the line is when the run starts, as the memory model has it (what fits, not what was declared)."""
+        if not tracking:
+            return mem._level_rule(la)
+        if mem.l1.lookup(la, touch=False) is not None:
+            return "l1"
+        return "l2" if mem.l2.lookup(la, touch=False) is not None else mem.sc["cold_level"]
+    levels = {la: start_level(la) for la in read - called}
+    fetched = [la for la in levels if levels[la] != "l1"]
+    if not fetched:
+        return None
+    l2_hit, fill = profile.get("latency.l2_hit"), profile.get("latency.memory")
+    slots = max(mem.max_outstanding, widest)
+    from_memory = [la for la in fetched if levels[la] == "memory" and not (tracking and la in written_unread)]
+    software = tracking and hints
+    hardware = tracking and bool(mem.hwp)
+    counted_apart = hardware and mem.hw_slots is not None
+    window = mem.window if software or (hardware and not counted_apart) else 0
+    prefetcher = mem.hw_limit if counted_apart else 0
+    most = slots + window + prefetcher
+    alone = len(from_memory) if not (software or hardware) else 0     # lines only a demand miss can fetch
+    fills = _ceil_div(alone * fill + (len(fetched) - alone) * min(l2_hit, fill), slots)
+    fly = _ceil_div(len(from_memory), most) * fill
+    assume("memory concurrency bound, first-level fills: %d lines that reads wait for start outside the first-level cache; each holds one of "
+           "%d fill slots for at least the second-level latency%s" % (
+               len(fetched), slots, " (%d lines that only a demand miss can fetch: the memory latency)" % alone if alone else ""))
+    if from_memory:
+        parts = ["%d fill slots" % slots] + (["the read window of %d" % window] if window else []) + (
+            ["%d lines of the hardware prefetcher, which the memory-service sub-model counts apart" % prefetcher] if prefetcher else [])
+        assume("memory concurrency bound, lines from memory: %d lines start in memory and each is the memory latency on its way; the model "
+               "holds at most %d lines on their way at once (%s), so they need ceil(%d / %d) x %d cycles" % (
+                   len(from_memory), most, " + ".join(parts), len(from_memory), most, fill))
+    skipped = [text for n, text in ((len(read & called), "%d lines a costed call touches"),
+                                    (len([la for la in fetched if tracking and la in written_unread and levels[la] == "memory"]),
+                                     "%d lines a no-read store wrote (from-memory count only)")) if n for text in [text % n]]
+    if skipped:
+        assume("memory concurrency bound: not counted, because the model fetches them outside these limits or not at all: %s" % "; ".join(skipped))
+    return {"cycles": max(fills, fly), "lines_fetched": len(fetched), "lines_from_memory": len(from_memory),
+            "first_level_fill_slots": slots, "most_lines_on_their_way": most,
+            "on_their_way": {"fill_slots": slots, "read_window": window, "hardware_prefetcher": prefetcher},
+            "first_level_fill_cycles": fills, "from_memory_cycles": fly,
+            "lines_only_a_demand_miss_fetches": alone}
 
 
 # --- loop bounds -------------------------------------------------------------------------

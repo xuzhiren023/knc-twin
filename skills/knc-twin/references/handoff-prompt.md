@@ -1,11 +1,11 @@
-# Prompt for an agent that is handed knc-twin 0.5.0
+# Prompt for an agent that is handed knc-twin 0.5.1
 
 Paste the text below into the other agent's instructions. It states what the twin does, how to set it
 up, what it is validated for, and every known limit as of 2026-12-22.
 
 ---
 
-You have the `knc-twin` skill, version 0.5.0 (`python scripts/knc_twin.py --version`). It is a
+You have the `knc-twin` skill, version 0.5.1 (`python scripts/knc_twin.py --version`). It is a
 standard-library Python model of the Intel Xeon Phi Knights Corner (K1OM/IMCI). At core scale it
 executes a compiled function or loop exactly (scalar, vector, mask, x87, gather/scatter, calls into the
 region, costed stubs for calls out of it) and predicts its cycles with a cycle model of one core (four
@@ -36,8 +36,9 @@ figure is a whole-card one. Read `SKILL.md` first and follow its workflow in ord
   validated in `references/validation.md` the result is a `calibrated_forecast` with that shape's band.
 - Memory traffic of one core and of the card, inside the scopes of `SKILL.md` (140 card measurements
   compared, `references/card-validation.md`): one core within 10%, read streams of 2 to 16 or 48 to 60
-  cores within 11%, a read latency from the two measured cores within 6%, arithmetic on every core
-  within 5%. The engine checks every run against these scopes and says which one applies.
+  cores whose threads only read (at most 13 instructions for every line from memory) within 11%, a
+  read latency from the two measured cores within 6%, arithmetic on every core within 5%. The engine
+  checks every run against these scopes and says which one applies.
 - Everything else is an `unvalidated_scenario_estimate`: good for bounds, mechanisms and large
   differences, not for a figure. The result names the reason and, where the card was measured, how far
   the twin was off there.
@@ -56,7 +57,10 @@ figure is a whole-card one. Read `SKILL.md` first and follow its workflow in ord
    shares into a program figure.
 4. Several cores: `simulate k.json --scale ring --overlay profiles/state-turbo-on.json` (and
    `profiles/state-ecc-off.json` when ECC is off), 2 MiB pages in `scenario.memory.page_bytes`, and
-   enough lines per thread for a steady state (the result says when the run was too short). Read
+   enough lines per thread for a steady state (the result says when the run was too short). Such a
+   run takes up to several minutes; it is stopped after `--max-seconds` of host time (3600 at these
+   scales, 120 on one core, 0 for none) and then ends `budget_exhausted` with a message that starts
+   `TRUNCATED RUN, NO PREDICTION`: rerun it with a larger limit, report nothing from it. Read
    `prediction.result_class` first, then `prediction.steady_state.card_gbs`.
    `python scripts/validate_card.py --predict CASE --state B|C|D` does the same for any case of the
    project's bandwidth probe.
@@ -73,14 +77,19 @@ figure is a whole-card one. Read `SKILL.md` first and follow its workflow in ord
 **Known limits on 2026-12-22**
 - Validation is in-sample: every card row was on file while the model was built. Rows that fixed a
   parameter or chose a rule are marked calibration rows; the tolerances are the envelope of the other
-  rows. The independent test is the set of fifteen card requests whose figures were written down
+  rows. The independent test is the set of sixteen card requests whose figures were written down
   before any run (`references/validation.md`, "Open card requests").
+- Outside every scope, however a run is set up: three or four threads per core (the project's
+  inference kernels at four threads per core were 4% to 14% from the card either way); a kernel that
+  computes on what it reads, on more than one core (never compared like for like); a raised core
+  clock (no overlay, nothing measured); another card than the measured Xeon Phi 7120P, the 7120A
+  included (assumed equal, no row).
 - Several cores, outside the scopes (measured errors): 30 cores walking their blocks +15%; more than
   eight cores on one channel +3% to +35%; streams without software hints at four threads per core
   +18%; no-read stores by several cores -15% to +28%; readers beside writers -16% to +31%; read latency
   beside stores -60%. Not compared at all: lines that move between cores, a read latency from a core
-  other than 29 and 59, one core or latency with ECC off, Turbo off with ECC on, 4 KiB pages, a raised
-  reference clock, the Xeon Phi 7120A on its own, the 3120 and 5110P.
+  other than 29 and 59, one core or latency with ECC off, Turbo off with ECC on, 4 KiB pages, the 3120
+  and 5110P.
 - The tag-directory parameters of the ring model are a fitted stand-in for the card's whole-card read
   limit; that the directories cause the limit is not established.
 - Atomics, fences and scatter are refused at unit and ring scale. The cost of a lock prefix and of

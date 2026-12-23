@@ -93,8 +93,62 @@ def _prepare_out(args, cmd, name):
     return out
 
 
-def _deadline(args):
-    return time.time() + args.max_seconds if getattr(args, "max_seconds", None) else None
+# Python wall time a run gets when --max-seconds is not given. A one-core run is seconds long. A run on several
+# cores inside its validated scope (a steady-state window of 100,000 core cycles on eight detailed cores) is
+# minutes long: 0.5.0 gave it the one-core 120 s, which cut every such run short.
+MAX_SECONDS = {"one_core": 120.0, "several_cores": 3600.0}
+
+# which limit ended a run -> (what it limits, what sets it)
+BUDGETS = {
+    "seconds": ("Python wall time", "--max-seconds"),
+    "cycles": ("simulated core cycles", "--max-cycles"),
+    "steps": ("instructions one thread executes", "--max-steps"),
+    "events": ("events of the ring and memory model", "scenario.multicore.max_events"),
+    "pending": ("requests waiting in the ring and memory model", "scenario.multicore.max_pending"),
+    "states": ("placements the scheduler tries", "--max-states"),
+}
+
+
+def max_seconds(args, scale=None):
+    """The wall-time budget of a run in seconds (0: none); None for a command without one.
+    scale: the scale of the run when it is not the command's --scale (a batch candidate)."""
+    if not hasattr(args, "max_seconds"):
+        return None
+    if args.max_seconds is not None:
+        return args.max_seconds
+    scale = scale or getattr(args, "scale", None)
+    return MAX_SECONDS["several_cores" if scale in ("unit", "ring") else "one_core"]
+
+
+def _deadline(args, scale=None):
+    seconds = max_seconds(args, scale)
+    return time.time() + seconds if seconds else None
+
+
+def _budgets(args, scale=None):
+    """The limits a run was given (result["budgets"])."""
+    return {"max_seconds": {"value": max_seconds(args, scale), "given": getattr(args, "max_seconds", None) is not None},
+            "max_cycles": getattr(args, "max_cycles", None), "max_steps": getattr(args, "max_steps", None)}
+
+
+def _truncated(err, args, scale=None):
+    """What ended a run early, how far it got and how to run it to the end (result["truncated"])."""
+    limits, set_by = BUDGETS.get(err.budget, ("a budget of the run", "the budget options of the command"))
+    cut = {"budget": err.budget, "limits": limits, "set_by": set_by, "limit": None, "reached": dict(err.partial)}
+    if err.budget == "seconds":
+        cut["limit"] = max_seconds(args, scale)
+        cut["given"] = getattr(args, "max_seconds", None) is not None
+        origin = "as given" if cut["given"] else "the default %s" % ("with --scale unit|ring" if scale in ("unit", "ring") else "for one core")
+        cut["to_finish"] = ("it was stopped after %g s of Python time (--max-seconds, %s); rerun with a larger --max-seconds, "
+                            "or with --max-seconds 0 for no limit" % (cut["limit"], origin))
+    elif err.budget in ("cycles", "steps", "states"):
+        cut["limit"] = getattr(args, {"cycles": "max_cycles", "steps": "max_steps", "states": "max_states"}[err.budget], None)
+        cut["to_finish"] = "it reached its limit of %s; rerun with a larger %s" % (limits, set_by)
+    elif err.budget in ("events", "pending"):
+        cut["to_finish"] = "it reached its limit of %s; raise %s in the kernel" % (limits, set_by)
+    else:
+        cut["to_finish"] = "it reached %s; raise it with %s" % (limits, set_by)
+    return cut
 
 
 def _host_execution(args, work):
@@ -122,6 +176,12 @@ def _finish(r, out, args, extra_print=None):
     return STATUS_EXIT_CODES.get(r["status"], 1)
 
 
+def _say_truncated(target, err, args, scale=None):
+    """Mark a result, or the row of one candidate, as a run that a limit ended: the message says so first."""
+    target["truncated"] = _truncated(err, args, scale)
+    target["message"] = "TRUNCATED RUN, NO PREDICTION: %s; %s." % (err.message, target["truncated"]["to_finish"])
+
+
 def _fail(r, out, args, err):
     r["status"] = err.status
     r["message"] = err.message
@@ -129,6 +189,7 @@ def _fail(r, out, args, err):
     r["error_details"] = json.dumps(err.details, sort_keys=True) if err.details else None
     if isinstance(err, BudgetExhausted):
         r["partial"] = dict(err.partial, note="partial execution; NOT a completed result")
+        _say_truncated(r, err, args, r.get("scale"))
     if isinstance(err, Unsupported):
         r["unsupported"].append(err.message)
     return _finish(r, out, args)
@@ -466,6 +527,7 @@ def cmd_simulate(args):
     command = "sample-loop" if getattr(args, "sample_loop", False) else "simulate"
     out = _prepare_out(args, command, os.path.basename(args.kernel))
     r = base_result("timing_prediction", "ok", command, out_dir=out, scale=args.scale)
+    r["budgets"] = _budgets(args)
     prof = None
     try:
         if args.scale not in ("instruction", "region", "core", "unit", "ring"):
@@ -841,7 +903,7 @@ def _batch_candidate(task, identity_only=False):
                 raise Unsupported("unit/ring batch needs all placed contexts and functional traces")
             traces = _traces_for(kernel, cargs, sub)
             pred, assumptions, elapsed, issue_log = multicore.simulate(
-                kernel, selected, traces, scale, args.max_cycles, _deadline(args), False)
+                kernel, selected, traces, scale, args.max_cycles, _deadline(args, scale), False)
             stats = {}
             for tile in pred["cores"]:
                 for key, value in tile["memory"]["stats"].items():
@@ -880,6 +942,8 @@ def _batch_candidate(task, identity_only=False):
             return None
         row["status"] = e.status
         row["message"] = e.message
+        if isinstance(e, BudgetExhausted):
+            _say_truncated(row, e, args, scale)
         row["uncertain"] = True
     if identity_only:
         return None
@@ -1054,7 +1118,10 @@ def _rollup_side(task):
                         cycles_per_unit_band=pred["predicted_cycles_per_unit_band"])
         return side, sub["assumptions"], dict(prof.used), common
     except TwinError as e:
-        return {"status": e.status, "kernel": name, "message": e.message}, [], dict(prof.used), common
+        side = {"status": e.status, "kernel": name, "message": e.message}
+        if isinstance(e, BudgetExhausted):
+            _say_truncated(side, e, args, "core")
+        return side, [], dict(prof.used), common
 
 
 def cmd_rollup(args):
@@ -1202,7 +1269,10 @@ def build_parser():
         if budgets:
             sp.add_argument("--max-steps", type=int, default=None, help="functional step budget (default kernel.max_steps or 200000)")
             sp.add_argument("--max-cycles", type=int, default=20000000, help="simulated cycle budget")
-            sp.add_argument("--max-seconds", type=float, default=120.0, help="python wall-time budget")
+            sp.add_argument("--max-seconds", type=float, default=None,
+                            help="Python wall-time budget in seconds: %g by default, %g with --scale unit|ring (a run on several cores is "
+                                 "minutes long); 0 for no limit. A run that reaches it ends budget_exhausted, with no prediction" % (
+                                     MAX_SECONDS["one_core"], MAX_SECONDS["several_cores"]))
 
     def host(sp):
         sp.add_argument("--jobs", default=None, help="processes for the independent simulations of this command: a number, 'auto' (the host's "

@@ -25,6 +25,8 @@
     "message": {"type": "string"},
     "error_details": {"type": ["string", "null"]},
     "partial": {"type": "object", "description": "present only for budget_exhausted; never a result"},
+    "truncated": {"type": "object", "description": "present only for a run that a budget ended (status budget_exhausted): which limit (budget, limits, set_by, limit), how far the run got (reached) and how to run it to the end (to_finish); never a result"},
+    "budgets": {"type": "object", "description": "the limits the run was given: max_seconds {value, given} (0: none), max_cycles, max_steps"},
     "artifacts": {"type": "object", "properties": {"output_dir": {}, "result_json": {}, "summary_md": {}}},
     "python_execution_seconds": {"type": ["number", "null"], "description": "host wall time; unrelated to predicted KNC cycles"},
     "host_execution": {"type": "object", "description": "batch, rollup and selftest only: how many host processes computed the independent simulations (processes, tasks, tasks_in_workers, host_processors, from); no result depends on it"},

@@ -6,7 +6,7 @@ description: Run supported KNC/IMCI simulations from one core to the whole Xeon 
 
 # knc-twin
 
-Engine version: 0.5.0.
+Engine version: 0.5.1.
 
 **Multi-core (`--scale unit|ring`)** simulates up to eight cores in detail on the 7120's ring,
 64 tag directories and 16 GDDR5 channels. At `unit` only those cores run; at `ring` every other
@@ -19,7 +19,7 @@ stated tolerance only inside these scopes, all with 2 MiB pages:
 | scope | conditions | tolerance | rows; median and largest error |
 |---|---|---|---|
 | one core | one or two threads that read or store whole lines in address order, any hints; Turbo on, ECC on | 10% | 11; 2.5%, 9.3% |
-| reads by several cores | read streams with software hints, 2 to 16 or 48 to 60 cores, one or two threads per core, at most eight cores on a channel; Turbo on with ECC on, or Turbo off with ECC off; 60 cores with Turbo on and ECC off | 11% | 46; 3.7%, 9.3% |
+| reads by several cores | threads that only read: streams with software hints and at most 13 instructions for every line from memory (the compared loops have 5.8 to 12.2); 2 to 16 or 48 to 60 cores, one or two threads per core, at most eight cores on a channel; Turbo on with ECC on, or Turbo off with ECC off; 60 cores with Turbo on and ECC off | 11% | 46; 3.7%, 9.3% |
 | read latency | a dependent load from memory on core 29 or 59 (the two measured cores), card idle or beside a read load of the scope above; Turbo on, ECC on | 6% | 18; 1.6%, 5.9% |
 | arithmetic on every core | no memory traffic: the core model's figure times the core count | 5% | 1; 2.0% |
 
@@ -29,16 +29,32 @@ several, the shortest among the compared runs. A shorter run still shows its sta
 read 31% low with a window of 7,300 cycles) and is an estimate.
 
 Everything else at these scales is an `unvalidated_scenario_estimate`, and the result names the
-reason. Where the card was measured the twin was: +15% on 30 cores walking their blocks (17 to 47
-cores); +3% to +35% with more than eight cores on one channel; +18% on streams without hints with
-four threads per core; -15% to +28% on no-read stores by several cores; -16% to +31% with readers
-beside writers; -60% on the read latency beside stores. Not compared at all: lines that move
-between cores, a read latency from a core other than 29 and 59, one core or latency with ECC off,
-Turbo off with ECC on, a raised clock, 4 KiB pages, the 7120A, 3120 and 5110P.
+reason. Four cases are outside every scope however the run is set up:
+
+- **Three or four threads per core.** The scopes end at two. On file with four: +18% and +5% on
+  the two memory rows of the power demo (no hints). Reported by the project and not rows of the
+  record: its inference kernels on 59 cores with four threads each were 4% to 14% from the card,
+  one-row tiles slower in the twin and wider tiles faster (S18-033).
+- **A kernel that computes on what it reads, on more than one core.** The read scope was compared
+  with threads that only read, so it ends at 13 instructions for every line from memory
+  (`result_class.observed.instructions_per_line`). Decode kernels with 16 to 17 were 17% and 25%
+  to 32% below, and 2% to 8% above, card rates reported for later builds: not like for like,
+  so neither misses nor agreement.
+- **A raised core clock.** The profiles describe the card at 1.238 GHz and, with Turbo, at
+  1.333 GHz. Nothing was measured at a raised reference clock and no overlay exists for one.
+- **Another card.** Every measurement is from one Xeon Phi 7120P. A result class describes that
+  card: applied to a 7120A (the same part with a fan) a forecast is an estimate until rows from
+  that card agree. The 3120 and 5110P profiles are transfers and always give estimates.
+
+Where the card was measured outside the scopes the twin was: +15% on 30 cores walking their
+blocks (17 to 47 cores); +3% to +35% with more than eight cores on one channel; -15% to +28% on
+no-read stores by several cores; -16% to +31% with readers beside writers; -60% on the read
+latency beside stores. Not compared at all: lines that move between cores, a read latency from a
+core other than 29 and 59, one core or latency with ECC off, Turbo off with ECC on, 4 KiB pages.
 
 The comparison is in-sample: every row was on file while the model was built, and the tolerances
 are the envelope of the rows that agree, not a guarantee for a new case. The independent test is
-the fifteen card requests whose figures were written down before any run
+the sixteen card requests whose figures were written down before any run
 (`references/validation.md`, "Open card requests"). The unsolved effects are listed in
 `references/multicore-design.md`.
 
@@ -69,6 +85,11 @@ relative to that file; the current directory does not matter.
   simulated instructions per second it covers functions and loops (millions of instructions),
   not a forecast run. Accuracy questions about a whole application (for example a WRF physics
   option) are outside it. Final speed numbers come from the card.
+- **Clock and card**: every measurement is from one Xeon Phi 7120P, and the twin simulates that
+  card at its stock clocks: 1.238 GHz with Turbo off and ECC on by default, Turbo on (1.333 GHz)
+  and ECC off through the state overlays (Profiles, below). An overclocked card (a raised
+  reference clock) has no profile and no measurement at any scale: a figure for one, or for
+  another card, is an estimate at best.
 - **How far to trust it**: read `references/validation.md` first. It states the held-out error
   on compiled code, the decision bar (median error at most 10%, right winner in at least 90% of
   pairs measured more than 5% apart, at least 50 compiled loops) and whether the bar is met, and
@@ -121,7 +142,8 @@ relative to that file; the current directory does not matter.
      `--overlay profiles/state-turbo-on.json` and/or `profiles/state-ecc-off.json`, and use
      2 MiB pages (`scenario.memory.page_bytes`). Compare `prediction.steady_state.card_gbs` with a
      measured bandwidth, not the completion envelope. Read `prediction.result_class` before the
-     number (scopes at the top); `references/multicore-design.md` and `input-format.md`.
+     number (scopes at the top); `references/multicore-design.md` and `input-format.md`. A run
+     takes from seconds to several minutes of host time; the longest compared run took 17.
    - `python scripts/validate_card.py --predict CASE... --state B|C|D [--cores N --siblings T]`
      the twin's figure and class for any case of the project's bandwidth probe (block and class
      walks, stores, mixed teams, a pointer chase beside a load); `--out DIR` reruns the 140
@@ -155,6 +177,14 @@ relative to that file; the current directory does not matter.
    - `import-native <measurement.json>` validate and turn a native measurement into a profile overlay
    - `selftest` the bundled unit tests (model tests, not hardware validation)
 
+   **Budgets.** A run is stopped when it reaches `--max-seconds` of Python time (120 by default,
+   3600 with `--scale unit|ring`; 0 for no limit), `--max-cycles` simulated core cycles
+   (20,000,000) or `--max-steps` instructions of one thread. It then ends with status
+   `budget_exhausted` and exit code 5, its message starts with `TRUNCATED RUN, NO PREDICTION`,
+   and `truncated` in `result.json` and `summary.md` names the limit, how far the run got and
+   how to run it to the end. Nothing in such a result is a figure of the model: rerun it with a
+   larger limit.
+
    **Use the host's cores.** Independent simulations run side by side in worker processes:
    `batch`, `rollup`, `selftest`, `scripts/validate_card.py` and `scripts/validate_heldout.py`
    take `--jobs N|auto|max` (or the environment variable `KNC_TWIN_JOBS`). The default `auto`
@@ -166,7 +196,7 @@ relative to that file; the current directory does not matter.
    `limiting_constraints`, `calibration_status` and `result_class` fields of `result.json` into
    your report, and the `parameters_used` entries whose status is `assumed` or `derived`.
    A `missing_parameter`, `unsupported`, `needs_parameters`, `invalid_input` or
-   `budget_exhausted` status is the answer; a `partial` block is never a result.
+   `budget_exhausted` status is the answer; a `partial` or `truncated` block is never a result.
 5. **Classify every number.** Each result carries a `result_class`: `conditional_bound`
    (bounds; valid under the listed model assumptions), `unvalidated_scenario_estimate`
    (simulate without a validated shape; anything with stub calls; every analytical pair/card

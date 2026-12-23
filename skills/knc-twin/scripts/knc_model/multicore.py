@@ -253,7 +253,7 @@ class Fabric(object):
 
     def schedule(self, at, callback, *args):
         if len(self.events) >= self.max_pending:
-            raise BudgetExhausted("fabric pending-event budget exhausted", partial=self.partial())
+            raise BudgetExhausted("fabric pending-event budget exhausted", partial=self.partial(), budget="pending")
         self.seq += 1
         heapq.heappush(self.events, (max(at, self.now), self.seq, callback, args))
 
@@ -264,13 +264,13 @@ class Fabric(object):
         while self.events and self.events[0][0] <= until:
             at, _, callback, args = heapq.heappop(self.events)
             if self.max_cycles is not None and at > self.max_cycles:
-                raise BudgetExhausted("fabric cycle budget exhausted", partial=self.partial())
+                raise BudgetExhausted("fabric cycle budget exhausted", partial=self.partial(), budget="cycles")
             self.now = at
             self.event_count += 1
             if self.event_count > self.max_events:
-                raise BudgetExhausted("fabric event budget exhausted", partial=self.partial())
+                raise BudgetExhausted("fabric event budget exhausted", partial=self.partial(), budget="events")
             if self.deadline is not None and self.event_count % 1024 == 0 and time.time() > self.deadline:
-                raise BudgetExhausted("fabric wall-time budget exhausted", partial=self.partial())
+                raise BudgetExhausted("fabric wall-time budget exhausted", partial=self.partial(), budget="seconds")
             callback(*args)
         self.now = until
 
@@ -341,7 +341,7 @@ class Fabric(object):
                          directory=td, channel=ch, memory_transactions=0, background=background)
         self.outstanding[core] += 1
         if self.outstanding[core] > self.max_pending:
-            raise BudgetExhausted("outstanding-request budget exhausted", partial=self.partial())
+            raise BudgetExhausted("outstanding-request budget exhausted", partial=self.partial(), budget="pending")
         self._route(tx, self.placement[core], self.td_positions[td], "address", lambda: self._at_td(tx))
         if not background and core in self.mirrors and not self.background_stopped and self.mirrors[core]:
             # how far ahead of its oldest unfinished request each thread of the detailed core works: a
@@ -1162,9 +1162,9 @@ def simulate(kernel, profile, traces, scale, max_cycles, deadline, record_issue=
     live = list(tiles)
     while live:
         if max_cycles is not None and cycle > max_cycles:
-            raise BudgetExhausted("multicore cycle budget exhausted", partial=fabric.partial())
+            raise BudgetExhausted("multicore cycle budget exhausted", partial=fabric.partial(), budget="cycles")
         if deadline is not None and cycle % 1024 == 0 and time.time() > deadline:
-            raise BudgetExhausted("multicore wall-time budget exhausted", partial=fabric.partial())
+            raise BudgetExhausted("multicore wall-time budget exhausted", partial=fabric.partial(), budget="seconds")
         fabric.advance(cycle)
         for tile in live:
             tile.cycle = cycle
@@ -1326,6 +1326,15 @@ def scope_failures(requires, observed, states=None):
                    "of the card delivers less than its capacity)" % (crowd, most))
     if requires.get("software_hints") and not observed["software_hints"]:
         out.append("no software prefetch hints: on more than one core the card was compared with hinted streams only")
+    most = requires.get("max_instructions_per_line")
+    if most is not None:
+        work = observed.get("instructions_per_line")
+        if work is None:
+            out.append("the run does not state its instructions per line from memory: the runs compared with the card had at most %g" % most)
+        elif work > most:
+            out.append("%.1f instructions for every line from memory: the card was compared with threads that do nothing but read "
+                       "(the bandwidth probe's loop, at most %g instructions a line); a kernel that computes on what it reads "
+                       "has not been compared on more than one core" % (work, most))
     least = requires.get("min_steady_cycles")
     if least is not None:
         window = observed.get("steady_cycles")
@@ -1391,7 +1400,11 @@ def result_class(profile, fabric, tiles, sc, enabled, mirrors, memory=None, stea
     threads = max([sum(1 for c in t.ctx if any(ev.lines for ev in c.events)) for t in tiles] or [0])
     active = len(fabric.memory_lines_by_core)
     busiest = max([sum(c) for c in fabric.channel_lines] or [0])
+    # the work the detailed cores do for a line: instructions issued over lines that came from (or went to) memory
+    issued = sum(c.issued for t in tiles for c in t.ctx)
+    own_lines = sum(fabric.memory_lines_by_core.get(t.core, 0) for t in tiles)
     observed = dict(active_cores=active, threads_per_core=threads,
+                    instructions_per_line=round(issued / float(own_lines), 2) if own_lines else None,
                     cores_per_channel=round(active * busiest / float(reads + writes), 2) if reads + writes else 0.0,
                     software_hints=any(ev.insn.cls in ("prefetch_l1", "prefetch_l2") for t in tiles for c in t.ctx for ev in c.events),
                     memory_reads=reads, memory_writes=writes, lines_from_another_core=remote,

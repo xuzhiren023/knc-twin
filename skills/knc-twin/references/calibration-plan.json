@@ -435,6 +435,16 @@
       "variants": "LEAD-REQUEST.md request 15: stores and independent loads in random order and stores in address order over 256 KiB and 16 MiB, and over 64 and 16 lines that are 32 KiB apart on 2 MiB and 4 KiB pages; the twin's figure for every row under both answers",
       "why": "the only memory-sized store rows on file run in address order behind the hardware prefetcher; a scatter pass recorded against 0.4.0 (S15-52) was five times slower in the twin than on the card, mostly through lines that collide in one cache set",
       "body": []
+    },
+    {
+      "id": "card-16-kernel-that-computes",
+      "status": "card-request",
+      "role": "three whole-card rows of a kernel that computes on what it reads; they decide where the read scope ends",
+      "parameters": [],
+      "settles": "three decode kernels of the project like for like: the build the twin's input came from, the tile function alone on cold weights, 60 cores with two threads each, the rate over the steady part of the run",
+      "variants": "LEAD-REQUEST.md request 16: Q4_0 single tile, Q4_0 dual tile and Q5_K wide single tile; the twin's figure for each (102.8, 161.9 and 78.7 GB/s) is on file from the recheck of 0.5.0, before any like-for-like run",
+      "why": "the read scope was compared with loops that only read (5.8 to 12.2 instructions for every line from memory) and ends at 13; the three kernels have 16.6 to 17.2 and stood -17%, -25% to -32% and +2% to +8% from card rates of later builds, which decides nothing",
+      "body": []
     }
   ],
   "open_misses": [
