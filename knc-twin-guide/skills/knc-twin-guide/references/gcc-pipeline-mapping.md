@@ -1,6 +1,6 @@
 # Relation to GCC's pipeline description (`gcc/config/i386/knc.md`)
 
-*Copied from knc-twin 0.5.2 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.3 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
 GCC schedules with a DFA built from `define_cpu_unit` / `define_insn_reservation`
 (gccint, *Processor pipeline description*). gcc_knc's `knc.md` models one KNC *thread's* issue

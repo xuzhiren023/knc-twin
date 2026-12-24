@@ -116,7 +116,7 @@ python skills/knc-twin/scripts/knc_twin.py simulate skills/knc-twin/fixtures/sax
 python skills/knc-twin/scripts/knc_twin.py selftest
 ```
 
-`selftest` runs the bundled tests: 474 of them, two to three minutes on six processors.
+`selftest` runs the bundled tests: 475 of them, two to three minutes on six processors.
 
 ## What it touches
 
@@ -137,7 +137,7 @@ a stale copy or a rule of such a directory that the folder breaks.
 
 ## Status
 
-Version 0.5.2. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:
+Version 0.5.3. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:
 lines that move between cores, 4 KiB pages, a raised clock, and the 7120A, 3120 and 5110P cards.
 The open measurements are named in `references/validation.md`, and
 [CHANGELOG.md](skills/knc-twin/CHANGELOG.md) lists every change. The documents cite

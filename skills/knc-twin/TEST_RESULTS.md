@@ -1,4 +1,4 @@
-# Test results, knc-twin 0.5.2
+# Test results, knc-twin 0.5.3
 
 Status on 2026-12-23 (host: Windows 11, Python 3.12, 48 logical processors). These are model tests
 and checks against independent oracles. They are not validation against hardware: that is
@@ -6,18 +6,19 @@ and checks against independent oracles. They are not validation against hardware
 
 ## Runs on the final engine (2026-12-23)
 
-- `python scripts/knc_twin.py selftest`: 474 tests, 0 failures, 0 errors, 2 skipped.
+- `python scripts/knc_twin.py selftest`: 475 tests, 0 failures, 0 errors, 2 skipped.
   Per module: test_asm 4, test_bounds 11, test_catalog_calibration 8, test_cli 19, test_extended 23,
-  test_fp 13, test_functional 15, test_multicore_cli 8, test_multicore_protocol 8,
+  test_fp 13, test_functional 15, test_multicore_cli 8, test_multicore_protocol 9,
   test_multicore_usability 3, test_native_emit 10, test_native_segments 2, test_sampling_loop 5,
   test_sampling_phases 3, test_scheduling_explorer 10, test_timing 22, test_v03 49,
   test_v051_fixes 31, test_v052_security 13, test_v05_card 52, test_v05_fixes 63,
   test_v05_jobs 24, test_v05_multicore 48, test_wrf_coverage 9, test_wrf_forms 15, test_wrf_imports 3, test_x87_rounding 3.
-- `scripts/validate_heldout.py --cases tests/heldout_native --record` with the characterization
-  catalog, run again: of 10,188 recorded values none that comes from the model differs from 0.5.1
+- One core, run on 0.5.2 and not repeated for 0.5.3, which leaves that code as it was:
+  `scripts/validate_heldout.py --cases tests/heldout_native --record` with the characterization catalog: of 10,188 recorded values none that comes from the model differs from 0.5.1
   (what differs is the engine version, the time and length of the run and its options).
-- `scripts/validate_card.py --out DIR`, run again, with `--mode check` for the six check rows: every
-  twin figure equals 0.5.1 to the last digit; 76 rows inside a scope, 28 calibration rows, 36 outside.
+- `scripts/validate_card.py --out DIR`, run again on 0.5.3, with `--mode check` for the six check rows (24 minutes on eight
+  processes): each of the 140 rows equals 0.5.2 to the last digit; 76 inside a scope, 28 calibration rows,
+  36 outside. Three check rows move (K42 in `CHANGELOG.md`).
 - After the swizzle order was corrected (K41) the fourteen swizzle rows of the catalog were replayed:
   the same cycles. No several-core row has a swizzle.
 - The two skips, each with the reason it prints:
@@ -25,10 +26,15 @@ and checks against independent oracles. They are not validation against hardware
     generated program for the mnemonics a K1OM assembler refuses and then skips its build and lint,
     because no K1OM compiler sits where it looks (beside the skill, inside the project). The two
     steps were done by hand at 0.5.0 with the project's compiler (GCC-KNC 16.2.0-5) and its
-    instruction lint: the generated program builds and the lint passes. 0.5.1 and 0.5.2 leave
+    instruction lint: the generated program builds and the lint passes. 0.5.1 to 0.5.3 leave
     the generated program as it was.
   - `test_native_emit.NativeEmit.test_phiweather_kernel_has_no_empty_memory_operands` needs a
     PhiWeather kernel that is not part of the skill.
+
+## Red before green (0.5.3)
+
+`test_multicore_protocol` has one new test, five staggered reads of one line (K42). On the engine of 0.5.2 two of
+the five never finish.
 
 ## Red before green (0.5.2)
 

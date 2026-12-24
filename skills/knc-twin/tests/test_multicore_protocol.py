@@ -217,6 +217,20 @@ class TestMulticoreProtocol(unittest.TestCase):
         self.assertEqual(fabric.lines[0][0]["owner"], 2)
         self.assertEqual(fabric.lines[0][0]["sharers"], {2})
 
+    def test_staggered_reads_of_one_line_all_complete(self):
+        """K42: a read must not join a queued read that nobody serves yet (each then waits for the other)."""
+        from knc_model.multicore import Fabric
+        stops = {0: 1, 1: 11, 2: 19, 3: 29, 4: 37, 5: 47, 6: 55, 7: 70}
+        fabric = Fabric(helpers.profile(), stops)
+        handles = {}
+        for core, cycle in ((5, 235), (1, 530), (6, 545), (2, 600), (7, 650)):
+            fabric.advance(cycle)
+            handles[core] = fabric.request(core, 0, "read")
+        fabric.drain()
+        self.assertEqual([c for c, h in handles.items() if not h.done], [])
+        self.assertEqual(sum(fabric.outstanding.values()), 0)
+        self.assertEqual(fabric.lines[0][0]["sharers"], set(handles))
+
     def test_rfo_no_read_and_dirty_eviction_accounting(self):
         from knc_model.multicore import Fabric, TileMemory
         fabric = Fabric(helpers.profile(), {0: 0, 1: 15})

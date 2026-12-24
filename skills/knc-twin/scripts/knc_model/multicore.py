@@ -517,8 +517,10 @@ class Fabric(object):
         if not state["busy"]:
             self._serve_line(state)
         elif (i["operation"] == "read" and not state["pending"][0].done
+              and state["pending"][0] in state["active"]
               and all(q.info["operation"] == "read" for q in state["pending"])):
-            # Compatible reads join the outstanding fill. Conflicting writes
+            # Compatible reads join the outstanding fill, once it is being served: a read that joined one
+            # still in the queue would keep the line busy, and the two would wait for each other. Conflicting writes
             # keep FIFO order; no sharer or cache copy is installed early.
             primary = state["pending"][0]
             tx.waiting_for = [primary]

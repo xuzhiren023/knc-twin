@@ -3,6 +3,39 @@
 Every change to this working copy is recorded here, newest version first. Each engine fix names
 the test that failed before it and passes after it.
 
+## 0.5.3 (2026-12-23)
+
+Engine version 0.5.2 -> 0.5.3: one defect of the several-core engine is fixed, a hang. Found by the project on a
+whole-card run of an inference kernel.
+
+| id | what | test |
+|---|---|---|
+| K42 | A run on several cores could hang: it stopped at its cycle budget (`budget_exhausted`, `pending_events` 0). When several cores read one line at staggered times, a read could join a read that was still queued at the directory. That kept the line busy, so the queued read was never served and each waited for the other. A read now joins only a fill that is being served. | `tests/test_multicore_protocol.py`, `test_staggered_reads_of_one_line_all_complete` |
+
+**What moves.** The hang could also catch only prefetches, or only cores that repeat a detailed core's
+requests. Such a run completed, with part of its traffic missing. Repeat a run on several cores made with
+0.5.2 or earlier in which several cores read the same lines.
+
+### Changes that widen the error range
+
+Three of the six check rows, which simulate every core in detail, had met the hang. Their errors against the
+card, before and after the fix:
+
+| check row | what it runs | 0.5.2 | 0.5.3 | label |
+|---|---|---|---|---|
+| `B.rhalf@60` | 30 cores reading their own blocks | +11.2% | +14.3% | **WIDER**, by 3.1 points |
+| `B.conc4@32` | 32 cores reading 4 channels | +2.70% | +2.71% | **WIDER**, by less than 0.01 point |
+| `B.wblock@30` | 30 cores storing to their blocks | +24.0% | +24.0% | same error; the mean fill time and a line count move |
+
+The smaller error of `B.rhalf@60` in 0.5.2 came from the missing traffic. The new figure is 0.7 points from the
+supported mode (+15.0%); the old one was 3.8 points from it.
+
+### What does not change
+
+- None of the 140 several-core rows moves: every figure, error, scope and tolerance is that of 0.5.2.
+- The other three check rows do not move.
+- One-core results do not move: that code is unchanged.
+
 ## 0.5.2 (2026-12-23)
 
 Engine version 0.5.1 -> 0.5.2: a security release, with one fix of a wrong result (K41). The repository and its whole history were

@@ -134,7 +134,7 @@ the tolerances are the envelope of the rows that agree, not a guarantee for a ne
 
 ## 6. About the reference documents
 
-They are copies of the simulator's own documents at version 0.5.2. Files they name under
+They are copies of the simulator's own documents at version 0.5.3. Files they name under
 `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the
 project repository. `LEAD-REQUEST.md`, which they cite for measurements still to be made, is the
 GCC-KNC project's internal work list and is not published.

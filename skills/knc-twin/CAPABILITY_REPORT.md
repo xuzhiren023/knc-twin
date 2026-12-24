@@ -1,4 +1,4 @@
-# Capability and acceptance-gap report, knc-twin 0.5.2
+# Capability and acceptance-gap report, knc-twin 0.5.3
 
 Machine-readable: `python scripts/knc_twin.py capabilities --out <dir>` (`capabilities.json`);
 coverage of real compiler output: `AUDIT.md` / `AUDIT.json` (the 0.3 audit); hardware agreement,
@@ -6,7 +6,7 @@ the decision bar and the open misses: `references/validation.md`; several cores 
 row by row: `references/card-validation.md`; what to measure next: `knc_twin.py calibration-plan`;
 every change since 0.4.0: `CHANGELOG.md`.
 
-## 0. Where 0.5.2 stands
+## 0. Where 0.5.3 stands
 
 | scale | what runs | compared with the card | result |
 |---|---|---|---|
@@ -113,7 +113,7 @@ scatter loops are timed today; `latency.fence` is still unmeasured and a region 
 stops with `missing_parameter`. The audit was not run again: its inputs are build outputs of the
 repository.
 
-Native time displaced so far (engine 0.5.0 figures, the same at 0.5.1 and 0.5.2): the S12-31 microbench window (68 variants,
+Native time displaced so far (engine 0.5.0 figures, the same at 0.5.1 to 0.5.3): the S12-31 microbench window (68 variants,
 one card window) is reproduced to 2 to 4% and its two rankings fully; the S12-31 HPCG toy
 kernels to 2 to 11% (SpMV 2 to 4%, SymGS 8 to 11%) with every ranking right; the memory-bound
 104-cubed SpMV builds within 1.2% (they are calibration rows now); the S12-30 gate's small cases

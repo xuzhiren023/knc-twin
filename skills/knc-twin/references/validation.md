@@ -7,9 +7,9 @@ Everything predicted below is a model output; the measured columns are native TS
 nanoseconds or GB/s on the project's Xeon Phi 7120P. One-core rows were measured at 1.238 GHz
 (Turbo off) and are compared in core cycles.
 
-**Status (0.5.2, 2026-12-23).** Engine 0.5.2, profile hash e69b77c7... (the one-core profiles are those of
+**Status (0.5.3, 2026-12-23).** Engine 0.5.3, profile hash e69b77c7... (the one-core profiles are those of
 0.5.0): every one-core table below is the recording run of `validate_heldout.py --cases --record`, so each
-case's `prediction.json` holds these numbers. The several-core tables are the 140-row run of
+case's `prediction.json` holds these numbers. It was made with 0.5.2; 0.5.3 changes the several-core engine only. The several-core tables are the 140-row run of
 `validate_card.py`. What changed since 0.4.0 is listed under "Changes of recorded rows at 0.5.0", what the
 recheck of 0.5.0 on real kernels found under "0.5.1", and both in `CHANGELOG.md`.
 

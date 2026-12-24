@@ -1,6 +1,6 @@
 # Sources and the claims they support
 
-*Copied from knc-twin 0.5.2 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.3 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
 Ids match `profiles/knc-common.json` `sources` and the gcc_knc reference index
 (`docs/research/knc-references.md`). "Supports" lists the model rules or parameters taken from

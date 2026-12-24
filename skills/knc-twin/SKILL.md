@@ -6,7 +6,7 @@ description: Run supported KNC/IMCI simulations from one core to the whole Xeon 
 
 # knc-twin
 
-Engine version: 0.5.2.
+Engine version: 0.5.3.
 
 **Multi-core (`--scale unit|ring`)** simulates up to eight cores in detail on the 7120's ring,
 64 tag directories and 16 GDDR5 channels. At `unit` only those cores run; at `ring` every other

@@ -1,6 +1,6 @@
 # The multi-core model (`--scale unit|ring`)
 
-Engine 0.5.2. This file says what the unit and ring scales simulate, where each number comes
+Engine 0.5.3. This file says what the unit and ring scales simulate, where each number comes
 from, and how to read a result. What was compared with the card, row by row, is
 `references/card-validation.md`; the summary and the limits are in `references/validation.md`.
 
@@ -146,8 +146,7 @@ in detail is a mirror of one detailed core. A mirror
 Mirrors execute no instructions and add no work to the result: they are load. The approximation
 is that the cores of the card behave alike. `scripts/validate_card.py` checks it on six cases
 by simulating every core in detail as well (`--mode check`); the two ways differ by at most 0.7
-points on four of them, by 3.8 points on one (30 cores walking their blocks) and by 3.6 points on
-one (30 cores storing to their blocks).
+points on five of them and by 3.6 points on one (30 cores storing to their blocks).
 
 ## Card states
 
