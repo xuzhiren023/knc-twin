@@ -3,6 +3,44 @@
 Every change to this working copy is recorded here, newest version first. Each engine fix names
 the test that failed before it and passes after it.
 
+## 0.5.4 (2026-12-23)
+
+Engine version 0.5.3 -> 0.5.4: wrong values of conversions, memory operands that no instruction can have, and
+twelve instructions that were missing or timing only. Found by a user's bug list. "Card" is the project's probe
+S5-02 on a Xeon Phi 7120P; "manual" is Intel's instruction set reference (327364-001, "R27"). The tests are in
+`tests/test_v054_conversions.py`.
+
+| id | what | rests on | test class |
+|---|---|---|---|
+| K43 | Float to int gave the x86 value 0x80000000 for NaN and everything out of range. Now NaN gives 0, and a value out of range the nearest representable one (0 for negative input to the unsigned forms). | card; R27 pp.161-176 | `FloatToInt` |
+| K44 | `vcvtfxpntpd2dq`, `vcvtfxpntpd2udq` and `vcvtpd2ps` under a mask kept lanes 8 to 15. They are always zero; the mask covers lanes 0 to 7. The notes said "assumed"; it is documented. | card, but `vcvtfxpntpd2udq`: manual; R27 pp.162, 166, 181 | `UpperHalf` |
+| K45 | `vcvtfxpntdq2ps` and `vcvtfxpntudq2ps` rounded by immediate bits 1:0. They round by MXCSR.RC, or by the static mode of a register source. `prepare-native` wrote that mode where the assembler refuses it. | MXCSR: card; static mode: manual, pp.63, 157, 177 | `IntToFloatRounding` |
+| K46 | `{sint8}` on float32 arithmetic was read as a signed byte. On `vfmadd231ps` and `vmulps` the card reads byte / 255, and so does the twin now. Other float32 arithmetic with it is refused. The manual contradicts itself: Table 2.4 reserves the code, Table 3.3 lists it as signed. | card (S18-203, one Xeon Phi 7120A); not tested: write masks, other instructions, the 7120P | `MemoryForms` |
+| K47 | A broadcast that does not fit the element size (`{1to8}` on float32) was computed. Each instruction now has its own list of broadcasts, conversions and swizzles (`isa.FORMS`), and anything else is an error. | manual, Tables 2.4 to 2.13; the assembler gives the same lists | `MemoryForms` |
+| K48 | Immediate bits 6:4, the fraction bits of the fixed-point side, are computed; bit 7 (#UD) and bits 3:2 are refused. | manual, pp.157, 170, 584; bit 2: card | `BinaryPoint` |
+| K49 | New: `vpadcd`, `vpaddsetcd`, `vpsbbd`, `vpsbbrd`, `vpsubsetbd`, `vpsubrsetbd`, `vpaddsetsd`, `vaddsetsps`, `vrndfxpntpd`, `vpmadd233d`, `vfmadd233ps`. Their cost is assumed equal to the other vector arithmetic. | manual; cost not measured | `Carry`, `SetSign`, `ScaleAndBias`, `BinaryPoint` |
+| K50 | `vexp223ps` has a value: approximate, marked like that of `vrcp23ps`. | manual, pp.190-192 | `Exp2` |
+
+The search for the same faults elsewhere found these, fixed under K47 and K48 (manual): `vbroadcastss`, `vpbroadcastd`,
+`vbroadcastf32x4` and `vbroadcasti32x4` ignored a conversion; gathers, scatters and no-read stores ignored one (now refused:
+not modelled); `vcvtps2pd` read 64 bytes of memory instead of 32 and took `{1to8}` for a double; `vfixupnanpd`
+swizzled its table as 32-bit elements; `vrndfxpntps` did not quiet a NaN and returned a denormal under DAZ; a modifier on an
+operand that cannot carry it was dropped without a word. The x87 integer stores keep the value 0x80000000: x87 does that.
+
+**What moves.** Values of the instructions above, and inputs that were accepted and are now errors. Most kernels
+refused now could not be assembled or would fault on the hardware. The exceptions: conversions on gathers, scatters and
+no-read stores, which the hardware has, and `{sint8}` on float32 arithmetic other than `vfmadd231ps` and `vmulps`, which is not tested.
+
+### Changes that widen the error range
+
+None. No prediction that is compared with the card moved: 10,186 recorded values of the one-core runs (seven rows need local
+captures and were not replayed), the 140 several-core rows and the six check rows are those of 0.5.3 to the last digit.
+
+### Not covered
+
+Conversions do not raise the MXCSR flags the card raises, and the alignment of a broadcast or converted memory
+operand is checked for `vcvtps2pd` only.
+
 ## 0.5.3 (2026-12-23)
 
 Engine version 0.5.2 -> 0.5.3: one defect of the several-core engine is fixed, a hang. Found by the project on a

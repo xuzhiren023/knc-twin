@@ -6,6 +6,7 @@ expected-output check. Contexts run one after another; a kernel whose contexts
 communicate through memory is rejected (sequential execution would not reproduce
 the interleaving).
 """
+import decimal
 from fractions import Fraction
 import os
 import struct
@@ -14,7 +15,7 @@ import time
 from .errors import BudgetExhausted, InvalidInput, Unsupported
 from .kernel import Imm, Label, Mem, Reg, GPR64
 from .util import mask32, mask64, parse_int, referenced_path, to_signed
-from . import fp
+from . import fp, isa
 
 LINE = 64
 INT_INDEFINITE = {1: 0x80, 2: 0x8000, 4: 0x80000000, 8: 0x8000000000000000}
@@ -657,6 +658,9 @@ class Interpreter(object):
                     raise Unsupported("instruction %s: up-conversion into 64-bit lanes is not supported" % insn.id)
                 data = self.memory.read(addr, n, cx.ctx)
                 trace_mem.append((addr, n))
+                if opnd.conv == "sint8" and insn.op in isa.UNORM8:
+                    self.assume("%s {sint8} reads each byte as byte / 255, not as a signed number (card, S18-203: no mask, one Xeon Phi 7120A); R27 Table 2.4 calls the code reserved" % insn.op)
+                    return [fp.round_exact(Fraction(b, 255), fp.F32, fp.Policy())[0] for b in data]
                 return self._upconvert(data, opnd.conv, target_float, pol)
             if addr % 64:
                 raise InvalidInput("instruction %s: 64-byte vector access at 0x%x is not 64-byte aligned (faults on KNC)" % (insn.id, addr))
@@ -1254,7 +1258,7 @@ class Interpreter(object):
         fmt = self._fmt(insn)
         pol = self.policy_for(insn)
         a = self._lanes_in(cx, insn, s1, fmt, trace_mem)
-        tbl = self.vsrc(cx, s2, insn, trace_mem, 4, target_float=False)
+        tbl = self.vsrc(cx, s2, insn, trace_mem, 4 if fmt is fp.F32 else 8, target_float=False)
         if fmt is fp.F64:
             tbl = u32s_to_u64s(tbl)
         kbits = self.kmask(cx, insn)
@@ -1479,58 +1483,66 @@ class Interpreter(object):
             cx.zmm[dst.base] = u64s_to_u32s([b64[i] if (kbits >> i) & 1 else a64[i] for i in range(8)])
         ev.mask_bits = kbits
 
-    def _cvt_rounding(self, insn, imm):
-        if imm.value >> 2:
-            raise Unsupported("instruction %s: conversion immediate 0x%x uses exponent-adjust bits; only the rounding field (bits 1:0) is supported" % (insn.id, imm.value))
-        return ("rn", "rd", "ru", "rz")[imm.value & 3]
+    FRACTION_BITS = (0, 4, 5, 8, 16, 24, 31, 32)
+
+    def _cvt_imm(self, insn, imm, point=True):
+        """(rounding mode of bits 1:0, fraction bits of bits 6:4) of a conversion or rounding immediate."""
+        v = imm.value & 0xFF
+        if not -128 <= imm.value <= 255:
+            raise InvalidInput("instruction %s: the immediate 0x%x does not fit 8 bits" % (insn.id, imm.value))
+        if v & 0x0C:
+            raise Unsupported("instruction %s: immediate 0x%x sets bit 2 or 3, which the manual does not describe; on the card bit 2 ended in an illegal "
+                              "instruction (S5-02, vcvtfxpntps2dq)" % (insn.id, v))
+        if not point and v >> 4:
+            raise Unsupported("instruction %s: %s has no fraction-bits field (immediate 0x%x; R27 pp.161-168 describe bits 1:0 only)" % (insn.id, insn.op, v))
+        if v >> 7:
+            raise InvalidInput("instruction %s: immediate 0x%x sets bit 7: undefined opcode (#UD) on KNC" % (insn.id, v))
+        return ("rn", "rd", "ru", "rz")[v & 3], self.FRACTION_BITS[v >> 4]
 
     def h_vcvt_i2f(self, cx, insn, ev, trace_mem, stream):
         dst, src, imm = insn.operands
-        pol = self.policy_for(insn, self._cvt_rounding(insn, imm))
+        unused, point = self._cvt_imm(insn, imm)
+        if imm.value & 3:
+            self.assume("%s: immediate bits 1:0 are not described for int-to-float; they are ignored, and MXCSR.RC or the static mode rounds (R27 pp.157-158, 177-178)" % insn.op)
+        if insn.rounding is not None:
+            self.assume("%s with a static rounding mode follows the manual's operation (R27 pp.63, 157); not compared with the card" % insn.op)
+        pol = self.policy_for(insn)
         a = self.vsrc(cx, src, insn, trace_mem, 4, target_float=False)
-        out = [fp.int_to_float(to_signed(a[i], 32), fp.F32, pol)[0] for i in range(16)]
-        self.merge32(cx, dst, out, self.kmask(cx, insn))
-
-    def h_vcvt_u2f(self, cx, insn, ev, trace_mem, stream):
-        dst, src, imm = insn.operands
-        pol = self.policy_for(insn, self._cvt_rounding(insn, imm))
-        a = self.vsrc(cx, src, insn, trace_mem, 4, target_float=False)
-        out = [fp.int_to_float(a[i], fp.F32, pol)[0] for i in range(16)]
+        out = [fp.int_to_float(to_signed(x, 32) if insn.spec["signed"] else x, fp.F32, pol, point)[0] for x in a]
         self.merge32(cx, dst, out, self.kmask(cx, insn))
 
     def h_vcvt_f2i(self, cx, insn, ev, trace_mem, stream):
         dst, src, imm = insn.operands
-        pol = self.policy_for(insn, self._cvt_rounding(insn, imm))
+        mode, point = self._cvt_imm(insn, imm)
+        pol = self.policy_for(insn, mode)
         a = self.vsrc(cx, src, insn, trace_mem, 4)
-        signed = insn.spec["signed"]
-        out = []
-        for i in range(16):
-            q, err = fp.float_to_int(a[i], fp.F32, pol, signed=signed, width=32)
-            if err:
-                self.assume("out-of-range or NaN float-to-int conversion produced the x86 integer indefinite (0x80000000 signed, 0xFFFFFFFF unsigned); KNC-specific value not verified")
-                q = 0x80000000 if signed else 0xFFFFFFFF
-            out.append(q & 0xFFFFFFFF)
+        out = [fp.float_to_fixed(x, fp.F32, pol, insn.spec["signed"], point) & 0xFFFFFFFF for x in a]
         self.merge32(cx, dst, out, self.kmask(cx, insn))
+
+    def _merge_low_half(self, cx, dst, out, kbits):
+        """Eight 32-bit results under mask bits 7:0; lanes 8 to 15 become zero whatever the mask is
+        (documented: R27 pp.162, 166, 181; card: S5-02)."""
+        self.merge32(cx, dst, out + [0] * 8, (kbits & 0xFF) | 0xFF00)
 
     def h_vcvt_d2i(self, cx, insn, ev, trace_mem, stream):
         dst, src, imm = insn.operands
-        pol = self.policy_for(insn, self._cvt_rounding(insn, imm))
+        pol = self.policy_for(insn, self._cvt_imm(insn, imm, point=False)[0])
         a = u32s_to_u64s(self.vsrc(cx, src, insn, trace_mem, 8))
-        signed = insn.spec["signed"]
-        out = []
-        for i in range(8):
-            q, err = fp.float_to_int(a[i], fp.F64, pol, signed=signed, width=32)
-            if err:
-                self.assume("out-of-range or NaN double-to-int conversion produced the x86 integer indefinite; KNC-specific value not verified")
-                q = 0x80000000 if signed else 0xFFFFFFFF
-            out.append(q & 0xFFFFFFFF)
-        out += [0] * 8
-        self.assume("vcvtfxpntpd2dq/udq write the 8 results to the low lanes and zero the upper 8 (assumed)")
-        self.merge32(cx, dst, out, self.kmask(cx, insn))
+        out = [fp.float_to_fixed(x, fp.F64, pol, insn.spec["signed"]) & 0xFFFFFFFF for x in a]
+        self._merge_low_half(cx, dst, out, self.kmask(cx, insn))
 
     def h_vcvt_s2d(self, cx, insn, ev, trace_mem, stream):
         dst, src = insn.operands
-        a = self.vsrc(cx, src, insn, trace_mem, 4)
+        if isinstance(src, Mem):
+            # eight floats: 32 bytes, or one or four of them broadcast (R27 pp.184-186)
+            addr, n = self.ea(cx, src), insn.mem_bytes
+            if addr % n:
+                raise InvalidInput("instruction %s: %d-byte access at 0x%x is not aligned to its size (faults on KNC)" % (insn.id, n, addr))
+            data = self.memory.read(addr, n, cx.ctx)
+            trace_mem.append((addr, n))
+            a = list(struct.unpack("<8I", data * (32 // n)))
+        else:
+            a = self.vsrc(cx, src, insn, trace_mem, 4)
         out = [fp.convert(a[i], fp.F32, fp.F64)[0] for i in range(8)]
         self.merge64(cx, dst, out, self.kmask(cx, insn) & 0xFF)
 
@@ -1538,29 +1550,112 @@ class Interpreter(object):
         dst, src = insn.operands
         pol = self.policy_for(insn)
         a = u32s_to_u64s(self.vsrc(cx, src, insn, trace_mem, 8))
-        out = [fp.convert(a[i], fp.F64, fp.F32, pol)[0] for i in range(8)] + [0] * 8
-        self.assume("vcvtpd2ps writes 8 floats to the low lanes and zeroes the upper 8 (assumed)")
-        self.merge32(cx, dst, out, self.kmask(cx, insn))
+        self._merge_low_half(cx, dst, [fp.convert(x, fp.F64, fp.F32, pol)[0] for x in a], self.kmask(cx, insn))
 
     def h_vrnd(self, cx, insn, ev, trace_mem, stream):
+        """RoundToInt(x * 2^point) / 2^point; the exact product stands for the hardware's (R27 pp.580-586)."""
         dst, src, imm = insn.operands
-        pol = self.policy_for(insn, self._cvt_rounding(insn, imm))
-        a = self.vsrc(cx, src, insn, trace_mem, 4)
+        mode, point = self._cvt_imm(insn, imm)
+        fmt = self._fmt(insn)
+        pol = self.policy_for(insn, mode)
+        exact = fp.Policy(mode)     # DAZ applies to the input; a tiny result is not flushed
+        out = []
+        for x in self._lanes_in(cx, insn, src, fmt, trace_mem):
+            k, s, v = fp.classify(x, fmt, pol)
+            if k == fp.NAN:
+                out.append(fp.quiet(x, fmt))
+            elif k == fp.INF:
+                out.append(x)
+            else:
+                q = 0 if k == fp.ZERO else fp.round_to_int(v * (1 << point), mode)
+                out.append(fp.int_to_float(q, fmt, exact, point)[0] if q else (fmt.sign_bit if s else 0))
+        self._lanes_out(cx, dst, out, fmt, self.kmask(cx, insn))
+
+    def h_vexp223(self, cx, insn, ev, trace_mem, stream):
+        """2^(x / 2^24) of an int32 (R27 pp.190-192)."""
+        dst, src = insn.operands
+        a = self.vsrc(cx, src, insn, trace_mem, 4, target_float=False)
+        kbits = self.kmask(cx, insn)
+        self._mark_approximate(insn)
+        out = []
+        for i, x in enumerate(a):
+            x = to_signed(x, 32)
+            if x == 0x7FFFFFFF:
+                if (kbits >> i) & 1:
+                    self._fpflags(cx, insn, ["overflow"])
+                out.append(fp.F32.inf)
+            elif x < -126 << 24:
+                out.append(0)       # the smallest integer, and results below the normal range (flushed)
+            else:
+                whole, part = x >> 24, x & 0xFFFFFF
+                with decimal.localcontext() as c:
+                    c.prec = 60
+                    power = Fraction(decimal.Decimal(2) ** (decimal.Decimal(part) / (1 << 24))) if part else Fraction(1)
+                out.append(fp.round_exact(power * Fraction(2) ** whole, fp.F32, fp.Policy())[0])
+        self.merge32(cx, dst, out, kbits)
+        ev.mask_bits = kbits
+
+    # --- carry, sign and group forms (0.5.4) ----------------------------------------------------------
+    def h_vcarry(self, cx, insn, ev, trace_mem, stream):
+        dst, kcarry, src = insn.operands
+        a = cx.zmm[dst.base]
+        b = self.vsrc(cx, src, insn, trace_mem, 4, target_float=False)
+        kbits = self.kmask(cx, insn)
+        old = cx.k[kcarry.base]
+        opk = insn.spec["opk"]
+        out, res = [], old
+        for i in range(16):
+            c = (old >> i) & 1
+            r = {"adc": a[i] + b[i] + c, "addsetc": a[i] + b[i], "sbb": a[i] - b[i] - c, "sbbr": b[i] - a[i] - c,
+                 "subsetb": a[i] - b[i], "subrsetb": b[i] - a[i]}[opk]
+            out.append(r & 0xFFFFFFFF)
+            if (kbits >> i) & 1:
+                res = res & ~(1 << i) | (0 if 0 <= r <= 0xFFFFFFFF else 1 << i)
+        self.merge32(cx, dst, out, kbits)
+        cx.k[kcarry.base] = res
+        ev.mask_bits = kbits
+
+    def h_vsetsign(self, cx, insn, ev, trace_mem, stream):
+        dst, s1, s2 = insn.operands
+        is_float = insn.spec["fmt"] == "f32"
+        pol = self.policy_for(insn)
+        a = self.vsrc(cx, s1, insn, trace_mem, 4)
+        b = self.vsrc(cx, s2, insn, trace_mem, 4, target_float=is_float)
+        kbits = self.kmask(cx, insn)
+        out, res = [], kbits
+        for i in range(16):
+            if is_float:
+                r, info = fp.fadd(a[i], b[i], fp.F32, pol)
+                if (kbits >> i) & 1:
+                    self._fpflags(cx, insn, _info_flags(info, a[i], b[i], fp.F32), [a[i], b[i]], fp.F32)
+            else:
+                r = (a[i] + b[i]) & 0xFFFFFFFF
+            out.append(r)
+            if not r >> 31:
+                res &= ~(1 << i)
+        self.merge32(cx, dst, out, kbits)
+        cx.k[insn.mask.base] = res
+        ev.mask_bits = kbits
+
+    def h_vmadd233(self, cx, insn, ev, trace_mem, stream):
+        dst, s1, s2 = insn.operands
+        is_float = insn.spec["fmt"] == "f32"
+        pol = self.policy_for(insn)
+        a = self.vsrc(cx, s1, insn, trace_mem, 4)
+        t = self.vsrc(cx, s2, insn, trace_mem, 4, target_float=is_float)
+        kbits = self.kmask(cx, insn)
         out = []
         for i in range(16):
-            k, s, v = fp.classify(a[i], fp.F32, pol)
-            if k != fp.NUM:
-                out.append(a[i])
-                continue
-            q, err = fp.float_to_int(a[i], fp.F32, pol, signed=True, width=64)
-            if err:
-                out.append(a[i])  # huge values are already integers
-                continue
-            if q == 0:
-                out.append(0x80000000 if s else 0)
+            bias, scale = t[i & ~3], t[(i & ~3) + 1]
+            if is_float:
+                r, info = fp.ffma(a[i], scale, bias, fmt=fp.F32, policy=pol)
+                if (kbits >> i) & 1:
+                    self._fpflags(cx, insn, _info_flags(info, a[i], scale, bias, fp.F32), [a[i], scale, bias], fp.F32)
             else:
-                out.append(fp.int_to_float(q, fp.F32, pol)[0])
-        self.merge32(cx, dst, out, self.kmask(cx, insn))
+                r = (a[i] * scale + bias) & 0xFFFFFFFF
+            out.append(r)
+        self.merge32(cx, dst, out, kbits)
+        ev.mask_bits = kbits
 
     # --- vector int --------------------------------------------------------------------------------
     def h_vint2(self, cx, insn, ev, trace_mem, stream):
@@ -1679,10 +1774,13 @@ class Interpreter(object):
     def h_vbroadcast(self, cx, insn, ev, trace_mem, stream):
         dst, mem = insn.operands
         addr = self.ea(cx, mem)
-        n = insn.spec["elem"]
+        n = insn.mem_bytes
         data = self.memory.read(addr, n, cx.ctx)
         trace_mem.append((addr, n))
-        if n == 4:
+        if mem.conv:
+            lanes = self._upconvert(data * 16, mem.conv, insn.spec["forms"] == "load_ps", self.policy_for(insn))
+            self.merge32(cx, dst, lanes, self.kmask(cx, insn))
+        elif n == 4:
             self.merge32(cx, dst, list(struct.unpack("<I", data)) * 16, self.kmask(cx, insn))
         else:
             self.merge64(cx, dst, list(struct.unpack("<Q", data)) * 8, self.kmask(cx, insn) & 0xFF)
@@ -1690,10 +1788,13 @@ class Interpreter(object):
     def h_vbroadcast4(self, cx, insn, ev, trace_mem, stream):
         dst, mem = insn.operands
         addr = self.ea(cx, mem)
-        n = insn.spec["mem_size"]
+        n = insn.mem_bytes
         data = self.memory.read(addr, n, cx.ctx)
         trace_mem.append((addr, n))
-        if insn.spec["elem"] == 4:
+        if mem.conv:
+            lanes = self._upconvert(data * 4, mem.conv, insn.spec["forms"] == "load_ps", self.policy_for(insn))
+            self.merge32(cx, dst, lanes, self.kmask(cx, insn))
+        elif insn.spec["elem"] == 4:
             self.merge32(cx, dst, list(struct.unpack("<4I", data)) * 4, self.kmask(cx, insn))
         else:
             self.merge64(cx, dst, list(struct.unpack("<4Q", data)) * 2, self.kmask(cx, insn) & 0xFF)

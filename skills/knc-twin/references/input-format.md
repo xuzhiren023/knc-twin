@@ -414,10 +414,13 @@ specifications state the required preconditioning. Card execution is lead-only.
   modifiers are objects: `{"reg": "zmm1", "swizzle": "cdab"}` (cdab badc dacb aaaa bbbb cccc dddd)
   or `{"reg": "zmm0", "conv": "float16"}` (down-conversion on a store source). Memory `broadcast`
   is `1to16`, `4to16`, `1to8` or `4to8`; memory `conv` is `float16`, `uint8`, `sint8`, `uint16` or
-  `sint16` (up-conversion). Gathers and scatters use `vindex`.
+  `sint16` (up-conversion). Which of them an instruction takes depends on its element type and is
+  checked: `1to16`/`4to16` go with 32-bit elements, `1to8`/`4to8` with 64-bit ones, and `sint8` with loads and
+  int32 operations but not float32 arithmetic, except `vfmadd231ps` and `vmulps`, where it means byte / 255 (`isa.FORMS`; `capabilities` lists the form of each mnemonic). Gathers and scatters use `vindex`.
 - Operand roles per mnemonic are in `scripts/knc_model/isa.py`. FMA forms: 132 = op1*op3+op2,
-  213 = op2*op1+op3, 231 = op2*op3+op1. Conversions take a rounding immediate (bits 1:0:
-  rn, rd, ru, rz; exponent-adjust bits must be zero). Compare predicates: FP 0 eq, 1 lt, 2 le,
+  213 = op2*op1+op3, 231 = op2*op3+op1. Conversions to integer and `vrndfxpntps/pd`
+  take a rounding immediate (bits 1:0: rn, rd, ru, rz). Int to float rounds by the numerical policy, or by
+  `rounding` with a register source, not by the immediate. Bits 6:4 give the fraction bits (0 4 5 8 16 24 31 32). Compare predicates: FP 0 eq, 1 lt, 2 le,
   3 unord, 4 neq, 5 nlt, 6 nle, 7 ord (or the named forms `vcmpltps`...); integer 0 eq, 1 lt,
   2 le, 4 ne, 5 nlt, 6 nle.
 - `mask`: write mask with merge semantics; on gathers/scatters it is the completion mask (cleared).

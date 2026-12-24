@@ -1,4 +1,4 @@
-# Test results, knc-twin 0.5.3
+# Test results, knc-twin 0.5.4
 
 Status on 2026-12-23 (host: Windows 11, Python 3.12, 48 logical processors). These are model tests
 and checks against independent oracles. They are not validation against hardware: that is
@@ -6,19 +6,20 @@ and checks against independent oracles. They are not validation against hardware
 
 ## Runs on the final engine (2026-12-23)
 
-- `python scripts/knc_twin.py selftest`: 475 tests, 0 failures, 0 errors, 2 skipped.
+- `python scripts/knc_twin.py selftest`: 518 tests, 0 failures, 0 errors, 2 skipped.
   Per module: test_asm 4, test_bounds 11, test_catalog_calibration 8, test_cli 19, test_extended 23,
   test_fp 13, test_functional 15, test_multicore_cli 8, test_multicore_protocol 9,
   test_multicore_usability 3, test_native_emit 10, test_native_segments 2, test_sampling_loop 5,
   test_sampling_phases 3, test_scheduling_explorer 10, test_timing 22, test_v03 49,
-  test_v051_fixes 31, test_v052_security 13, test_v05_card 52, test_v05_fixes 63,
+  test_v051_fixes 31, test_v052_security 13, test_v054_conversions 43, test_v05_card 52, test_v05_fixes 63,
   test_v05_jobs 24, test_v05_multicore 48, test_wrf_coverage 9, test_wrf_forms 15, test_wrf_imports 3, test_x87_rounding 3.
-- One core, run on 0.5.2 and not repeated for 0.5.3, which leaves that code as it was:
-  `scripts/validate_heldout.py --cases tests/heldout_native --record` with the characterization catalog: of 10,188 recorded values none that comes from the model differs from 0.5.1
-  (what differs is the engine version, the time and length of the run and its options).
-- `scripts/validate_card.py --out DIR`, run again on 0.5.3, with `--mode check` for the six check rows (24 minutes on eight
-  processes): each of the 140 rows equals 0.5.2 to the last digit; 76 inside a scope, 28 calibration rows,
-  36 outside. Three check rows move (K42 in `CHANGELOG.md`).
+- One core: `scripts/validate_heldout.py --cases tests/heldout_native --record` with the characterization catalog, run
+  on 0.5.4: of 10,186 recorded values none that comes from the model differs from the record of 0.5.2 (what differs is the engine version
+  and the time of the run). Seven rows (`w11-div10`, `w11-rcp23`) were not replayed: they need words captured on the
+  card that are not on this host; their older record is kept.
+- `scripts/validate_card.py --out DIR`, run again on 0.5.4, with `--mode check` for the six check rows (18 minutes on eight
+  processes): each of the 140 rows and the six check rows equals 0.5.3 to the last digit; 76 inside a scope, 28 calibration rows,
+  36 outside.
 - After the swizzle order was corrected (K41) the fourteen swizzle rows of the catalog were replayed:
   the same cycles. No several-core row has a swizzle.
 - The two skips, each with the reason it prints:
@@ -26,10 +27,21 @@ and checks against independent oracles. They are not validation against hardware
     generated program for the mnemonics a K1OM assembler refuses and then skips its build and lint,
     because no K1OM compiler sits where it looks (beside the skill, inside the project). The two
     steps were done by hand at 0.5.0 with the project's compiler (GCC-KNC 16.2.0-5) and its
-    instruction lint: the generated program builds and the lint passes. 0.5.1 to 0.5.3 leave
+    instruction lint: the generated program builds and the lint passes. 0.5.1 to 0.5.4 leave
     the generated program as it was.
   - `test_native_emit.NativeEmit.test_phiweather_kernel_has_no_empty_memory_operands` needs a
     PhiWeather kernel that is not part of the skill.
+
+- The table of allowed operand forms (`isa.FORMS`) against the project's K1OM assembler: 2330 one-line programs, every vector
+  mnemonic with every broadcast, conversion and three swizzles. The twin accepts nothing the assembler refuses. It refuses 60 lines the assembler accepts:
+  `{sint8}` on float32 arithmetic other than `vfmadd231ps` and `vmulps`, and conversions on gathers, scatters and no-read stores (K46, K47).
+
+## Red before green (0.5.4)
+
+`tests/test_v054_conversions.py` (43 tests) covers K43 to K50. On the engine of 0.5.3, 38 of the 41 tests written before the fix fail; the
+other two, for modifiers in assembly text and for the card's reading of `{sint8}`, were added with their fixes. One older test,
+`test_extended.TestVectorForms.test_swizzle_semantics_and_latency`, swizzled the first source of `vpaddd`, which
+the assembler refuses; the swizzle moved to the second source and the expected values are the same.
 
 ## Red before green (0.5.3)
 

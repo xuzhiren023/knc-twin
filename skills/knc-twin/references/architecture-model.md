@@ -237,8 +237,10 @@ multiply (3); only the sum of the two latencies is measured (7 cycles per `fldl;
 
 Exact for the operations listed as functional in `capabilities`: scalar integer ALU with
 flags in 8/16/32/64 bits, conditional branches and setcc, mask ops, int32 vector ops and int64
-logic, f32/f64 add/sub/subr/mul/max/min/FMA with one rounding in the requested mode and FTZ/DAZ
-policy, compares to masks, blends, conversions (dq<->ps, pd->dq, ps<->pd, round), register
+logic, the carry, borrow and sign-setting forms (`vpadcd`, `vpaddsetcd`, `vpsbbd`, `vpsbbrd`, `vpsubsetbd`,
+`vpsubrsetbd`, `vpaddsetsd`, `vaddsetsps`), `vpmadd233d` and `vfmadd233ps`, f32/f64 add/sub/subr/mul/max/min/FMA with one rounding in the requested mode and FTZ/DAZ
+policy, compares to masks, blends, conversions (dq<->ps, pd->dq, ps<->pd, round, with the
+fraction-bits field; rules below), register
 swizzles, broadcasts, up/down conversions (float16/uint8/sint8/uint16/sint16), masked loads
 and stores (merge semantics: IMCI has no zeroing masks), vloadunpack/vpackstore halves with the
 64-byte boundary rule, dword/qword gather and scatter with completion masks, `vpermd`,
@@ -255,9 +257,30 @@ manual's special-value and flag behaviour and marks every result that depends on
 (`functional_exactness`, `approximate_instructions`); the calibration plan captures the hardware
 tables that make them exact. Python floats are never used as the IMCI implementation; see
 `fp.py`. NaN propagation follows the x86 first-operand rule (assumed); default NaN is the x86
-real indefinite. Timing-only instructions (`vlog2ps`, `vexp223ps`) make `functional` fail with
+real indefinite. `vexp223ps` is APPROXIMATE in the same way (0.99 ulp, R27 p.190). The timing-only instruction `vlog2ps` makes `functional` fail with
 `unsupported` and are only usable in static traces; `vmaxps/vminps/vmaxpd/vminpd` are not IMCI
 instructions and are rejected.
+
+### Conversions and memory-operand forms
+
+What each rule rests on. "Card" is the project's conversion probe S5-02 on a Xeon Phi 7120P.
+
+| rule | rests on |
+|---|---|
+| float to int: NaN gives 0; a value out of range, or an infinity, gives the nearest representable value (0 for negative input to the unsigned forms) | card (immediate 3), R27 pp.161-176. Tables 6.6 and 6.8 print INT_MIN for -inf in the unsigned forms; the text and the card say 0 |
+| float to int rounds by immediate bits 1:0, whatever MXCSR says | card, R27 p.63 |
+| `vcvtfxpntpd2dq`, `vcvtfxpntpd2udq`, `vcvtpd2ps`: the mask covers lanes 0 to 7, lanes 8 to 15 become zero | card for `vcvtfxpntpd2dq` and `vcvtpd2ps`, R27 pp.162, 166, 181 (documented) |
+| int to float rounds by MXCSR.RC | card, R27 pp.157-158, 177-178 |
+| int to float: `{rn}` to `{rz}` on a register source wins over MXCSR; immediate bits 1:0 are ignored | manual only (pp.63, 157) |
+| immediate bits 6:4 give 0, 4, 5, 8, 16, 24, 31 or 32 fraction bits; bit 7 is refused (#UD) | manual only |
+| immediate bit 2 is refused | card: illegal instruction (`vcvtfxpntps2dq`) |
+| which broadcast, conversion and swizzle an instruction takes (`isa.FORMS`) | R27 Tables 2.4 to 2.13, 4.2 and each instruction's table; the K1OM assembler gives the same lists but for the next row |
+| `{sint8}` (code 101) on `vfmadd231ps` and `vmulps` reads each byte as byte / 255, not as a signed number | card (S18-203, one Xeon Phi 7120A). Not tested: a write mask, the 7120P. R27 Table 2.4 (p.30) reserves the code, Table 3.3 (p.49) lists it as signed |
+| `{sint8}` on any other float32 arithmetic is refused | not tested; the assembler emits it, the disassembler prints it as `(bad)` |
+| carry, borrow, sign and 233 forms; `vrndfxpntpd` | values: manual only. Cost: assumed equal to the other vector arithmetic |
+
+The twin refuses conversions on gathers, scatters and no-read stores, which the hardware has, because it does
+not model them. Conversions do not yet raise the MXCSR flags the card raises (invalid, inexact, denormal).
 
 ## What this is not
 

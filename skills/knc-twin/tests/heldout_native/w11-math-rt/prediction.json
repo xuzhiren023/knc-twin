@@ -1,6 +1,6 @@
 {
   "case": "w11-math-rt",
-  "engine_version": "0.5.2",
+  "engine_version": "0.5.4",
   "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
   "scenario": null,
   "unit": "one 32-site catalog body",

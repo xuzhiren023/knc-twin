@@ -112,8 +112,8 @@ class Mem(object):
             raise InvalidInput("%s: vindex must be a zmm register" % what)
         if self.broadcast is not None and self.broadcast not in isa.BROADCASTS:
             raise Unsupported("%s: broadcast %r not supported (%s)" % (what, self.broadcast, ", ".join(isa.BROADCASTS)))
-        if self.conv is not None and self.conv not in isa.UPCONV_PS:
-            raise Unsupported("%s: conversion %r not supported (%s)" % (what, self.conv, ", ".join(isa.UPCONV_PS)))
+        if self.conv is not None and self.conv not in isa.CONVERSIONS:
+            raise Unsupported("%s: conversion %r not supported (%s)" % (what, self.conv, ", ".join(isa.CONVERSIONS)))
         if self.base is None and self.index is None and self.vindex is None and self.symbol is None and not self.absolute and self.segment is None:
             raise InvalidInput("%s: memory operand needs a base, index, vindex register or a symbol" % what)
 
@@ -294,7 +294,46 @@ class Insn(object):
                     if not (self.op == "vcvtps2pd" and i == 1 and operand is reg and not reg.swizzle and not reg.conv):
                         raise Unsupported("%s: ymm is supported only as the vcvtps2pd source" % self.id)
         self.roles = roles
+        self._check_forms()
         self._derive()
+
+    def _check_forms(self):
+        """Refuse a broadcast, conversion or swizzle that this instruction cannot carry (isa.FORMS)."""
+        broadcasts, conversions, swizzles = isa.FORMS[self.spec["forms"]]
+        where = "instruction %s (%s)" % (self.id, self.op)
+        store = any(isinstance(o, Mem) and r.startswith("w") for o, r in zip(self.operands, self.roles))
+        for opnd, role in zip(self.operands, self.roles):
+            if isinstance(opnd, Mem):
+                bc, conv = opnd.broadcast, opnd.conv
+                if bc and bc not in broadcasts:
+                    raise InvalidInput("%s: broadcast {%s} does not exist for this instruction (%s)" %
+                                       (where, bc, ", ".join("{%s}" % b for b in broadcasts) or "it takes none"))
+                if bc and conv:
+                    raise InvalidInput("%s: a memory operand carries a broadcast or a conversion, not both" % where)
+            elif isinstance(opnd, Reg):
+                conv = opnd.conv
+                if opnd.swizzle and (role != "r:vm" or store or not swizzles):
+                    raise InvalidInput("%s: %s cannot carry the swizzle {%s}: %s" %
+                                       (where, opnd.name, opnd.swizzle, "only the last vector source can" if swizzles else "this instruction takes none"))
+                if conv and not (store and role in ("r:v", "r:vm")):
+                    raise InvalidInput("%s: the conversion {%s} on a register is for the source of a store" % (where, conv))
+            else:
+                continue
+            if conv and conv not in conversions:
+                if conv == "sint8" and self.spec["forms"] == "sf32":
+                    if self.op in isa.UNORM8:
+                        continue
+                    raise Unsupported("%s: {sint8} on the memory operand of float32 arithmetic is refused here: R27 Table 2.4 (p.30) marks its code (101) as reserved. "
+                                      "On the card it read byte / 255, not a signed byte, in %s (S18-203); no other instruction was tested. "
+                                      "For signed bytes load with vmovaps {sint8} first" % (where, " and ".join(isa.UNORM8)))
+                raise InvalidInput("%s: conversion {%s} does not exist for this instruction (%s)" %
+                                   (where, conv, ", ".join("{%s}" % c for c in conversions) or "it takes none"))
+            if conv and (self.cls in ("vector_gather", "vector_scatter") or self.spec["fn"] == "vstore_ngo"):
+                raise Unsupported("%s: the hardware has the conversion {%s} here, but the twin does not model it" % (where, conv))
+        if self.spec["fn"] == "vcvt_i2f" and self.rounding is not None and isinstance(self.operands[1], Mem):
+            raise InvalidInput("%s: static rounding {%s} needs a register source; a memory source rounds by MXCSR.RC (R27 p.157)" % (where, self.rounding))
+        if self.spec.get("writes_mask") and self.mask is None:
+            raise InvalidInput("%s: needs a write mask, which also receives the signs" % where)
 
     # ------------------------------------------------------------------
     def _derive(self):
@@ -365,8 +404,8 @@ class Insn(object):
                 raise InvalidInput("instruction %s: variable shift count must be %%cl" % self.id)
         if self.mask is not None:
             self.reads.add(self.mask.base)
-            if self.cls in ("vector_gather", "vector_scatter"):
-                self.writes.add(self.mask.base)  # completion mask is cleared
+            if self.cls in ("vector_gather", "vector_scatter") or self.spec.get("writes_mask"):
+                self.writes.add(self.mask.base)  # completion mask is cleared; the sign forms store the signs
         self.flags_r = bool(self.spec.get("flags_r"))
         self.flags_w = bool(self.spec.get("flags_w"))
         self.is_branch = self.cls in ("branch", "call", "ret")
@@ -446,8 +485,8 @@ class Insn(object):
             self.reads.add("mxcsr")
         # vector FP instructions OR their exception flags into MXCSR when they complete; this is a sticky side effect,
         # not a register dependency between them (only stmxcsr reads it)
-        self.sets_mxcsr = bool(self.spec.get("fn") in ("vfp2", "vfma", "vscale", "vrcp23", "vrsqrt23", "vgetexp", "vgetmant", "vfixupnan", "vcvt_i2f", "vcvt_u2f",
-                                                       "vcvt_f2i", "vcvt_d2i", "vcvt_s2d", "vcvt_d2s", "vrnd", "vgminmax") and not self.sae)
+        self.sets_mxcsr = bool(self.spec.get("fn") in ("vfp2", "vfma", "vscale", "vrcp23", "vrsqrt23", "vgetexp", "vgetmant", "vfixupnan", "vcvt_i2f",
+                                                       "vcvt_f2i", "vcvt_d2i", "vcvt_s2d", "vcvt_d2s", "vrnd", "vgminmax", "vsetsign", "vmadd233", "vexp223") and self.spec.get("fmt") != "i32" and not self.sae)
         if self.cls == "x87_control" and self.mem is not None:
             if self.spec.get("op") == "fldcw":
                 self.is_load = True
@@ -478,18 +517,13 @@ class Insn(object):
                 self.mem_bytes = self.spec["src_width"] // 8
             else:
                 self.mem_bytes = self.width // 8 if self.width else 64
-            if self.mem.broadcast in ("1to16",):
-                self.mem_bytes = 4
-            elif self.mem.broadcast == "1to8":
-                self.mem_bytes = 8
-            elif self.mem.broadcast in ("4to16",):
-                self.mem_bytes = 16
-            elif self.mem.broadcast == "4to8":
-                self.mem_bytes = 32
-            if self.mem.conv in ("float16", "uint16", "sint16") and self.mem_bytes == 64:
-                self.mem_bytes = 32
-            elif self.mem.conv in ("uint8", "sint8") and self.mem_bytes == 64:
-                self.mem_bytes = 16
+            if self.mem.broadcast:
+                elem = 8 if self.spec["forms"] == "s64" else 4
+                self.mem_bytes = elem * (4 if self.mem.broadcast.startswith("4") else 1)
+            if self.mem.conv in ("float16", "uint16", "sint16"):
+                self.mem_bytes //= 2
+            elif self.mem.conv in ("uint8", "sint8"):
+                self.mem_bytes //= 4
         else:
             self.mem_bytes = 0
 

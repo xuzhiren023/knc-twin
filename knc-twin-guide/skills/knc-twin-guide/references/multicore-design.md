@@ -1,8 +1,8 @@
 # The multi-core model (`--scale unit|ring`)
 
-*Copied from knc-twin 0.5.3 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.4 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
-Engine 0.5.3. This file says what the unit and ring scales simulate, where each number comes
+Engine 0.5.4. This file says what the unit and ring scales simulate, where each number comes
 from, and how to read a result. What was compared with the card, row by row, is
 `references/card-validation.md`; the summary and the limits are in `references/validation.md`.
 

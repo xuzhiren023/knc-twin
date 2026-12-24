@@ -183,7 +183,7 @@ class TestX87Semantics(unittest.TestCase):
 class TestVectorForms(unittest.TestCase):
     def test_swizzle_semantics_and_latency(self):
         k = kernel([{"op": "vmovdqa32", "ops": ["zmm1", {"reg": "zmm0", "swizzle": "cdab"}], "id": "s"},
-                    {"op": "vpaddd", "ops": ["zmm2", {"reg": "zmm0", "swizzle": "aaaa"}, "zmm0"], "id": "a"}],
+                    {"op": "vpaddd", "ops": ["zmm2", "zmm0", {"reg": "zmm0", "swizzle": "aaaa"}], "id": "a"}],
                    init={"registers": {"zmm0": {"u32": list(range(16))}}},
                    expected={"registers": {"0": {"zmm1": {"u32": [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14]},
                                                  "zmm2": {"u32": [0, 1, 2, 3, 8, 9, 10, 11, 16, 17, 18, 19, 24, 25, 26, 27]}}}})

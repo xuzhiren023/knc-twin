@@ -105,7 +105,7 @@ def _parse_operand(tok, where, branch=False):
             broadcast = grp
         elif grp in isa.SWIZZLES:
             swizzle = grp
-        elif grp in isa.UPCONV_PS:
+        elif grp in isa.CONVERSIONS:
             conv = grp
         else:
             raise Unsupported("%s: modifier {%s} is not supported" % (where, grp))
@@ -126,7 +126,11 @@ def _parse_operand(tok, where, branch=False):
         if sym:
             return {"imm": v, "imm_symbol": sym}, mask, rounding
         return {"imm": v}, mask, rounding
+    if swizzle and not tok.startswith("%"):
+        raise InvalidInput("%s: swizzle {%s} on an operand that is not a register" % (where, swizzle))
     if tok.startswith("%"):
+        if broadcast:
+            raise InvalidInput("%s: broadcast {%s} on a register" % (where, broadcast))
         name = tok[1:].lower()
         if swizzle or conv:
             d = {"reg": name}
@@ -402,6 +406,7 @@ def emit_gas(stream, relocate=None):
         toks.reverse()
         if insn.kind == "vector" and (insn.rounding is not None or insn.sae):
             modifier = "{%s-sae}" % insn.rounding if insn.rounding is not None else "{sae}"
-            toks.insert(0, modifier)
+            # the assembler takes the static mode of these two after the immediate only
+            toks.insert(1 if insn.spec["fn"] == "vcvt_i2f" else 0, modifier)
         lines.append("\t%s %s" % (mnem, ", ".join(toks)) if toks else "\t" + mnem)
     return "\n".join(lines) + "\n"

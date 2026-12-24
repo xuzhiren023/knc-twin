@@ -363,21 +363,14 @@ def fcompare(a, b, fmt, policy=DEFAULT_POLICY):
 
 # --- conversions ----------------------------------------------------------------
 
-def int_to_float(i, fmt, policy=DEFAULT_POLICY):
-    bits, flags = round_exact(Fraction(i), fmt, policy)
+def int_to_float(i, fmt, policy=DEFAULT_POLICY, point=0):
+    """The integer i with `point` fraction bits as a float (one rounding)."""
+    bits, flags = round_exact(Fraction(i, 1 << point), fmt, policy)
     return bits, {"flags": sorted(flags)}
 
 
-def float_to_int(bits, fmt, policy, signed=True, width=32):
-    """Convert with the policy's rounding mode. Out of range or NaN -> (None, 'invalid')."""
-    k, s, v = classify(bits, fmt, policy)
-    if k == NAN:
-        return None, "invalid"
-    if k == INF:
-        return None, "invalid"
-    if k == ZERO:
-        return 0, None
-    mode = policy.rounding
+def round_to_int(v, mode):
+    """The Fraction v rounded to a Python integer."""
     n, d = v.numerator, v.denominator
     q, r = divmod(n, d)  # floor division for negatives
     if r:
@@ -391,13 +384,36 @@ def float_to_int(bits, fmt, policy, signed=True, width=32):
             if v < 0:
                 q += 1
         # RD: floor already
-    if signed:
-        lo, hi = -(1 << (width - 1)), (1 << (width - 1)) - 1
-    else:
-        lo, hi = 0, (1 << width) - 1
+    return q
+
+
+def int_range(signed, width):
+    return (-(1 << (width - 1)), (1 << (width - 1)) - 1) if signed else (0, (1 << width) - 1)
+
+
+def float_to_int(bits, fmt, policy, signed=True, width=32):
+    """Convert with the policy's rounding mode. Out of range or NaN -> (None, 'invalid'): the caller supplies its value."""
+    k, s, v = classify(bits, fmt, policy)
+    if k in (NAN, INF):
+        return None, "invalid"
+    if k == ZERO:
+        return 0, None
+    q = round_to_int(v, policy.rounding)
+    lo, hi = int_range(signed, width)
     if q < lo or q > hi:
         return None, "invalid"
     return q, None
+
+
+def float_to_fixed(bits, fmt, policy, signed=True, point=0, width=32):
+    """The IMCI conversion: value * 2^point, rounded, then the nearest representable value; NaN gives 0 (R27 pp.161-176)."""
+    k, s, v = classify(bits, fmt, policy)
+    lo, hi = int_range(signed, width)
+    if k in (NAN, ZERO):
+        return 0
+    if k == INF:
+        return lo if s else hi
+    return max(lo, min(hi, round_to_int(v * (1 << point), policy.rounding)))
 
 
 # --- Python float helpers (for fixtures and oracles only, not the engine) ----------

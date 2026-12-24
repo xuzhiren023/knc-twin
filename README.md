@@ -137,7 +137,7 @@ a stale copy or a rule of such a directory that the folder breaks.
 
 ## Status
 
-Version 0.5.3. All measurements come from one Xeon Phi 7120P. Not compared with a card at all:
+Version 0.5.4. All measurements come from one Xeon Phi 7120P, but for one conversion test on a 7120A. Not compared with a card at all:
 lines that move between cores, 4 KiB pages, a raised clock, and the 7120A, 3120 and 5110P cards.
 The open measurements are named in `references/validation.md`, and
 [CHANGELOG.md](skills/knc-twin/CHANGELOG.md) lists every change. The documents cite

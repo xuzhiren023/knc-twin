@@ -49,11 +49,26 @@ CLASSES = {
 
 FLAGS = ("ZF", "SF", "CF", "OF", "PF")
 SWIZZLES = ("cdab", "badc", "dacb", "aaaa", "bbbb", "cccc", "dddd")
+# Every modifier name there is. Which of them an instruction takes depends on the instruction: see FORMS.
 BROADCASTS = ("1to16", "4to16", "1to8", "4to8")
-UPCONV_PS = ("float16", "uint8", "sint8", "uint16", "sint16")
-UPCONV_D = ("uint8", "sint8", "uint16", "sint16")
-DOWNCONV_PS = ("float16", "uint8", "sint8", "uint16", "sint16")
-DOWNCONV_D = ("uint8", "sint8", "uint16", "sint16")
+CONVERSIONS = ("float16", "uint8", "sint8", "uint16", "sint16")
+# What the vector operand of an instruction may carry: (broadcasts, conversions, register swizzles).
+# R27 Tables 2.4 to 2.13 (pp.30-35), Table 4.2 (p.60) and the table of each instruction.
+_INT = ("uint8", "sint8", "uint16", "sint16")
+FORMS = {
+    "sf32": (("1to16", "4to16"), ("float16", "uint8", "uint16", "sint16"), True),   # float32 operand; code 101 (sint8): see UNORM8
+    "si32": (("1to16", "4to16"), _INT, True),                                       # int32 operand
+    "s64": (("1to8", "4to8"), (), True),                                            # float64 or int64 operand
+    "half32": (("1to8", "4to8"), (), True),                                         # eight 32-bit elements (vcvtps2pd): 32, 4 or 16 bytes
+    "group32": (("4to16",), (), False),                                             # vpmadd233d, vfmadd233ps
+    "load_ps": ((), CONVERSIONS, True),                                             # loads and stores of float32
+    "load_d": ((), _INT, True),                                                     # loads and stores of int32
+    "load_64": ((), (), True),
+    "none": ((), (), False),
+}
+# Memory conversion code 101, which the assembler spells {sint8}, reads a byte as byte / 255 in these two
+# (card, S18-203). Other float32 arithmetic with it was not tested and is refused.
+UNORM8 = ("vfmadd231ps", "vmulps")
 
 INSTRUCTIONS = {}
 
@@ -160,22 +175,29 @@ for _fmt, _suf in (("f32", "ps"), ("f64", "pd")):
     for _pred, _pn in enumerate(("eq", "lt", "le", "unord", "neq", "nlt", "nle", "ord")):
         _add("vcmp%s%s" % (_pn, _suf), "vector_arith", ["w:k", "r:v", "r:vm"], fn="vcmp", fmt=_fmt, fixed_pred=_pred, mem_size=64)
     _add("vblendm" + _suf, "vector_arith", ["w:v", "r:v", "r:vm"], fn="vblendm", fmt=_fmt, mem_size=64, note="dst = mask ? src2 : src1 per lane")
-_add("vcvtfxpntdq2ps", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_i2f", mem_size=64, note="imm bits 1:0 rounding (0 rn,1 rd,2 ru,3 rz); exponent adjust bits must be 0")
-_add("vcvtfxpntudq2ps", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_u2f", mem_size=64)
-_add("vcvtfxpntps2dq", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_f2i", signed=True, mem_size=64)
-_add("vcvtfxpntps2udq", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_f2i", signed=False, mem_size=64)
-_add("vcvtfxpntpd2dq", "vector_convert_df", ["w:v", "r:vm", "r:i"], fn="vcvt_d2i", signed=True, mem_size=64, note="8 doubles -> 8 int32 in the low lanes; upper lanes set to zero (assumed)")
-_add("vcvtfxpntpd2udq", "vector_convert_df", ["w:v", "r:vm", "r:i"], fn="vcvt_d2i", signed=False, mem_size=64)
-_add("vcvtps2pd", "vector_convert_df", ["w:v", "r:vm"], fn="vcvt_s2d", mem_size=64, note="low 8 floats -> 8 doubles (exact); latency assumed equal to pd->dq (7)")
-_add("vcvtpd2ps", "vector_convert_df", ["w:v", "r:vm"], fn="vcvt_d2s", mem_size=64, note="8 doubles -> low 8 floats, upper lanes zero (assumed); rounding per numerical policy")
-_add("vrndfxpntps", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vrnd", mem_size=64, note="round to an integer-valued float with the immediate's rounding mode")
+_FIX = "imm bits 6:4 give the fraction bits (0 4 5 8 16 24 31 32); bit 7 is #UD"
+_I2F = "rounds by MXCSR.RC or the static mode of a register source, not by imm bits 1:0 (R27 pp.157-158, 177-178); " + _FIX
+_F2I = "imm bits 1:0 rounding (0 rn, 1 rd, 2 ru, 3 rz); NaN gives 0, out of range the nearest representable value (R27 pp.161-176, card S5-02)"
+_add("vcvtfxpntdq2ps", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_i2f", signed=True, mem_size=64, note=_I2F)
+_add("vcvtfxpntudq2ps", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_i2f", signed=False, mem_size=64, note=_I2F)
+_add("vcvtfxpntps2dq", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_f2i", signed=True, mem_size=64, note=_F2I + "; " + _FIX)
+_add("vcvtfxpntps2udq", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vcvt_f2i", signed=False, mem_size=64, note=_F2I + "; " + _FIX)
+_add("vcvtfxpntpd2dq", "vector_convert_df", ["w:v", "r:vm", "r:i"], fn="vcvt_d2i", signed=True, mem_size=64, note="8 doubles -> 8 int32 in the low lanes, under the mask; upper lanes always zero (documented: R27 p.162; card S5-02); " + _F2I)
+_add("vcvtfxpntpd2udq", "vector_convert_df", ["w:v", "r:vm", "r:i"], fn="vcvt_d2i", signed=False, mem_size=64, note="as vcvtfxpntpd2dq, unsigned (R27 p.166)")
+_add("vcvtps2pd", "vector_convert_df", ["w:v", "r:vm"], fn="vcvt_s2d", mem_size=32, note="low 8 floats, or 8 floats from 32 bytes of memory -> 8 doubles (exact; R27 pp.184-186); latency assumed equal to pd->dq (7)")
+_add("vcvtpd2ps", "vector_convert_df", ["w:v", "r:vm"], fn="vcvt_d2s", mem_size=64, note="8 doubles -> low 8 floats, under the mask; upper lanes always zero (documented: R27 p.181; card S5-02); rounding per numerical policy")
+_RND = "round to a whole number, or to a multiple of 2^-n, with the immediate's rounding mode; NaN quieted; "
+_add("vrndfxpntps", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vrnd", fmt="f32", mem_size=64, note=_RND + _FIX)
+_add("vrndfxpntpd", "vector_arith", ["w:v", "r:vm", "r:i"], fn="vrnd", fmt="f64", mem_size=64, note=_RND + _FIX + "; cost assumed equal to vrndfxpntps (not measured)")
 _add("vrcp23ps", "vector_long", ["w:v", "r:vm"], fn="vrcp23", mem_size=64, approximate=True,
      note="APPROXIMATE value: the correctly rounded reciprocal stands in for the hardware's 0.912-ulp result (R27 p.577), special values and flags per Table 6.26; "
           "results that depend on the exact bits are marked approximate; the characterization plan captures the 2^23-entry table that makes it exact")
 _add("vrsqrt23ps", "vector_long", ["w:v", "r:vm"], fn="vrsqrt23", mem_size=64, approximate=True,
      note="APPROXIMATE value: the correctly rounded reciprocal square root stands in for the hardware's 0.775-ulp result (R27 p.588), special values and flags per Table 6.29")
 _add("vlog2ps", "vector_long", ["w:v", "r:vm"], fn=None, mem_size=64, note="timing only")
-_add("vexp223ps", "vector_long", ["w:v", "r:vm"], fn=None, mem_size=64, note="timing only")
+_add("vexp223ps", "vector_long", ["w:v", "r:vm"], fn="vexp223", mem_size=64, approximate=True,
+     note="2^x of an int32 with 24 fraction bits. APPROXIMATE value: the correctly rounded power stands in for the hardware's 0.99-ulp result (R27 p.190); "
+          "whole numbers, the two limits (0 and +inf) and tiny results (flushed to 0) are exact")
 _add("vscaleps", "vector_arith", ["w:v", "r:v", "r:vm"], fn="vscale", mem_size=64,
      note="src1 * 2^int32(src2) rounded like vmulps (rounding override or MXCSR.RC; FTZ/DAZ); out of range gives inf or 0 (R27 pp.591-592)")
 _add("vpermd", "vector_long", ["w:v", "r:v", "r:vm"], fn="vpermd", mem_size=64, note="dword permute: dst[i] = src2[idx[i] & 15]")
@@ -188,6 +210,17 @@ for _n, _k in (("vpaddd", "add"), ("vpsubd", "sub"), ("vpsubrd", "subr"), ("vpan
     _add(_n, "vector_arith", ["w:v", "r:v", "r:vm"], fn="vint2", opk=_k, mem_size=64)
 _add("vpmadd231d", "vector_arith", ["rw:v", "r:v", "r:vm"], fn="vpmadd231d", mem_size=64,
      note="dst = dst + low32(src1 * src2) per lane; costed like vpmulld (class vector_arith; the integer multiply latency is not measured separately)")
+# Not measured on the card: costed like vpaddd and vpmadd231d (class vector_arith); the mask result like that of a compare.
+_NOCOST = "; cost assumed equal to the other vector arithmetic (not measured)"
+for _n, _k in (("vpadcd", "adc"), ("vpaddsetcd", "addsetc"), ("vpsbbd", "sbb"), ("vpsbbrd", "sbbr"), ("vpsubsetbd", "subsetb"), ("vpsubrsetbd", "subrsetb")):
+    _add(_n, "vector_arith", ["rw:v", "rw:k", "r:vm"], fn="vcarry", opk=_k, mem_size=64,
+         note="carry or borrow of each lane in the second operand's mask bit; lanes the write mask leaves out keep both (R27 pp.429, 435, 524, 527, 562, 565)" + _NOCOST)
+for _n, _k in (("vpaddsetsd", "i32"), ("vaddsetsps", "f32")):
+    _add(_n, "vector_arith", ["w:v", "r:v", "r:vm"], fn="vsetsign", fmt=_k, mem_size=64, writes_mask=True,
+         note="sum; the sign of each result goes into the write mask itself (R27 pp.120, 438)" + _NOCOST)
+for _n, _k in (("vpmadd233d", "i32"), ("vfmadd233ps", "f32")):
+    _add(_n, "vector_arith", ["w:v", "r:v", "r:vm"], fn="vmadd233", fmt=_k, mem_size=64,
+         note="src1 * scale + bias, scale = element 1 and bias = element 0 of each group of four of src2 (R27 pp.224-226, 493-495)" + _NOCOST)
 for _n, _k in (("vpandq", "and"), ("vporq", "or"), ("vpxorq", "xor"), ("vpandnq", "andn")):
     _add(_n, "vector_arith", ["w:v", "r:v", "r:vm"], fn="vint2q", opk=_k, mem_size=64, note="64-bit logic (KNC has no 64-bit integer arithmetic)")
 for _n, _k in (("vpslld", "shl"), ("vpsrld", "shr"), ("vpsrad", "sar")):
@@ -301,6 +334,34 @@ for _a, _b in (("fildll", "fildq"), ("fistpll", "fistpq"), ("fisttpll", "fisttpq
         INSTRUCTIONS[_a] = dict(INSTRUCTIONS[_b], name=_a, alias_of=_b)
 
 
+def _forms_of(name, rec):
+    if not name.startswith("v") or name.startswith("vprefetch"):
+        return "none"
+    if rec["class"] in ("vector_load", "vector_store", "vector_packstore", "vector_gather", "vector_scatter"):
+        if name.endswith(("pd", "q", "sd", "64x4", "dqa64")):
+            return "load_64"
+        return "load_ps" if name.endswith("ps") or name in ("vbroadcastss", "vbroadcastf32x4") else "load_d"
+    if name in ("vpermd", "vpermf32x4", "vrcp23ps", "vrsqrt23ps", "vlog2ps", "vexp223ps"):
+        return "none"
+    if name in ("vpmadd233d", "vfmadd233ps"):
+        return "group32"
+    if name == "vcvtps2pd":
+        return "half32"
+    if name in ("vcvtfxpntdq2ps", "vcvtfxpntudq2ps", "vscaleps", "vfixupnanps"):
+        return "si32"
+    if name.startswith("vcvtfxpntps2"):
+        return "sf32"
+    if name.startswith(("vcvtpd2", "vcvtfxpntpd2")) or name.endswith(("pd", "q")) and name != "vpcmpd":
+        return "s64"
+    if name.endswith("ps"):
+        return "sf32"
+    return "si32"
+
+
+for _n, _rec in INSTRUCTIONS.items():
+    _rec["forms"] = _forms_of(_n, _rec)
+
+
 def lookup(mnemonic):
     return INSTRUCTIONS.get(mnemonic.lower())
 
@@ -316,5 +377,5 @@ def capabilities_table():
         if "alias_of" in rec:
             continue
         rows.append({"mnemonic": name, "class": rec["class"], "pipes": CLASSES[rec["class"]]["pipes"],
-                     "functional": rec["fn"] is not None, "note": rec.get("note", "")})
+                     "functional": rec["fn"] is not None, "forms": rec["forms"], "note": rec.get("note", "")})
     return rows
