@@ -1,6 +1,6 @@
 {
   "name": "knc-twin",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Software twin of the Intel Xeon Phi Knights Corner coprocessor (KNC, IMCI): runs kernels exactly, predicts cycles from one hardware thread to the whole card, computes lower bounds and compares schedules. Python 3.8 or later, standard library only.",
   "author": {
     "name": "xuzhiren023",

@@ -5,7 +5,17 @@ latency, independent ops for a throughput, a cold stream for memory latency). Ea
 kernel JSON here plus, once measured, its `measurement.json` (schema
 `knc-twin.native-measurement/1`) and the `request.json` it answers.
 
-Currently empty. The measured parameters in `profiles/card-7120-measured.json` were imported
+One so far, a probe instead of a kernel JSON: `s18-277-packing/` tests the masked packing stores and unpacking loads against the
+instruction manual and times `popcnt`, `lzcnt` and `tzcnt` (0.5.5, K51 and K52). It needs a K1OM compiler and a card; the
+binary that ran was built with GCC-KNC 16.2.0, and this shorter line builds the same two files:
+
+    k1om-mpss-linux-gcc -std=gnu99 -O2 -o probe.mic probe.c forms.s
+
+`./probe.mic` runs on one core in a few seconds; exit 0 means that everything was as the manual says. `result-7120a.txt` is its
+output. Without a card, `gcc -O2 -DHOST=1 probe.c` tests the probe itself and must pass; `-DHOST=2` puts the fault of 0.5.4 in
+place of the instructions and must report differences.
+
+The measured parameters in `profiles/card-7120-measured.json` were imported
 from the gcc_knc project's own characterization binaries (S6-03, S8-01, S8-10, S8-12, S8-17;
 job ids in the profile), not from kernels in this directory.
 

@@ -578,7 +578,7 @@ class CoreSim(object):
             return False
         if u_ev.stub is not None or v_ev.stub is not None:
             return False
-        if v.cls not in self.v_eligible:
+        if v.cls not in self.v_eligible or (u.op == v.op and v.op in isa.ONE_PER_SLOT):
             return False
         if v.op in isa.EXTEND_OPS:
             self._extend_extra(v)

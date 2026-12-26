@@ -42,6 +42,8 @@ and are checked row by row in `validation.md`.
 - A pair must have no register, address, mask or flag dependency between its members, except
   `cmp/jcc` and `test/jcc` (R02 p.56). `dec/jnz` and `sub/jnz` are not paired (not documented;
   native request candidate).
+- Two `lzcnt` never issue together; two `popcnt` or two `tzcnt` do, and each of the three pairs with an add behind it
+  (S18-277, one Xeon Phi 7120A, one thread). An `lzcnt` behind another instruction: R02 p.34, not measured.
 - A `nop` takes no partner on either side (S6-03 agi.gap1-4; S12-31 one_15: fifteen
   single-byte NOPs cost one issue each); an unconditional `jmp` does not issue in the V slot
   (S8-01 C10 fixed row: cmp/je, add, jmp are three issue events). Conditional branches do pair as
@@ -236,14 +238,14 @@ multiply (3); only the sum of the two latencies is measured (7 cycles per `fldl;
 ## Functional semantics
 
 Exact for the operations listed as functional in `capabilities`: scalar integer ALU with
-flags in 8/16/32/64 bits, conditional branches and setcc, mask ops, int32 vector ops and int64
+flags in 8/16/32/64 bits, `popcnt`, `lzcnt` and `tzcnt`, conditional branches and setcc, mask ops, int32 vector ops and int64
 logic, the carry, borrow and sign-setting forms (`vpadcd`, `vpaddsetcd`, `vpsbbd`, `vpsbbrd`, `vpsubsetbd`,
 `vpsubrsetbd`, `vpaddsetsd`, `vaddsetsps`), `vpmadd233d` and `vfmadd233ps`, f32/f64 add/sub/subr/mul/max/min/FMA with one rounding in the requested mode and FTZ/DAZ
 policy, compares to masks, blends, conversions (dq<->ps, pd->dq, ps<->pd, round, with the
 fraction-bits field; rules below), register
 swizzles, broadcasts, up/down conversions (float16/uint8/sint8/uint16/sint16), masked loads
-and stores (merge semantics: IMCI has no zeroing masks), vloadunpack/vpackstore halves with the
-64-byte boundary rule, dword/qword gather and scatter with completion masks, `vpermd`,
+and stores (merge semantics: IMCI has no zeroing masks), vloadunpack/vpackstore halves (the lanes
+the mask selects lie side by side in memory, divided at the 64-byte boundary), dword/qword gather and scatter with completion masks, `vpermd`,
 `vpermf32x4`, `vgetexpps/pd`, `vgetmantps/pd` (intervals and sign control), `vscaleps`, `vgmaxps/pd`,
 `vgminps/pd` (R27 FpMax/FpMin: NaN yields the other operand), the full `vpcmpd`/`vpcmpud` predicate
 family, `vpblendmd/q`, `vfixupnanps/pd`, `stmxcsr`, and the x87 stack including `fcoms/fcoml/fcomps/fcompl`

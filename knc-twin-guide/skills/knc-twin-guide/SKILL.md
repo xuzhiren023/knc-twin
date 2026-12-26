@@ -84,7 +84,8 @@ Four cases are outside every scope however a run is set up:
 - **A raised core clock.** The profiles describe the card at 1.238 GHz and, with Turbo, at
   1.333 GHz. Nothing was measured at a raised reference clock, so an overclocked card is not
   simulated.
-- **Another card.** Every measurement is from one Xeon Phi 7120P. Applied to a 7120A (the same
+- **Another card.** Every comparison row is from one Xeon Phi 7120P; a 7120A gave tests of single
+  instructions only. Applied to a 7120A (the same
   part with a fan) a forecast is an estimate until rows from that card agree. The 3120 and 5110P
   profiles are transfers and always give estimates.
 
@@ -107,7 +108,7 @@ the tolerances are the envelope of the rows that agree, not a guarantee for a ne
 - **Not for**: replacing a run on the card. It is not a system emulator: no operating system,
   system calls, files, MPI or shared-memory processes, and no whole-program execution. At about
   20,000 simulated instructions per second it covers functions and loops, not an application run.
-- **Clock and card**: every measurement is from one Xeon Phi 7120P, and the simulator covers that
+- **Clock and card**: every comparison row is from one Xeon Phi 7120P, and the simulator covers that
   card at its stock clocks: 1.238 GHz with Turbo off and ECC on by default, Turbo on (1.333 GHz)
   and ECC off as measured card states. An overclocked card has no profile and no measurement: a
   figure for one, or for another card, is an estimate at best.
@@ -134,7 +135,7 @@ the tolerances are the envelope of the rows that agree, not a guarantee for a ne
 
 ## 6. About the reference documents
 
-They are copies of the simulator's own documents at version 0.5.4. Files they name under
+They are copies of the simulator's own documents at version 0.5.5. Files they name under
 `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the
 project repository. `LEAD-REQUEST.md`, which they cite for measurements still to be made, is the
 GCC-KNC project's internal work list and is not published.

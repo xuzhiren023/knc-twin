@@ -41,8 +41,8 @@ to work around.
   is 1.238 GHz with Turbo off and ECC on; Turbo on (1.333 GHz) and ECC off are measured states
   that an overlay selects (`profiles/state-turbo-on.json`, `profiles/state-ecc-off.json`). A
   raised reference clock has no profile and no measurement.
-- **Another card, with confidence.** Every measurement is from one Xeon Phi 7120P. A 7120A has
-  no row, so a figure for it is an estimate; the 3120 and 5110P profiles are transfers and
+- **Another card, with confidence.** Every comparison row is from one Xeon Phi 7120P. A 7120A gave
+  tests of single instructions only (0.5.4, 0.5.5) and has no row, so a figure for it is an estimate; the 3120 and 5110P profiles are transfers and
   always give estimates.
 - **Every instruction.** It supports a subset of IMCI, x87 and scalar instructions and stops
   with `unsupported` on anything else. The cost of a lock prefix and of a fence is unmeasured: a
@@ -90,7 +90,7 @@ Independent simulations run side by side on the host's cores: `batch`, `rollup`,
 environment variable `KNC_TWIN_JOBS`). The default uses the host's processors, eight at most, and
 the results do not depend on the number of processes. One simulation is one sequential run.
 
-Status: engine 0.5.4. `card-7120-measured` is built from the gcc_knc project's native
+Status: engine 0.5.5. `card-7120-measured` is built from the gcc_knc project's native
 microbenchmarks on a Xeon Phi 7120P. One core: its predictions are compared with 119 measured
 characterization rows and with compiled code from the binaries that ran on the card (S12-31 row
 loops and HPCG kernels, S12-30 sparse products); `references/validation.md` gives the held-out

@@ -41,7 +41,7 @@
           "predicted_cycles": 34,
           "status": "ok"
         },
-        "engine_version": "0.5.4",
+        "engine_version": "0.5.5",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -89,7 +89,7 @@
           "predicted_cycles": 33,
           "status": "ok"
         },
-        "engine_version": "0.5.4",
+        "engine_version": "0.5.5",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -141,7 +141,7 @@
           "predicted_cycles": 105,
           "status": "ok"
         },
-        "engine_version": "0.5.4",
+        "engine_version": "0.5.5",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -193,7 +193,7 @@
           "predicted_cycles": 93,
           "status": "ok"
         },
-        "engine_version": "0.5.4",
+        "engine_version": "0.5.5",
         "profile_hash": "e69b77c7e211d895adfc4ebe4d4c7ade0045b35eb5f372c38e23c4b8f762304d",
         "scenarios": [
           {
@@ -366,7 +366,7 @@
       "worst_abs_error_pct": 13.2
     }
   },
-  "generated_utc": "2026-12-24T04:45:22Z",
+  "generated_utc": "2026-12-26T14:05:35Z",
   "invocation": [
     "scripts/validate_heldout.py",
     "--kernels-s",
@@ -381,9 +381,7 @@
     "tests/heldout_native",
     "--record",
     "--max-seconds",
-    "0",
-    "--jobs",
-    "5"
+    "0"
   ],
   "notes": [
     "predicted = slope of completion cycles between 2 and 4 rounds, divided by 32 units per round; TSC ticks and core cycles are treated as equal (0.5% difference on this card)",
@@ -562,7 +560,7 @@
     "synthetic": false,
     "version": "0.5.0"
   },
-  "python_seconds": 336.5,
+  "python_seconds": 199.5,
   "ranking": {
     "groups": {
       "agi_gap@threads_1": {

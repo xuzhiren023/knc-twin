@@ -51,7 +51,7 @@ compute on what they read are outside them.
 | One core, compiled loops held out from calibration | 97 measured rows | median error 3.2%, largest 17.9%; right winner in 27 of 27 pairs |
 | Several cores | 140 measured rows | 76 inside a stated scope (tolerances 5% to 11%), 28 used for calibration, 36 outside every scope and listed with their errors |
 
-All measurements come from one Xeon Phi 7120P. The several-core comparison is in-sample, so its
+All rows of this table come from one Xeon Phi 7120P. The several-core comparison is in-sample, so its
 tolerances are an envelope and not a guarantee for a new case. The twin ranks changes; the card
 decides.
 

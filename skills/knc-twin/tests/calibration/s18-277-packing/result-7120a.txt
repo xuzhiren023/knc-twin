@@ -1,0 +1,69 @@
+# Output of probe.c and forms.s on one Xeon Phi 7120A, 2026-12-26: one thread, exit 0.
+# PACK: cases = start offsets x 16 masks; low_bad, high_bad, both_bad = cases in which the low half alone, the high half
+# alone, or both together did not do what the manual says. COST: time-stamp ticks per instruction in a loop of 64.
+PACK store ps none cases 256 low_bad 0 high_bad 0 both_bad 0
+PACK store ps float16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK store ps uint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK store ps sint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK store ps uint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK store ps sint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK store d none cases 256 low_bad 0 high_bad 0 both_bad 0
+PACK store d uint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK store d sint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK store d uint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK store d sint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK store pd none cases 128 low_bad 0 high_bad 0 both_bad 0
+PACK store q none cases 128 low_bad 0 high_bad 0 both_bad 0
+PACK load ps none cases 256 low_bad 0 high_bad 0 both_bad 0
+PACK load ps float16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK load ps uint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK load ps sint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK load ps uint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK load ps sint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK load d none cases 256 low_bad 0 high_bad 0 both_bad 0
+PACK load d uint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK load d sint8 cases 1024 low_bad 0 high_bad 0 both_bad 0
+PACK load d uint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK load d sint16 cases 512 low_bad 0 high_bad 0 both_bad 0
+PACK load pd none cases 128 low_bad 0 high_bad 0 both_bad 0
+PACK load q none cases 128 low_bad 0 high_bad 0 both_bad 0
+ALIGN store ps none offset 1 faults 2 of 2
+ALIGN store ps float16 offset 1 faults 2 of 2
+ALIGN store ps uint16 offset 1 faults 2 of 2
+ALIGN store ps sint16 offset 1 faults 2 of 2
+ALIGN store d none offset 1 faults 2 of 2
+ALIGN store d uint16 offset 1 faults 2 of 2
+ALIGN store d sint16 offset 1 faults 2 of 2
+ALIGN store pd none offset 1 faults 2 of 2
+ALIGN store q none offset 1 faults 2 of 2
+ALIGN load ps none offset 1 faults 2 of 2
+ALIGN load ps float16 offset 1 faults 2 of 2
+ALIGN load ps uint16 offset 1 faults 2 of 2
+ALIGN load ps sint16 offset 1 faults 2 of 2
+ALIGN load d none offset 1 faults 2 of 2
+ALIGN load d uint16 offset 1 faults 2 of 2
+ALIGN load d sint16 offset 1 faults 2 of 2
+ALIGN load pd none offset 1 faults 2 of 2
+ALIGN load q none offset 1 faults 2 of 2
+COST add64_chain ticks_per_instruction 2.0314
+COST add64_free ticks_per_instruction 1.0314
+COST imul64_chain ticks_per_instruction 9.0157
+COST popcnt64_chain ticks_per_instruction 2.0314
+COST popcnt64_free ticks_per_instruction 1.0314
+COST popcnt64_pair ticks_per_instruction 1.0314
+COST popcnt32_chain ticks_per_instruction 2.0314
+COST popcnt32_free ticks_per_instruction 1.0314
+COST popcnt32_pair ticks_per_instruction 1.0314
+COST lzcnt64_chain ticks_per_instruction 2.0314
+COST lzcnt64_free ticks_per_instruction 2.0314
+COST lzcnt64_pair ticks_per_instruction 1.0314
+COST lzcnt32_chain ticks_per_instruction 2.0314
+COST lzcnt32_free ticks_per_instruction 2.0314
+COST lzcnt32_pair ticks_per_instruction 1.0314
+COST tzcnt64_chain ticks_per_instruction 2.0314
+COST tzcnt64_free ticks_per_instruction 1.0314
+COST tzcnt64_pair ticks_per_instruction 1.0314
+COST tzcnt32_chain ticks_per_instruction 2.0314
+COST tzcnt32_free ticks_per_instruction 1.0314
+COST tzcnt32_pair ticks_per_instruction 1.0314
+RESULT AS THE MANUAL differences 0

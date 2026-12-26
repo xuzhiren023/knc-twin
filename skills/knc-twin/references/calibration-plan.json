@@ -189,6 +189,17 @@
       "why": "every sparse and indexed loop starts with one; both values are assumed"
     },
     {
+      "id": "bit-count",
+      "settles": "whether an lzcnt issues behind another instruction, and whether the unit of popcnt, lzcnt or tzcnt stays busy for a second cycle",
+      "parameters": [],
+      "body": [
+        "vpaddd %zmm1, %zmm2, %zmm3",
+        "lzcntq %rcx, %rax"
+      ],
+      "variants": "one thread for the pair in the body, where only the lzcnt can take the V pipe; two and four threads for eight independent results of each count",
+      "why": "S18-277 timed them with one thread and with the lzcnt first in each pair; R02 p.34 lists all three for the V pipe"
+    },
+    {
       "id": "taken-branch",
       "settles": "the core cycle lost after a taken branch at two threads, and for jknzd",
       "parameters": [

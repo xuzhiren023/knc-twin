@@ -104,6 +104,14 @@ EXTEND_OPS = frozenset(("movslq", "movsbl", "movsbq", "movswl", "movswq", "movzb
 _add("cltq", "scalar_alu", [], fn="cltq", note="rax = sign-extend eax")
 _add("cltd", "scalar_alu", [], fn="cltd", note="edx = sign of eax")
 _add("cqto", "scalar_alu", [], fn="cqto", note="rdx = sign of rax")
+# R27 pp.630-633, 637-638: register source only, 32 and 64 bits only. Cost: S18-277, one Xeon Phi 7120A, one thread: that of
+# an add, but two lzcnt never issue together (ONE_PER_SLOT). R02 p.34 lists all three for the V pipe.
+BIT_COUNTS = frozenset(("popcnt", "lzcnt", "tzcnt"))
+ONE_PER_SLOT = frozenset(("lzcnt",))
+for _n in sorted(BIT_COUNTS):
+    _add(_n, "scalar_alu", ["w:g", "r:g"], fn="bitcount", flags_w=True, widths=(32, 64),
+         note="register source, 32 or 64 bits; costs what an add costs%s (measured, S18-277, one thread)" %
+              (", but two never issue together" if _n in ONE_PER_SLOT else ""))
 _add("inc", "scalar_alu", ["rw:gm"], fn="incdec", flags_w=True, note="does not change CF")
 _add("dec", "scalar_alu", ["rw:gm"], fn="incdec", flags_w=True, note="does not change CF")
 _add("neg", "scalar_alu", ["rw:gm"], fn="neg", flags_w=True)
@@ -252,9 +260,9 @@ for _n in ("vmovnrngoaps", "vmovnraps", "vmovnrngoapd", "vmovnrapd"):
 for _half in ("l", "h"):
     for _suf, _elem in (("ps", 4), ("pd", 8), ("d", 4), ("q", 8)):
         _add("vloadunpack%s%s" % (_half, _suf), "vector_load", ["rw:v", "r:m"], fn="vunpack", half=_half, elem=_elem, mem_size=64,
-             note="unaligned load half: l takes the elements before the next 64-byte boundary, h those at or after it; masked merge; up-conversions on the memory operand")
+             note="unpacking load half: the lanes the mask selects lie side by side in memory; l takes those before the next 64-byte boundary, h those at or after it; other lanes keep their value; up-conversions on the memory operand")
         _add("vpackstore%s%s" % (_half, _suf), "vector_packstore", ["w:m", "r:v"], fn="vpackstore", half=_half, elem=_elem, mem_size=64,
-             note="unaligned store half; masked; down-conversions on the register operand")
+             note="packing store half: the lanes the mask selects are stored side by side; halves as in the load; down-conversions on the register operand")
 _add("vgatherdps", "vector_gather", ["w:v", "r:mi"], fn="vgather", elem=4, fmt="f32", note="dword gather with masked completion: gathered lanes have their mask bit cleared")
 _add("vpgatherdd", "vector_gather", ["w:v", "r:mi"], fn="vgather", elem=4, fmt="i32")
 _add("vgatherdpd", "vector_gather", ["w:v", "r:mi"], fn="vgather", elem=8, fmt="f64", note="8 doubles; the low 8 dword indices are used")

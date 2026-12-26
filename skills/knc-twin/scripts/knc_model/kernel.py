@@ -510,6 +510,8 @@ class Insn(object):
             self.width = widths.pop() if widths else (64 if self.kind in ("scalar", "rmw", "load", "store", "branch") else None)
         elif self.width not in (8, 16, 32, 64):
             raise Unsupported("instruction %s: width %r not supported" % (self.id, self.width))
+        if self.width not in self.spec.get("widths", (self.width,)):
+            raise InvalidInput("instruction %s: %s has no %d-bit form" % (self.id, self.op, self.width))
         if self.mem is not None:
             if self.spec.get("mem_size") is not None and not self.op.startswith(("movs", "movz")):
                 self.mem_bytes = self.spec["mem_size"]

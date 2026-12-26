@@ -117,7 +117,8 @@ def _issue_events_lower(insns, v_el):
     v = sum(1 for i in insns if i.cls in v_el and isa.CLASSES[i.cls]["pipes"] != "UV_both")
     both = sum(1 for i in insns if isa.CLASSES[i.cls]["pipes"] == "UV_both")
     pairs = min((n - both) // 2, v)
-    return n - pairs  # UV_both instructions cannot pair at all
+    alone = sum(1 for i in insns if i.op in isa.ONE_PER_SLOT)
+    return max(n - pairs, alone)  # UV_both instructions cannot pair at all
 
 
 def _resource_terms(insns_with_ev, profile, assume):

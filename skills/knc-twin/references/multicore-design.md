@@ -1,6 +1,6 @@
 # The multi-core model (`--scale unit|ring`)
 
-Engine 0.5.4. This file says what the unit and ring scales simulate, where each number comes
+Engine 0.5.5. This file says what the unit and ring scales simulate, where each number comes
 from, and how to read a result. What was compared with the card, row by row, is
 `references/card-validation.md`; the summary and the limits are in `references/validation.md`.
 

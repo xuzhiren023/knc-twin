@@ -33,6 +33,15 @@ def extend_extra(insn, get, assume):
     return get("latency.scalar_extend_extra")
 
 
+def note_bit_count(insn, assume):
+    if insn.op in isa.BIT_COUNTS:
+        assume("popcnt, lzcnt and tzcnt: cost measured with one thread only (S18-277, Xeon Phi 7120A), which cannot show a unit "
+               "that stays busy for a second cycle; with more threads the cost is assumed")
+    if insn.op in isa.ONE_PER_SLOT:
+        assume("lzcnt: two never issue together (measured, S18-277); that one may issue behind another instruction rests on "
+               "R02 p.34 and was not measured")
+
+
 def result_latency(insn, get, assume, memory=None, l1=None, lines=1):
     """Cycles from issue to result; memory/l1 are resolved load-to-use costs.
 
@@ -61,6 +70,7 @@ def result_latency(insn, get, assume, memory=None, l1=None, lines=1):
     if insn.has_swizzle and cls == "vector_arith":
         assume("a swizzled register source raises the operation to the long-vector latency (S6-03 swizzle_*.lat 6)")
         return get("latency.vector_long")
+    note_bit_count(insn, assume)
     return get(key) + extend_extra(insn, get, assume)
 
 

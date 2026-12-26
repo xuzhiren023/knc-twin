@@ -6,7 +6,7 @@ description: Run supported KNC/IMCI simulations from one core to the whole Xeon 
 
 # knc-twin
 
-Engine version: 0.5.4.
+Engine version: 0.5.5.
 
 **Multi-core (`--scale unit|ring`)** simulates up to eight cores in detail on the 7120's ring,
 64 tag directories and 16 GDDR5 channels. At `unit` only those cores run; at `ring` every other
@@ -42,7 +42,8 @@ reason. Four cases are outside every scope however the run is set up:
   so neither misses nor agreement.
 - **A raised core clock.** The profiles describe the card at 1.238 GHz and, with Turbo, at
   1.333 GHz. Nothing was measured at a raised reference clock and no overlay exists for one.
-- **Another card.** Every measurement is from one Xeon Phi 7120P. A result class describes that
+- **Another card.** Every comparison row is from one Xeon Phi 7120P; a 7120A gave tests of single
+  instructions only. A result class describes that
   card: applied to a 7120A (the same part with a fan) a forecast is an estimate until rows from
   that card agree. The 3120 and 5110P profiles are transfers and always give estimates.
 
@@ -85,7 +86,7 @@ relative to that file; the current directory does not matter.
   simulated instructions per second it covers functions and loops (millions of instructions),
   not a forecast run. Accuracy questions about a whole application (for example a WRF physics
   option) are outside it. Final speed numbers come from the card.
-- **Clock and card**: every measurement is from one Xeon Phi 7120P, and the twin simulates that
+- **Clock and card**: every comparison row is from one Xeon Phi 7120P, and the twin simulates that
   card at its stock clocks: 1.238 GHz with Turbo off and ECC on by default, Turbo on (1.333 GHz)
   and ECC off through the state overlays (Profiles, below). An overclocked card (a raised
   reference clock) has no profile and no measurement at any scale: a figure for one, or for
@@ -277,7 +278,7 @@ prefix and fence cost); nothing gets a silent default. Sensitivity overlays:
 on. `state-turbo-on` (1.333 GHz and the idle memory latency at that clock) and `state-ecc-off`
 (the channel service times without ECC) are overlays for the other measured states; the engine
 recognizes the state from the values and applies each scope only in the states it has rows in.
-A raised reference clock and the 7120A have no measurement and no overlay.
+A raised reference clock has no measurement, the 7120A no comparison row, and neither an overlay.
 
 ## References
 

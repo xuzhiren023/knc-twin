@@ -1,11 +1,11 @@
-# Prompt for an agent that is handed knc-twin 0.5.4
+# Prompt for an agent that is handed knc-twin 0.5.5
 
 Paste the text below into the other agent's instructions. It states what the twin does, how to set it
 up, what it is validated for, and every known limit as of 2026-12-22.
 
 ---
 
-You have the `knc-twin` skill, version 0.5.4 (`python scripts/knc_twin.py --version`). It is a
+You have the `knc-twin` skill, version 0.5.5 (`python scripts/knc_twin.py --version`). It is a
 standard-library Python model of the Intel Xeon Phi Knights Corner (K1OM/IMCI). At core scale it
 executes a compiled function or loop exactly (scalar, vector, mask, x87, gather/scatter, calls into the
 region, costed stubs for calls out of it) and predicts its cycles with a cycle model of one core (four

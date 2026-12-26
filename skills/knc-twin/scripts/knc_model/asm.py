@@ -28,7 +28,8 @@ _IGNORED_DIRECTIVES = (".text", ".globl", ".global", ".p2align", ".align", ".typ
 _LABEL_RE = re.compile(r"^([A-Za-z_.$][\w.$]*|\d+):(.*)$")
 _MEM_RE = re.compile(r"^(?P<disp>[^()]*)\((?P<inner>[^)]*)\)$")
 _SIZE_SUFFIX_OPS = ("mov", "add", "sub", "and", "or", "xor", "adc", "sbb", "cmp", "test", "lea", "inc", "dec", "neg", "not",
-                    "shl", "shr", "sar", "sal", "imul", "idiv", "div", "push", "pop", "bt", "xchg", "xadd", "cmpxchg")
+                    "shl", "shr", "sar", "sal", "imul", "idiv", "div", "push", "pop", "bt", "xchg", "xadd", "cmpxchg",
+                    "popcnt", "lzcnt", "tzcnt")
 _ROUNDING = {"rn": "rn", "rd": "rd", "ru": "ru", "rz": "rz", "rn-sae": "rn", "rd-sae": "rd", "ru-sae": "ru", "rz-sae": "rz"}
 _SAE = {"sae", "rn-sae", "rd-sae", "ru-sae", "rz-sae"}
 _ALIASES = {"retq": "ret", "callq": "call", "jmpq": "jmp", "repz": "rep", "pushq": "push", "popq": "pop", "leaveq": "leave"}

@@ -3,6 +3,103 @@
 Every change to this working copy is recorded here, newest version first. Each engine fix names
 the test that failed before it and passes after it.
 
+## 0.5.5 (2026-12-26)
+
+Engine version 0.5.4 -> 0.5.5. Packing stores and unpacking loads put masked lanes in the wrong places, and three
+instructions were missing. Both were found by the project while tuning its own kernels.
+
+### The issue
+
+`vpackstorelps` and `vpackstorehps` together store the lanes a mask selects to any address: "l" writes the part before the next
+64-byte line, "h" the part after it. Take a register with the values a0 to a15 and the mask 0x5555, which selects the eight even
+lanes. A dot is memory that is not written.
+
+```text
+start on a 64-byte line
+  0.5.4     a0 .  a2 .  a4 .  a6 .  a8 .  a10 .  a12 .  a14 .
+  hardware  a0 a2 a4 a6 a8 a10 a12 a14 .  .  .  .  .  .  .  .
+
+start 16 bytes before a line   written by "l"   |  written by "h"
+  0.5.4                        a0 .  a2 .       |  a4 .  a6 .  a8 .  a10 .  a12 .  a14 .
+  hardware                     a0 a2 a4 a6      |  a8 a10 a12 a14 .  .  .  .  .  .  .  .
+```
+
+The twin stored lane i at place i and left holes. The hardware packs: the selected lanes lie side by side, and where the line
+ends between them depends on how many are selected. The loads had the same fault the other way round: with that mask,
+`vloadunpacklps` and `vloadunpackhps` read the elements 0, 2, 4, ... of memory where the hardware reads 0, 1, 2, ...
+
+**Who was affected.** Kernels that use one of these sixteen instructions under a mask with a gap below a selected lane: packing
+(compress), unpacking (expand), the store or load of one higher lane. For them a correct program could be reported as
+`functional_mismatch`, and a wrong one that relied on the holes as `ok`. The cache lines of the access could be wrong too, and
+with them cycles and bounds. **Not affected:** these instructions without a mask, or with a mask of the lowest n lanes, as in a
+loop tail; and every kernel without them.
+
+### Why we hold the new behaviour to be right
+
+Two grounds that do not depend on each other: Intel's manual, and a run on a card.
+
+**The manual** is the *Intel Xeon Phi Coprocessor Instruction Set Architecture Reference Manual*, Intel, reference number
+327364-001, September 7, 2012 ("R27"). In our words:
+
+| instructions | pages | what it says |
+|---|---|---|
+| `vpackstoreh` d, pd, ps, q; `vpackstorel` d, pd, ps, q | 405-416; 417-428 | the lanes with their mask bit set form a row in memory without holes, lowest lane first; "l" writes what lies before the first 64-byte line boundary after the start, "h" the rest |
+| `vloadunpackh` d, pd, ps, q; `vloadunpackl` d, pd, ps, q | 349-360; 361-372 | the same row, read into the selected lanes |
+| both | for example 369, 413 | an address that is not a multiple of the element's size in memory faults |
+| `lzcnt`, `popcnt`, `tzcnt` | 630-631, 632-633, 637-638 | result and flags; register source only, 32 or 64 bits |
+
+**The card** was one Xeon Phi 7120A, one thread. The probe compares each instruction with a second model written from the
+manual's text:
+
+- 26 forms: 13 stores and 13 loads, that is ps, pd, d and q with every memory conversion;
+- 16 masks: none, all, single lanes, alternate lanes, halves and six random ones;
+- every start offset in a line that the element's size allows;
+- the low half alone, the high half alone, and both together.
+
+That makes 44,544 comparisons, and **none differed**. The 18 forms with elements of more than one byte were also given an odd address: all faulted, in
+both halves. The probe can see the old fault: run on a PC with the holes of 0.5.4 in place of the instructions, it reports
+differences. Source, build line and output are in `tests/calibration/s18-277-packing/`, so anybody with a card can repeat it.
+
+**The three bit counts.** Results and flags follow the manual, and an earlier probe on a Xeon Phi 7120P agreed (S15-06). The
+manual gives no cost. The same run on the 7120A timed them, in ticks per instruction in loops of 64 (the loop itself adds 0.03):
+
+| | each waits for the one before | independent | alternating with an independent `add` |
+|---|---:|---:|---:|
+| `add`, for comparison | 2.03 | 1.03 | |
+| `popcnt`, `tzcnt` | 2.03 | 1.03 | 1.03 |
+| `lzcnt` | 2.03 | **2.03** | 1.03 |
+
+So each costs what an add costs, but two `lzcnt` never issue in the same cycle. 32 and 64 bits gave the same figures.
+
+**Still assumed.** One thread issues every second cycle at most. The run therefore shows a latency of two cycles or less, not
+which; and it cannot show a unit that stays busy for a second cycle, so the cost with two or more threads per core is assumed.
+In the timed pairs the `lzcnt` came first. That it can also issue as the second of a pair rests on a published table (R. Rahman,
+*Intel Xeon Phi Coprocessor Architecture and Tools*, Apress 2013, Table 3-1, p.34) and was not measured. Every run that uses a
+bit count prints this. The packing rule was run on the 7120A only.
+
+### What changed
+
+| id | what | rests on | test class |
+|---|---|---|---|
+| K51 | `vpackstorel*`, `vpackstoreh*`, `vloadunpackl*` and `vloadunpackh*` place the selected lanes side by side, for ps, pd, d, q and every conversion. The address, the bytes and the cache lines of the access follow. An address that is not a multiple of the element's size in memory is now an error, because it faults on the hardware. | manual; card (S18-277, one Xeon Phi 7120A) | `Packing` |
+| K52 | New: `popcnt`, `lzcnt` and `tzcnt`, 32 and 64 bits, register source. Two `lzcnt` never issue together, in the schedule and in the lower bound. The binary adapter refuses the x86 bytes of the three, which are not these instructions on KNC. | manual; results and flags also card (S15-06, one Xeon Phi 7120P); cost: card (S18-277, one Xeon Phi 7120A, one thread) | `BitCounts` |
+
+- Tests: `tests/test_v055_packing.py`, 8 new ones, 526 in all. The packing tests have their own model of the instructions, all
+  forms, 16 masks and 64 start offsets. Seven of the eight fail on 0.5.4; the eighth pins that no mask means every lane.
+- New in the distribution: the probe and its output, `tests/calibration/s18-277-packing/`.
+- **Results to repeat:** those of the affected kernels above, `functional` verdicts first, then cycles and bounds. A kernel that now
+  stops at an unaligned address would fault on the card as well. Kernels with a bit count were refused before and now run.
+
+### Changes that widen the error range
+
+None. No prediction that is compared with the card moved: 7,180 recorded one-core values (seven rows need local captures and
+were not replayed), the 140 several-core rows and the six check rows are those of 0.5.4 to the last digit. The several-core
+rows ran before the `lzcnt` rule was added; none of them has an `lzcnt`.
+
+### Not covered
+
+`tzcnti`, the form with a start index, is still refused.
+
 ## 0.5.4 (2026-12-23)
 
 Engine version 0.5.3 -> 0.5.4: wrong values of conversions, memory operands that no instruction can have, and

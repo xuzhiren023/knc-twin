@@ -795,6 +795,19 @@ class Interpreter(object):
             v = to_signed(v, sw) & ((1 << dw) - 1)
         self.rset(cx, dst, v, dw)
 
+    def h_bitcount(self, cx, insn, ev, trace_mem, stream):
+        """R27 pp.630-633, 637-638. A zero source counts as the operand width in lzcnt and tzcnt."""
+        dst, src = insn.operands
+        v = self.rget(cx, src)
+        if insn.op == "popcnt":
+            r = bin(v).count("1")
+        elif v == 0:
+            r = insn.width
+        else:
+            r = insn.width - v.bit_length() if insn.op == "lzcnt" else (v & -v).bit_length() - 1
+        self.rset(cx, dst, r)
+        cx.flags.update(ZF=int(r == 0), CF=int(v == 0 and insn.op != "popcnt"), SF=0, OF=0, PF=0)
+
     def h_cltq(self, cx, insn, ev, trace_mem, stream):
         cx.gpr["rax"] = to_signed(cx.gpr["rax"] & 0xFFFFFFFF, 32) & 0xFFFFFFFFFFFFFFFF
 
@@ -1865,91 +1878,65 @@ class Interpreter(object):
         trace_mem.append((addr, 64))
         ev.mask_bits = 0xFFFF
 
+    def _packed_places(self, cx, insn, mem, conv, kbits):
+        """(operand address, element bytes, [(lane, address)]) of one half of a packing store or unpacking load.
+
+        The selected lanes lie side by side in memory, lowest lane first. That row starts at the operand for the low
+        half and 64 bytes below it for the high half; the first line end above its start divides it between the two
+        (R27 pp.349-372 loads, 405-428 stores). An address that is not a multiple of the element size faults."""
+        elem = insn.spec["elem"]
+        if conv and elem != 4:
+            raise Unsupported("instruction %s: a conversion of 64-bit lanes is not supported" % insn.id)
+        size = elem if not conv else (2 if conv in ("float16", "uint16", "sint16") else 1)
+        addr = self.ea(cx, mem)
+        if addr % size:
+            raise InvalidInput("instruction %s: 0x%x is not aligned to its %d-byte elements (faults on KNC)" % (insn.id, addr, size))
+        high = insn.spec["half"] == "h"
+        at = addr - 64 if high else addr
+        line_end = (at | 63) + 1
+        places = []
+        for lane in range(64 // elem):
+            if (kbits >> lane) & 1:
+                if (at >= line_end) == high:
+                    places.append((lane, at))
+                at += size
+        return addr, size, places
+
     def h_vunpack(self, cx, insn, ev, trace_mem, stream):
         dst, mem = insn.operands
-        elem = insn.spec["elem"]
-        half = insn.spec["half"]
-        is_float = insn.op.endswith(("ps", "pd"))
         kbits = self.kmask(cx, insn)
-        addr = self.ea(cx, mem)
-        conv = mem.conv
-        if conv and elem != 4:
-            raise Unsupported("instruction %s: up-conversion into 64-bit lanes is not supported" % insn.id)
-        esz = elem if not conv else (2 if conv in ("float16", "uint16", "sint16") else 1)
-        count = 16 if elem == 4 else 8
-        if half == "l":
-            line_end = (addr | 63) + 1
-            sel = [i for i in range(count) if addr + esz * i < line_end]
-            base = addr
-        else:
-            line_start = addr & ~63
-            base = addr - 64
-            sel = [i for i in range(count) if base + esz * i >= line_start]
-        new = list(cx.zmm[dst.base]) if elem == 4 else u32s_to_u64s(cx.zmm[dst.base])
-        touched = []
-        for i in sel:
-            if not (kbits >> i) & 1:
-                continue
-            a = base + esz * i
-            data = self.memory.read(a, esz, cx.ctx)
-            touched.append((a, esz))
-            if conv:
-                lanes = self._upconvert(data * 16, conv, is_float, self.policy_for(insn))
-                new[i] = lanes[0]
-            elif elem == 4:
-                new[i] = struct.unpack("<I", data)[0]
-            else:
-                new[i] = struct.unpack("<Q", data)[0]
-        cx.zmm[dst.base] = new if elem == 4 else u64s_to_u32s(new)
-        if touched:
-            lo = min(a for a, _ in touched)
-            hi = max(a + n for a, n in touched)
-            trace_mem.append((lo, hi - lo))
-        else:
-            ev.addr, ev.nbytes, ev.lines = addr, 0, ()
+        addr, size, places = self._packed_places(cx, insn, mem, mem.conv, kbits)
         ev.mask_bits = kbits
+        if not places:
+            ev.addr, ev.nbytes, ev.lines = addr, 0, ()
+            return
+        first, n = places[0][1], size * len(places)
+        data = self.memory.read(first, n, cx.ctx)
+        trace_mem.append((first, n))
+        wide = insn.spec["elem"] == 8
+        if mem.conv:
+            row = self._upconvert(data.ljust(16 * size, b"\0"), mem.conv, insn.op.endswith("ps"), self.policy_for(insn))
+        else:
+            row = struct.unpack("<%d%s" % (len(places), "Q" if wide else "I"), data)
+        new = u32s_to_u64s(cx.zmm[dst.base]) if wide else list(cx.zmm[dst.base])
+        for (lane, _), v in zip(places, row):
+            new[lane] = v
+        cx.zmm[dst.base] = u64s_to_u32s(new) if wide else new
 
     def h_vpackstore(self, cx, insn, ev, trace_mem, stream):
         mem, src = insn.operands
-        elem = insn.spec["elem"]
-        half = insn.spec["half"]
-        is_float = insn.op.endswith(("ps", "pd"))
-        kbits = self.kmask(cx, insn)
-        addr = self.ea(cx, mem)
-        conv = src.conv
         if src.swizzle:
             raise Unsupported("instruction %s: swizzle on a store source is not supported" % insn.id)
-        if conv and elem != 4:
-            raise Unsupported("instruction %s: down-conversion from 64-bit lanes is not supported" % insn.id)
-        esz = elem if not conv else (2 if conv in ("float16", "uint16", "sint16") else 1)
-        count = 16 if elem == 4 else 8
-        lanes = cx.zmm[src.base]
-        if conv:
-            data = self._downconvert(lanes, conv, is_float, self.policy_for(insn))
-        else:
-            data = struct.pack("<16I", *lanes)
-        if half == "l":
-            line_end = (addr | 63) + 1
-            sel = [i for i in range(count) if addr + esz * i < line_end]
-            base = addr
-        else:
-            line_start = addr & ~63
-            base = addr - 64
-            sel = [i for i in range(count) if base + esz * i >= line_start]
-        touched = []
-        for i in sel:
-            if not (kbits >> i) & 1:
-                continue
-            a = base + esz * i
-            self.memory.write(a, data[esz * i:esz * i + esz], cx.ctx)
-            touched.append((a, esz))
-        if touched:
-            lo = min(a for a, _ in touched)
-            hi = max(a + n for a, n in touched)
-            trace_mem.append((lo, hi - lo))
-        else:
-            ev.addr, ev.nbytes, ev.lines = addr, 0, ()
+        kbits = self.kmask(cx, insn)
+        addr, size, places = self._packed_places(cx, insn, mem, src.conv, kbits)
         ev.mask_bits = kbits
+        if not places:
+            ev.addr, ev.nbytes, ev.lines = addr, 0, ()
+            return
+        lanes = cx.zmm[src.base]
+        data = self._downconvert(lanes, src.conv, insn.op.endswith("ps"), self.policy_for(insn)) if src.conv else struct.pack("<16I", *lanes)
+        self.memory.write(places[0][1], b"".join(data[size * i:size * i + size] for i, _ in places), cx.ctx)
+        trace_mem.append((places[0][1], size * len(places)))
 
     def _lane_addrs(self, cx, insn, mem, elem):
         idx = cx.zmm[mem.vindex.base]

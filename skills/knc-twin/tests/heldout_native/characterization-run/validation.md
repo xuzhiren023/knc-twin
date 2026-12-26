@@ -1,6 +1,6 @@
 # Held-out validation against the characterization microbenchmarks
 
-Generated 2026-12-24T04:45:22Z. Profile card-7120-measured (hash e69b77c7e211...). line_tracking cold memory with the default sub-models: TLB, L2 hardware prefetcher and memory service modeled
+Generated 2026-12-26T14:05:35Z. Profile card-7120-measured (hash e69b77c7e211...). line_tracking cold memory with the default sub-models: TLB, L2 hardware prefetcher and memory service modeled
 
 ## Error statistics (per thread count)
 

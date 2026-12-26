@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from knc_model import asm as asm_mod  # noqa: E402
-from knc_model import layout  # noqa: E402
+from knc_model import isa, layout  # noqa: E402
 from knc_model.elf import Elf, SHF_ALLOC, SHF_EXECINSTR  # noqa: E402
 from knc_model.errors import InvalidInput, TwinError, Unsupported  # noqa: E402
 from knc_model.profile import load_profile  # noqa: E402
@@ -67,6 +67,14 @@ def disassemble(path, dis_path=None, tool=None):
     except (OSError, subprocess.CalledProcessError) as e:
         raise InvalidInput("could not run %s -dr %s: %s" % (tool, path, e))
     return out.stdout.decode("utf-8", errors="replace")
+
+
+def check_bit_count(text, raw):
+    """Refuse the x86 bytes of popcnt, lzcnt and tzcnt: KNC has these three with a VEX prefix only (R27 pp.630-638).
+
+    F3 0F BC and F3 0F BD run there as bsf and bsr, but the K1OM disassembler prints the x86 names."""
+    if text.split(None, 1)[0].rstrip("lq") in isa.BIT_COUNTS and raw[0] not in (0xC4, 0xC5):
+        raise Unsupported("bytes %s are the x86 encoding of %s, which KNC does not have" % (raw.hex(), text.split(None, 1)[0]))
 
 
 class Converter(object):
@@ -296,6 +304,7 @@ class Converter(object):
             if callee in NORETURN and callee not in included and callee not in calls:
                 calls[callee] = {"model": "noreturn", "source": "declared automatically (noreturn runtime routine)"}
         else:
+            check_bit_count(text, di.raw)
             text = self._rewrite_operands(di, text)
             if region is not None and text in ("ret", "retq", "rep ret", "repz retq"):
                 text = "jmp __knc_twin_end"

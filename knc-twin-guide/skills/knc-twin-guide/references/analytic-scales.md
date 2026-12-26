@@ -1,6 +1,6 @@
 # Pair and card scales: analytical scenario models
 
-*Copied from knc-twin 0.5.4 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
+*Copied from knc-twin 0.5.5 for the knc-twin guide. Files it names under `scripts/`, `profiles/`, `fixtures/`, `tests/` and other `references/` documents are in the project repository.*
 
 These are formulas with named parameters, labeled `analytical_scenario_estimate`. They are not
 cycle simulations and are never derived by multiplying one-core throughput by the core count.
